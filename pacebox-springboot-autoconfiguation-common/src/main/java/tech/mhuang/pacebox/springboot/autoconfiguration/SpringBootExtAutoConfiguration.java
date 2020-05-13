@@ -36,7 +36,7 @@ import tech.mhuang.pacebox.springboot.core.spring.start.SpringContextHolder;
         ESAutoConfiguration.class, GatewaySwaggerAutoConfiguration.class,
         KafkaAutoConfiguration.class,
         ExceptionAutoConfiguration.class})
-@ConditionalOnProperty(prefix = "mhuang.springboot", name = "enable", havingValue = "true", matchIfMissing = true)
+@ConditionalOnProperty(prefix = "pacebox.springboot", name = "enable", havingValue = "true", matchIfMissing = true)
 public class SpringBootExtAutoConfiguration {
 
     /**
