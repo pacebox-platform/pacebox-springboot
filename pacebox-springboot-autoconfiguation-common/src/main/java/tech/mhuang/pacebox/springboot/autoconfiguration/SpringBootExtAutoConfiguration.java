@@ -55,7 +55,7 @@ public class SpringBootExtAutoConfiguration {
     @Bean
     @Order(Integer.MIN_VALUE)
     public HiddenHttpMethodFilter hiddenHttpMethodFilter() {
-        OrderedHiddenHttpMethodFilter hiddenHttpMethodFilter =  new OrderedHiddenHttpMethodFilter() {
+        OrderedHiddenHttpMethodFilter hiddenHttpMethodFilter = new OrderedHiddenHttpMethodFilter() {
             @Override
             protected void doFilterInternal(HttpServletRequest request,
                                             HttpServletResponse response, FilterChain filterChain) throws

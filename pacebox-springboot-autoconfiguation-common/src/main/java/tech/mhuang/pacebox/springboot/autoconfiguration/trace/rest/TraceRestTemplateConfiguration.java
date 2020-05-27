@@ -20,23 +20,24 @@ import java.util.Collections;
  */
 @Configuration
 @EnableConfigurationProperties(value = TraceRestTemplateProperties.class)
-@ConditionalOnProperty(prefix = TraceRestTemplateProperties.PROP, name = "enable", havingValue = "true",matchIfMissing = true)
+@ConditionalOnProperty(prefix = TraceRestTemplateProperties.PROP, name = "enable", havingValue = "true", matchIfMissing = true)
 public class TraceRestTemplateConfiguration {
 
     public final Tracer tracer;
 
-    public TraceRestTemplateConfiguration(Tracer tracer){
+    public TraceRestTemplateConfiguration(Tracer tracer) {
         this.tracer = tracer;
     }
+
     @Bean
-    public TraceRestTemplateInterceptor traceRestTemplateInterceptor(){
+    public TraceRestTemplateInterceptor traceRestTemplateInterceptor() {
         return new TraceRestTemplateInterceptor(tracer);
     }
 
     @Configuration
     @ConditionalOnBean(RestTemplate.class)
     class TraceDefRestTemplateConfiguration {
-        public TraceDefRestTemplateConfiguration(RestTemplate restTemplate){
+        public TraceDefRestTemplateConfiguration(RestTemplate restTemplate) {
             restTemplate.setInterceptors(Collections.singletonList(traceRestTemplateInterceptor()));
         }
     }
@@ -44,7 +45,7 @@ public class TraceRestTemplateConfiguration {
     @Configuration
     @ConditionalOnBean(SingleRestTemplate.class)
     class TraceSingeRestTemplateConfiguration {
-        public TraceSingeRestTemplateConfiguration(SingleRestTemplate singleRestTemplate){
+        public TraceSingeRestTemplateConfiguration(SingleRestTemplate singleRestTemplate) {
             singleRestTemplate.setInterceptors(Collections.singletonList(traceRestTemplateInterceptor()));
         }
     }
@@ -52,7 +53,7 @@ public class TraceRestTemplateConfiguration {
     @Configuration
     @ConditionalOnBean(MicroRestTemplate.class)
     class TraceMicroRestTemplateConfiguration {
-        public TraceMicroRestTemplateConfiguration(MicroRestTemplate microRestTemplate){
+        public TraceMicroRestTemplateConfiguration(MicroRestTemplate microRestTemplate) {
             microRestTemplate.setInterceptors(Collections.singletonList(traceRestTemplateInterceptor()));
         }
     }

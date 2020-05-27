@@ -35,7 +35,7 @@ public class TraceRestTemplateSpanDecorator implements RestTemplateSpanDecorator
         try {
             Tags.HTTP_STATUS.set(span, response.getRawStatusCode());
             String content = IOUtil.toString(response.getBody());
-            span.setTag("response",content);
+            span.setTag("response", content);
         } catch (IOException e) {
             log.error("Could not get HTTP status code");
         }

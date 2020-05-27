@@ -14,10 +14,11 @@ import org.springframework.context.annotation.Configuration;
  */
 @Configuration
 @EnableConfigurationProperties(value = TraceMybatisProperties.class)
-@ConditionalOnProperty(prefix = TraceMybatisProperties.PROP, name = "enable", havingValue = "true",matchIfMissing = true)
+@ConditionalOnProperty(prefix = TraceMybatisProperties.PROP, name = "enable", havingValue = "true", matchIfMissing = true)
 public class TraceMybatisConfiguration {
     public final Tracer tracer;
-    public TraceMybatisConfiguration(Tracer tracer){
+
+    public TraceMybatisConfiguration(Tracer tracer) {
         this.tracer = tracer;
     }
 

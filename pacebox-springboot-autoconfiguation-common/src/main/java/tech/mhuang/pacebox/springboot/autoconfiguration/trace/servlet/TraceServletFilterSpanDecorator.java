@@ -30,17 +30,17 @@ public class TraceServletFilterSpanDecorator implements ServletFilterSpanDecorat
         Tags.HTTP_METHOD.set(span, httpServletRequest.getMethod());
         Tags.HTTP_URL.set(span, httpServletRequest.getRequestURL().toString());
         String queryParams = "";
-        if(StringUtil.isNotEmpty(httpServletRequest.getQueryString())){
+        if (StringUtil.isNotEmpty(httpServletRequest.getQueryString())) {
             try {
                 queryParams = URLDecoder.decode(httpServletRequest.getQueryString(), Charset.defaultCharset().name());
-            }catch (UnsupportedEncodingException e) {
+            } catch (UnsupportedEncodingException e) {
             }
         }
         span.setTag("request.param", queryParams);
         String requestBody = "";
         try {
             requestBody = IOUtil.toString(httpServletRequest.getInputStream());
-        }catch (IOException e) {
+        } catch (IOException e) {
         }
         span.setTag("request.body", requestBody);
         span.setTag("request.header", JSON.toJSONString(getHeadersInfo(httpServletRequest)));
@@ -49,25 +49,26 @@ public class TraceServletFilterSpanDecorator implements ServletFilterSpanDecorat
     private Map<String, String> getHeadersInfo(HttpServletRequest request) {
         Map<String, String> map = new HashMap<>();
         Enumeration headerNames = request.getHeaderNames();
-        while(headerNames.hasMoreElements()) {
+        while (headerNames.hasMoreElements()) {
             String key = (String) headerNames.nextElement();
             String value = request.getHeader(key);
             map.put(key, value);
         }
         return map;
     }
+
     @Override
     public void onResponse(HttpServletRequest httpServletRequest, HttpServletResponse httpServletResponse, Span span) {
         Tags.HTTP_STATUS.set(span, httpServletResponse.getStatus());
         try {
             //用于重构后需要自行输出
-            WebResponseHeader httpResponse = (WebResponseHeader)httpServletResponse;
+            WebResponseHeader httpResponse = (WebResponseHeader) httpServletResponse;
             String content = new String(httpResponse.getContent());
             span.setTag("response", content);
             httpResponse.setCharacterEncoding("UTF-8");
             httpResponse.getWriter().write(content);
         } catch (IOException e) {
-            log.error("应答结果出现异常！",e);
+            log.error("应答结果出现异常！", e);
         }
     }
 

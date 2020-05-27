@@ -45,7 +45,6 @@ public class TraceRestTemplateInterceptor extends TracingRestTemplateInterceptor
         span.setTag("request.header", JSON.toJSONString(httpRequest.getHeaders()));
         tracer.inject(span.context(), Format.Builtin.HTTP_HEADERS,
                 new HttpHeadersCarrier(httpRequest.getHeaders()));
-
         for (RestTemplateSpanDecorator spanDecorator : spanDecorators) {
             try {
                 spanDecorator.onRequest(httpRequest, span);
