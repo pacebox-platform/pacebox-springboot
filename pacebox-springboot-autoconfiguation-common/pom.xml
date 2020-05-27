@@ -5,7 +5,7 @@
     <parent>
         <groupId>tech.mhuang.pacebox</groupId>
         <artifactId>pacebox-springboot</artifactId>
-        <version>1.0.1</version>
+        <version>1.0.2</version>
     </parent>
     <modelVersion>4.0.0</modelVersion>
     <artifactId>pacebox-springboot-autoconfiguation-common</artifactId>
@@ -100,5 +100,17 @@
             <artifactId>lettuce-core</artifactId>
             <scope>provided</scope>
         </dependency>
+        <dependency>
+            <groupId>io.opentracing.contrib</groupId>
+            <artifactId>opentracing-spring-jaeger-web-starter</artifactId>
+            <version>3.1.1</version>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.mybatis.spring.boot</groupId>
+            <artifactId>mybatis-spring-boot-starter</artifactId>
+            <scope>provided</scope>
+        </dependency>
+
     </dependencies>
 </project>

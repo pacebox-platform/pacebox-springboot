@@ -11,6 +11,7 @@ import org.springframework.context.annotation.Configuration;
 import tech.mhuang.pacebox.core.check.CheckAssert;
 import tech.mhuang.pacebox.jwt.admin.JwtFramework;
 import tech.mhuang.pacebox.jwt.admin.external.IJwtExternal;
+import tech.mhuang.pacebox.springboot.autoconfiguration.ConfigConsts;
 import tech.mhuang.pacebox.springboot.autoconfiguration.SpringBootExtAutoConfiguration;
 import tech.mhuang.pacebox.springboot.core.spring.start.SpringContextHolder;
 
@@ -23,7 +24,7 @@ import tech.mhuang.pacebox.springboot.core.spring.start.SpringContextHolder;
 @Configuration
 @ConditionalOnClass(JwtFramework.class)
 @EnableConfigurationProperties(JwtProperties.class)
-@ConditionalOnProperty(prefix = "pacebox.jwt", name = "enable", havingValue = "true", matchIfMissing = true)
+@ConditionalOnProperty(prefix = ConfigConsts.JWT, name = ConfigConsts.ENABLE, havingValue = ConfigConsts.TRUE)
 @AutoConfigureAfter({SpringBootExtAutoConfiguration.class})
 @Slf4j
 public class JwtAutoConfiguration {

@@ -1,6 +1,7 @@
 package tech.mhuang.pacebox.springboot.autoconfiguration.wechat;
 
 import org.springframework.boot.context.properties.ConfigurationProperties;
+import tech.mhuang.pacebox.springboot.autoconfiguration.ConfigConsts;
 import tech.mhuang.pacebox.springboot.core.spring.pool.SpringThreadPool;
 
 /**
@@ -9,7 +10,7 @@ import tech.mhuang.pacebox.springboot.core.spring.pool.SpringThreadPool;
  * @author mhuang
  * @since 1.0.0
  */
-@ConfigurationProperties(prefix = "pacebox.wechat.pool")
+@ConfigurationProperties(prefix = ConfigConsts.WECHAT_POOL)
 public class WechatThreadPool extends SpringThreadPool {
 
     private final String DEFAULT_NAME = "wechatThreadPool";

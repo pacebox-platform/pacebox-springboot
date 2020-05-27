@@ -10,6 +10,7 @@ import org.springframework.context.annotation.Configuration;
 import tech.mhuang.pacebox.core.check.CheckAssert;
 import tech.mhuang.pacebox.kafka.admin.KafkaFramework;
 import tech.mhuang.pacebox.kafka.admin.external.IKafkaExternal;
+import tech.mhuang.pacebox.springboot.autoconfiguration.ConfigConsts;
 import tech.mhuang.pacebox.springboot.core.spring.start.SpringContextHolder;
 
 /**
@@ -21,7 +22,7 @@ import tech.mhuang.pacebox.springboot.core.spring.start.SpringContextHolder;
 @Configuration
 @ConditionalOnClass(KafkaFramework.class)
 @EnableConfigurationProperties(value = {KafkaProperties.class, KafkaThreadPool.class})
-@ConditionalOnProperty(prefix = "pacebox.kafka", name = "enable", havingValue = "true", matchIfMissing = true)
+@ConditionalOnProperty(prefix = ConfigConsts.KAFKA, name = ConfigConsts.ENABLE, havingValue = ConfigConsts.TRUE)
 @Slf4j
 public class KafkaAutoConfiguration {
 
@@ -43,8 +44,8 @@ public class KafkaAutoConfiguration {
     @Bean
     @ConditionalOnMissingBean
     public KafkaFramework kafkaFramework(IKafkaExternal kafkaExternal, SpringContextHolder springContextHolder) {
-        CheckAssert.check(springContextHolder, "SpringContextHolder不存在、请设置mhuang.holder.enable=true");
-        CheckAssert.check(this.kafkaProperties, "KafkaProperties不存在、请设置pacebox.kafka.enable=true");
+        CheckAssert.check(springContextHolder, "SpringContextHolder不存在");
+        CheckAssert.check(this.kafkaProperties, "KafkaProperties不存在");
         KafkaFramework framework = new KafkaFramework(this.kafkaProperties);
         kafkaThreadPool.initialize();
         framework.executorService(this.kafkaThreadPool);

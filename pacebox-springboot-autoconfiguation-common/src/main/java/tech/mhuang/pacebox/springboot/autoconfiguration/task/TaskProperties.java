@@ -3,6 +3,7 @@ package tech.mhuang.pacebox.springboot.autoconfiguration.task;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import org.springframework.boot.context.properties.ConfigurationProperties;
+import tech.mhuang.pacebox.springboot.autoconfiguration.ConfigConsts;
 
 /**
  * task properties
@@ -12,13 +13,13 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
  */
 @Data
 @EqualsAndHashCode(callSuper = false)
-@ConfigurationProperties(prefix = "pacebox.task")
+@ConfigurationProperties(prefix = ConfigConsts.TASK)
 public class TaskProperties {
 
     /**
-     * default task enable is <code>true</code>
+     * default task enable is <code>FALSE</code>
      */
-    private boolean enable = Boolean.TRUE;
+    private boolean enable;
 
     /**
      * default name is <code>defaultInterTask</code>

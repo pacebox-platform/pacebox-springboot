@@ -10,6 +10,7 @@ import org.springframework.context.annotation.Configuration;
 import tech.mhuang.pacebox.core.check.CheckAssert;
 import tech.mhuang.pacebox.elasticsearch.admin.ESFramework;
 import tech.mhuang.pacebox.elasticsearch.admin.external.IESExternal;
+import tech.mhuang.pacebox.springboot.autoconfiguration.ConfigConsts;
 import tech.mhuang.pacebox.springboot.core.spring.start.SpringContextHolder;
 
 /**
@@ -21,7 +22,7 @@ import tech.mhuang.pacebox.springboot.core.spring.start.SpringContextHolder;
 @Configuration
 @ConditionalOnClass(ESFramework.class)
 @EnableConfigurationProperties(ESProperties.class)
-@ConditionalOnProperty(prefix = "pacebox.elasticsearch", name = "enable", havingValue = "true", matchIfMissing = true)
+@ConditionalOnProperty(prefix = ConfigConsts.ELASTICSEARCH, name = ConfigConsts.ENABLE, havingValue = ConfigConsts.TRUE)
 @Slf4j
 public class ESAutoConfiguration {
 

@@ -3,6 +3,7 @@ package tech.mhuang.pacebox.springboot.autoconfiguration.rest;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import org.springframework.boot.context.properties.ConfigurationProperties;
+import tech.mhuang.pacebox.springboot.autoconfiguration.ConfigConsts;
 
 /**
  * rest micro service call
@@ -12,11 +13,11 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
  */
 @Data
 @EqualsAndHashCode(callSuper = false)
-@ConfigurationProperties(prefix = "pacebox.rest.micro")
+@ConfigurationProperties(prefix = ConfigConsts.REST_MICRO)
 public class RestMicroProperties extends RestProperties {
 
     /**
      * open micro enable default false
      */
-    private boolean enable = false;
+    private boolean enable;
 }

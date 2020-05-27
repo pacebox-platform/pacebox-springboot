@@ -17,6 +17,7 @@ import tech.mhuang.pacebox.core.check.CheckAssert;
 import tech.mhuang.pacebox.springboot.auth.AuthFilter;
 import tech.mhuang.pacebox.springboot.auth.interceptor.InterInterceptor;
 import tech.mhuang.pacebox.springboot.auth.interceptor.InterceptorBean;
+import tech.mhuang.pacebox.springboot.autoconfiguration.ConfigConsts;
 
 import java.util.List;
 
@@ -27,7 +28,7 @@ import java.util.List;
  * @since 1.0.0
  */
 @Configuration
-@ConditionalOnProperty(prefix = "pacebox.auth", name = "enable", havingValue = "true")
+@ConditionalOnProperty(prefix = ConfigConsts.AUTH, name = ConfigConsts.ENABLE, havingValue = ConfigConsts.TRUE)
 @EnableConfigurationProperties(value = {AuthProperties.class})
 @ConditionalOnWebApplication(type = ConditionalOnWebApplication.Type.SERVLET)
 @Slf4j

@@ -8,6 +8,7 @@ import org.springframework.boot.context.properties.EnableConfigurationProperties
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.scheduling.concurrent.ThreadPoolTaskScheduler;
+import tech.mhuang.pacebox.springboot.autoconfiguration.ConfigConsts;
 import tech.mhuang.pacebox.springboot.core.task.ISingleDymanicTask;
 import tech.mhuang.pacebox.springboot.core.task.SingleDymanicTask;
 import tech.mhuang.pacebox.springboot.core.task.SingleJobTaskConst;
@@ -20,7 +21,7 @@ import tech.mhuang.pacebox.springboot.core.task.SingleJobTaskConst;
  */
 @Configuration
 @ConditionalOnClass(ISingleDymanicTask.class)
-@ConditionalOnProperty(prefix = "pacebox.task", name = "enable", havingValue = "true")
+@ConditionalOnProperty(prefix = ConfigConsts.TASK, name = ConfigConsts.ENABLE, havingValue = ConfigConsts.TRUE)
 @EnableConfigurationProperties(TaskProperties.class)
 public class TaskAutoConfiguration {
 

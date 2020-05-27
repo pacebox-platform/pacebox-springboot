@@ -3,6 +3,7 @@ package tech.mhuang.pacebox.springboot.autoconfiguration.datasecure;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import org.springframework.boot.context.properties.ConfigurationProperties;
+import tech.mhuang.pacebox.springboot.autoconfiguration.ConfigConsts;
 
 import java.util.Map;
 
@@ -14,7 +15,7 @@ import java.util.Map;
  */
 @Data
 @EqualsAndHashCode(callSuper = false)
-@ConfigurationProperties(prefix = "pacebox.data-secure")
+@ConfigurationProperties(prefix = ConfigConsts.DATA_SECURE)
 public class DataSecureProperties extends DataSecureInfo {
 
     Map<String, DataSecureInfo> dataSecurePropertiesMap;

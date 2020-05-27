@@ -16,7 +16,7 @@ import tech.mhuang.pacebox.springboot.core.local.GlobalHeaderThreadLocal;
 import tech.mhuang.pacebox.springboot.core.spring.start.SpringContextHolder;
 import tech.mhuang.pacebox.springboot.core.spring.util.DataUtil;
 import tech.mhuang.pacebox.springboot.core.spring.util.IpUtil;
-import tech.mhuang.pacebox.springboot.core.spring.webmvc.WebRequestHeader;
+import tech.mhuang.pacebox.springboot.core.servlet.WebRequestHeader;
 import tech.mhuang.pacebox.springboot.protocol.GlobalHeader;
 import tech.mhuang.pacebox.springboot.protocol.Result;
 
@@ -59,8 +59,7 @@ public class AuthFilter implements Filter {
             throws IOException, ServletException {
         if (req instanceof HttpServletRequest) {
             try {
-                HttpServletRequest request = (HttpServletRequest) req;
-                WebRequestHeader httpRequest = new WebRequestHeader(request);
+                WebRequestHeader request = (WebRequestHeader) req;
                 HttpServletResponse httpResponse = (HttpServletResponse) response;
                 logger.info("请求的URL:{},请求类型:{}", request.getRequestURL().toString(), request.getMethod());
                 GlobalHeader globalHeader = new GlobalHeader();
@@ -73,7 +72,7 @@ public class AuthFilter implements Filter {
                 if (StringUtil.isEmpty(authType)) {
                     authType = defaultAuthTypeValue;
                     if (StringUtil.isEmpty(authType)) {
-                        chain.doFilter(httpRequest, httpResponse);
+                        chain.doFilter(request, httpResponse);
                         return;
                     }
                 }
@@ -84,10 +83,10 @@ public class AuthFilter implements Filter {
                 }
                 if (StringUtil.isBlank(auth)) {
                     GlobalHeaderThreadLocal.set(globalHeader);
-                    httpRequest.putHeader(Global.GLOBAL_HEADER, JSON.toJSONString(globalHeader));
+                    request.putHeader(Global.GLOBAL_HEADER, JSON.toJSONString(globalHeader));
                 } else if (StringUtil.indexOf(auth, "Basic") == 0) {
                     GlobalHeaderThreadLocal.set(globalHeader);
-                    httpRequest.putHeader(Global.GLOBAL_HEADER, JSON.toJSONString(globalHeader));
+                    request.putHeader(Global.GLOBAL_HEADER, JSON.toJSONString(globalHeader));
                 } else if (StringUtil.length(auth) > headerName.length()) {
                     logger.debug("当前调用的token:{}", auth);
                     String token = StringUtil.substringAfter(auth, headerName);
@@ -99,7 +98,7 @@ public class AuthFilter implements Filter {
                             globalHeader.setCompanyId((String) claimMap.get(Global.COMPANY_ID));
                             globalHeader.setUserId((String) claimMap.get(Global.USER_ID));
                             GlobalHeaderThreadLocal.set(globalHeader);
-                            httpRequest.putHeader(Global.GLOBAL_HEADER, JSON.toJSONString(globalHeader));
+                            request.putHeader(Global.GLOBAL_HEADER, JSON.toJSONString(globalHeader));
                         } else {
                             throw new BusinessException(Result.TOKEN_IS_VALID, Result.TOKEN_IS_VALID_MSG);
                         }
@@ -114,7 +113,7 @@ public class AuthFilter implements Filter {
                     logger.error("token:{}无效，长度不一致", auth);
                     throw new BusinessException(Result.TOKEN_IS_VALID, Result.TOKEN_IS_VALID_MSG);
                 }
-                chain.doFilter(httpRequest, httpResponse);
+                chain.doFilter(request, httpResponse);
             } catch (BusinessException e) {
                 response.setContentType("text/json; charset=utf-8");
                 Result<?> result = DataUtil.copyTo(e, Result.class);

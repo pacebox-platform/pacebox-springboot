@@ -7,6 +7,7 @@ import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.ResponseEntity;
+import org.springframework.http.client.BufferingClientHttpRequestFactory;
 import org.springframework.http.client.ClientHttpRequestFactory;
 import org.springframework.util.LinkedMultiValueMap;
 import org.springframework.util.MultiValueMap;
@@ -36,7 +37,7 @@ public abstract class AbstractRestTemplate extends RestTemplate {
     }
 
     public AbstractRestTemplate(ClientHttpRequestFactory requestFactory) {
-        super(requestFactory);
+        super(new BufferingClientHttpRequestFactory(requestFactory));
     }
 
     /**

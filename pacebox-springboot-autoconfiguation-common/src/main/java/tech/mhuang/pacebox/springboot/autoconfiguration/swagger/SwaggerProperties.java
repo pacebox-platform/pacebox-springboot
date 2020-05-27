@@ -4,6 +4,7 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import org.springframework.boot.context.properties.ConfigurationProperties;
+import tech.mhuang.pacebox.springboot.autoconfiguration.ConfigConsts;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -16,13 +17,13 @@ import java.util.List;
  */
 @Data
 @EqualsAndHashCode(callSuper = false)
-@ConfigurationProperties(prefix = "pacebox.swagger")
+@ConfigurationProperties(prefix = ConfigConsts.SWAGGER)
 public class SwaggerProperties {
 
     /**
      * open swagger2
      */
-    private boolean enable = false;
+    private boolean enable;
 
     /**
      * import packages use swagger

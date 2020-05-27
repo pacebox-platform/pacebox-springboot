@@ -20,6 +20,7 @@ import springfox.documentation.spi.DocumentationType;
 import springfox.documentation.spring.web.plugins.Docket;
 import springfox.documentation.swagger2.annotations.EnableSwagger2;
 import tech.mhuang.pacebox.core.util.CollectionUtil;
+import tech.mhuang.pacebox.springboot.autoconfiguration.ConfigConsts;
 
 import java.util.List;
 import java.util.stream.Collectors;
@@ -31,7 +32,7 @@ import java.util.stream.Collectors;
  * @since 1.0.0
  */
 @Configuration
-@ConditionalOnProperty(prefix = "pacebox.swagger", name = "enable", havingValue = "true")
+@ConditionalOnProperty(prefix = ConfigConsts.SWAGGER, name = ConfigConsts.ENABLE, havingValue = ConfigConsts.TRUE)
 @EnableConfigurationProperties(SwaggerProperties.class)
 @ConditionalOnWebApplication(type = ConditionalOnWebApplication.Type.SERVLET)
 @EnableSwagger2

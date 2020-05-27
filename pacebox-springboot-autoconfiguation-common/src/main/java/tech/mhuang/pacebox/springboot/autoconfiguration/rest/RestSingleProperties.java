@@ -3,6 +3,7 @@ package tech.mhuang.pacebox.springboot.autoconfiguration.rest;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import org.springframework.boot.context.properties.ConfigurationProperties;
+import tech.mhuang.pacebox.springboot.autoconfiguration.ConfigConsts;
 
 /**
  * 单机版调用，此类非微服务
@@ -12,11 +13,11 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
  */
 @Data
 @EqualsAndHashCode(callSuper = false)
-@ConfigurationProperties(prefix = "pacebox.rest.single")
+@ConfigurationProperties(prefix = ConfigConsts.REST_SINGLE)
 public class RestSingleProperties extends RestProperties {
 
     /**
      * open single enable default false
      */
-    private boolean enable = false;
+    private boolean enable;
 }

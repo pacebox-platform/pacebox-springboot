@@ -3,9 +3,12 @@ package tech.mhuang.pacebox.springboot.autoconfiguration;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
+import org.springframework.boot.web.servlet.filter.OrderedHiddenHttpMethodFilter;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Import;
+import org.springframework.core.annotation.Order;
+import org.springframework.web.filter.HiddenHttpMethodFilter;
 import tech.mhuang.pacebox.core.id.BaseIdeable;
 import tech.mhuang.pacebox.core.id.SnowflakeIdeable;
 import tech.mhuang.pacebox.springboot.autoconfiguration.auth.AuthAutoConfiguration;
@@ -20,7 +23,16 @@ import tech.mhuang.pacebox.springboot.autoconfiguration.rest.RestAutoConfigurati
 import tech.mhuang.pacebox.springboot.autoconfiguration.swagger.GatewaySwaggerAutoConfiguration;
 import tech.mhuang.pacebox.springboot.autoconfiguration.swagger.SwaggerAutoConfiguration;
 import tech.mhuang.pacebox.springboot.autoconfiguration.task.TaskAutoConfiguration;
+import tech.mhuang.pacebox.springboot.autoconfiguration.trace.TraceAutoConfiguration;
+import tech.mhuang.pacebox.springboot.core.servlet.WebRequestHeader;
+import tech.mhuang.pacebox.springboot.core.servlet.WebResponseHeader;
 import tech.mhuang.pacebox.springboot.core.spring.start.SpringContextHolder;
+
+import javax.servlet.FilterChain;
+import javax.servlet.ServletException;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+import java.io.IOException;
 
 /**
  * 自动配置注入包.
@@ -34,10 +46,28 @@ import tech.mhuang.pacebox.springboot.core.spring.start.SpringContextHolder;
         TaskAutoConfiguration.class, DataSecureAutoConfiguration.class,
         InterJacksonAutoConfiguration.class, JwtAutoConfiguration.class,
         ESAutoConfiguration.class, GatewaySwaggerAutoConfiguration.class,
-        KafkaAutoConfiguration.class,
+        KafkaAutoConfiguration.class, TraceAutoConfiguration.class,
         ExceptionAutoConfiguration.class})
-@ConditionalOnProperty(prefix = "pacebox.springboot", name = "enable", havingValue = "true", matchIfMissing = true)
+@EnableConfigurationProperties(value = SpringBootExtProperties.class)
+@ConditionalOnProperty(prefix = ConfigConsts.SPRINGBOOT, name = ConfigConsts.ENABLE, havingValue = ConfigConsts.TRUE)
 public class SpringBootExtAutoConfiguration {
+
+    @Bean
+    @Order(Integer.MIN_VALUE)
+    public HiddenHttpMethodFilter hiddenHttpMethodFilter() {
+        OrderedHiddenHttpMethodFilter hiddenHttpMethodFilter =  new OrderedHiddenHttpMethodFilter() {
+            @Override
+            protected void doFilterInternal(HttpServletRequest request,
+                                            HttpServletResponse response, FilterChain filterChain) throws
+                    ServletException, IOException {
+                WebRequestHeader httpRequest = new WebRequestHeader(request);
+                WebResponseHeader httpResponse = new WebResponseHeader(response);
+                filterChain.doFilter(httpRequest, httpResponse);
+            }
+        };
+        hiddenHttpMethodFilter.setOrder(Integer.MIN_VALUE);
+        return hiddenHttpMethodFilter;
+    }
 
     /**
      * create context process tool

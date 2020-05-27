@@ -6,6 +6,7 @@ import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import tech.mhuang.pacebox.springboot.autoconfiguration.ConfigConsts;
 import tech.mhuang.pacebox.springboot.wechat.wechat.common.pool.ExecutorEventWechat;
 
 /**
@@ -16,7 +17,7 @@ import tech.mhuang.pacebox.springboot.wechat.wechat.common.pool.ExecutorEventWec
  */
 @Configuration
 @ConditionalOnClass(ExecutorEventWechat.class)
-@ConditionalOnProperty(prefix = "pacebox.wechat", name = "enable", havingValue = "true")
+@ConditionalOnProperty(prefix = ConfigConsts.WECHAT, name = ConfigConsts.ENABLE, havingValue = ConfigConsts.TRUE)
 @EnableConfigurationProperties({WechatProperties.class, WechatThreadPool.class})
 public class WechatAutoConfiguration {
 

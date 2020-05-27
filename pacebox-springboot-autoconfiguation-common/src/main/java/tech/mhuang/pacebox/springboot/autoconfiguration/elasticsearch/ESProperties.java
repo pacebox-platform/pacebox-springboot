@@ -4,6 +4,7 @@ import lombok.Data;
 import lombok.EqualsAndHashCode;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import tech.mhuang.pacebox.elasticsearch.admin.bean.ESInfo;
+import tech.mhuang.pacebox.springboot.autoconfiguration.ConfigConsts;
 
 /**
  * elasticsearch属性配置
@@ -13,7 +14,7 @@ import tech.mhuang.pacebox.elasticsearch.admin.bean.ESInfo;
  */
 @Data
 @EqualsAndHashCode(callSuper = false)
-@ConfigurationProperties(prefix = "pacebox.elasticsearch")
+@ConfigurationProperties(prefix = ConfigConsts.ELASTICSEARCH)
 public class ESProperties extends ESInfo {
 
     /**

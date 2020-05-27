@@ -4,6 +4,7 @@ import lombok.Data;
 import lombok.EqualsAndHashCode;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import tech.mhuang.pacebox.jwt.admin.bean.Jwt;
+import tech.mhuang.pacebox.springboot.autoconfiguration.ConfigConsts;
 
 /**
  * jwt属性类
@@ -13,7 +14,7 @@ import tech.mhuang.pacebox.jwt.admin.bean.Jwt;
  */
 @Data
 @EqualsAndHashCode(callSuper = false)
-@ConfigurationProperties(prefix = "pacebox.jwt")
+@ConfigurationProperties(prefix = ConfigConsts.JWT)
 public class JwtProperties extends Jwt {
 
     /**

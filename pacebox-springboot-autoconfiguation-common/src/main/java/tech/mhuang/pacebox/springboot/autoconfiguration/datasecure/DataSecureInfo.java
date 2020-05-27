@@ -17,7 +17,7 @@ public class DataSecureInfo {
     /**
      * 是否启动加解密
      */
-    private boolean enable = Boolean.FALSE;
+    private boolean enable;
 
     /**
      * 公钥（加密时使用）

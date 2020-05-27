@@ -10,8 +10,9 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
  * @since 1.0.0
  */
 @Data
-@ConfigurationProperties(prefix = "mhuang.springboot")
+@ConfigurationProperties(prefix = ConfigConsts.SPRINGBOOT)
 public class SpringBootExtProperties {
 
-    private boolean enable = Boolean.TRUE;
+
+    private boolean enable;
 }

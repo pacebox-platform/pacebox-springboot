@@ -4,6 +4,7 @@ import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import tech.mhuang.pacebox.springboot.autoconfiguration.ConfigConsts;
 import tech.mhuang.pacebox.springboot.autoconfiguration.datasecure.advice.DataSecureRequestBodyAdvice;
 import tech.mhuang.pacebox.springboot.autoconfiguration.datasecure.advice.DataSecureResponseBodyAdvice;
 
@@ -14,7 +15,7 @@ import tech.mhuang.pacebox.springboot.autoconfiguration.datasecure.advice.DataSe
  * @since 1.0.0
  */
 @Configuration
-@ConditionalOnProperty(prefix = "pacebox.data-secure", name = "enable", havingValue = "true")
+@ConditionalOnProperty(prefix = ConfigConsts.DATA_SECURE, name = ConfigConsts.ENABLE, havingValue = ConfigConsts.TRUE)
 @EnableConfigurationProperties(DataSecureProperties.class)
 public class DataSecureAutoConfiguration {
 

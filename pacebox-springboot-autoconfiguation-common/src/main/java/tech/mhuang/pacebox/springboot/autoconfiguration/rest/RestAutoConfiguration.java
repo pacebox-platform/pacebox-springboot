@@ -10,6 +10,7 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.http.client.SimpleClientHttpRequestFactory;
 import org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor;
 import org.springframework.web.client.RestTemplate;
+import tech.mhuang.pacebox.springboot.autoconfiguration.ConfigConsts;
 import tech.mhuang.pacebox.springboot.core.rest.MicroRestTemplate;
 import tech.mhuang.pacebox.springboot.core.rest.SingleRestTemplate;
 
@@ -46,7 +47,7 @@ public class RestAutoConfiguration {
 
     @AllArgsConstructor
     @Configuration
-    @ConditionalOnProperty(prefix = "pacebox.rest.single", name = "enable", havingValue = "true")
+    @ConditionalOnProperty(prefix = ConfigConsts.REST_SINGLE, name = ConfigConsts.ENABLE, havingValue = ConfigConsts.TRUE)
     @EnableConfigurationProperties(RestSingleProperties.class)
     static class SingeRestTemplateConfiguration {
 
@@ -60,7 +61,7 @@ public class RestAutoConfiguration {
 
     @AllArgsConstructor
     @Configuration
-    @ConditionalOnProperty(prefix = "pacebox.rest.micro", name = "enable", havingValue = "true")
+    @ConditionalOnProperty(prefix = ConfigConsts.REST_MICRO, name = ConfigConsts.ENABLE, havingValue = ConfigConsts.TRUE)
     @EnableConfigurationProperties(RestMicroProperties.class)
     static class MicroRestTemplateConfiguration {
 

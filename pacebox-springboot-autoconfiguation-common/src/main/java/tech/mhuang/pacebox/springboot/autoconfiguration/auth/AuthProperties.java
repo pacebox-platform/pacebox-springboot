@@ -3,6 +3,7 @@ package tech.mhuang.pacebox.springboot.autoconfiguration.auth;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import org.springframework.boot.context.properties.ConfigurationProperties;
+import tech.mhuang.pacebox.springboot.autoconfiguration.ConfigConsts;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -17,13 +18,13 @@ import java.util.stream.Stream;
  */
 @Data
 @EqualsAndHashCode(callSuper = false)
-@ConfigurationProperties(prefix = "pacebox.auth")
+@ConfigurationProperties(prefix = ConfigConsts.AUTH)
 public class AuthProperties {
 
     /**
-     * default auth is <code>true</code>
+     * default auth is <code>false</code>
      */
-    private boolean enable = true;
+    private boolean enable;
 
     /**
      * default auth redisdatabase is <code>0</code>
@@ -31,9 +32,9 @@ public class AuthProperties {
     private Integer redisDataBase = 0;
 
     /**
-     * default check url
+     * default not check url
      */
-    private boolean checkInterceptorUrl = true;
+    private boolean checkInterceptorUrl;
 
     /**
      * interceptor include url
@@ -49,12 +50,6 @@ public class AuthProperties {
      * filter include url
      */
     private List<String> filterIncludeUrl = Stream.of("/*").collect(Collectors.toList());
-
-    /**
-     * 不拦截的URL
-     */
-    @Deprecated
-    private List<String> filterExcludeUrl = Stream.of("/*").collect(Collectors.toList());
 
     /**
      * filter default authType
