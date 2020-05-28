@@ -63,6 +63,10 @@ public class SpringBootExtAutoConfiguration {
                 WebRequestHeader httpRequest = new WebRequestHeader(request);
                 WebResponseHeader httpResponse = new WebResponseHeader(response);
                 filterChain.doFilter(httpRequest, httpResponse);
+                //用于重构后需要自行输出
+                String content = new String(httpResponse.getContent());
+                httpResponse.setCharacterEncoding("UTF-8");
+                httpResponse.getWriter().write(content);
             }
         };
         hiddenHttpMethodFilter.setOrder(Integer.MIN_VALUE);

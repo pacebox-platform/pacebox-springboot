@@ -14,6 +14,7 @@ import tech.mhuang.pacebox.springboot.core.constans.Global;
 import tech.mhuang.pacebox.springboot.core.exception.BusinessException;
 import tech.mhuang.pacebox.springboot.core.local.GlobalHeaderThreadLocal;
 import tech.mhuang.pacebox.springboot.core.servlet.WebRequestHeader;
+import tech.mhuang.pacebox.springboot.core.servlet.WebResponseHeader;
 import tech.mhuang.pacebox.springboot.core.spring.start.SpringContextHolder;
 import tech.mhuang.pacebox.springboot.core.spring.util.DataUtil;
 import tech.mhuang.pacebox.springboot.core.spring.util.IpUtil;
@@ -60,7 +61,7 @@ public class AuthFilter implements Filter {
         if (req instanceof HttpServletRequest) {
             try {
                 WebRequestHeader request = (WebRequestHeader) req;
-                HttpServletResponse httpResponse = (HttpServletResponse) response;
+                WebResponseHeader httpResponse = (WebResponseHeader) response;
                 logger.info("请求的URL:{},请求类型:{}", request.getRequestURL().toString(), request.getMethod());
                 GlobalHeader globalHeader = new GlobalHeader();
                 globalHeader.setIp(IpUtil.getIp(request));

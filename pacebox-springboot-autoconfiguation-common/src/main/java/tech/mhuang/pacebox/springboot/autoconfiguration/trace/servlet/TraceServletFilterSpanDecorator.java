@@ -61,13 +61,10 @@ public class TraceServletFilterSpanDecorator implements ServletFilterSpanDecorat
     public void onResponse(HttpServletRequest httpServletRequest, HttpServletResponse httpServletResponse, Span span) {
         Tags.HTTP_STATUS.set(span, httpServletResponse.getStatus());
         try {
-            //用于重构后需要自行输出
-            WebResponseHeader httpResponse = (WebResponseHeader) httpServletResponse;
+            WebResponseHeader httpResponse = (WebResponseHeader)httpServletResponse;
             String content = new String(httpResponse.getContent());
             span.setTag("response", content);
-            httpResponse.setCharacterEncoding("UTF-8");
-            httpResponse.getWriter().write(content);
-        } catch (IOException e) {
+        }catch (IOException e) {
             log.error("应答结果出现异常！", e);
         }
     }
