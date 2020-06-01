@@ -42,17 +42,19 @@ public class AuthAutoConfiguration {
     }
 
     @Bean
-    public FilterRegistrationBean filterRegistrationBean() {
+    public FilterRegistrationBean<AuthFilter> authRegistrationBean() {
         AuthFilter authFilter = new AuthFilter();
         authFilter.setDefaultAuthTypeValue(properties.getFilterDefAuthType());
         FilterRegistrationBean registrationBean = new FilterRegistrationBean();
         registrationBean.setFilter(authFilter);
         registrationBean.setUrlPatterns(this.properties.getFilterIncludeUrl());
+        registrationBean.setOrder(2);
+        registrationBean.setName("AuthFilter");
         return registrationBean;
     }
 
     @Bean
-    @ConditionalOnBean(FilterRegistrationBean.class)
+    @ConditionalOnBean(name = "authRegistrationBean")
     @ConditionalOnMissingBean
     public InterInterceptor interInterceptor() {
         InterInterceptor interInterceptor = new InterInterceptor();

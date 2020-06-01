@@ -3,12 +3,10 @@ package tech.mhuang.pacebox.springboot.autoconfiguration;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
-import org.springframework.boot.web.servlet.filter.OrderedHiddenHttpMethodFilter;
+import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Import;
-import org.springframework.core.annotation.Order;
-import org.springframework.web.filter.HiddenHttpMethodFilter;
 import tech.mhuang.pacebox.core.id.BaseIdeable;
 import tech.mhuang.pacebox.core.id.SnowflakeIdeable;
 import tech.mhuang.pacebox.springboot.autoconfiguration.auth.AuthAutoConfiguration;
@@ -24,15 +22,8 @@ import tech.mhuang.pacebox.springboot.autoconfiguration.swagger.GatewaySwaggerAu
 import tech.mhuang.pacebox.springboot.autoconfiguration.swagger.SwaggerAutoConfiguration;
 import tech.mhuang.pacebox.springboot.autoconfiguration.task.TaskAutoConfiguration;
 import tech.mhuang.pacebox.springboot.autoconfiguration.trace.TraceAutoConfiguration;
-import tech.mhuang.pacebox.springboot.core.servlet.WebRequestHeader;
-import tech.mhuang.pacebox.springboot.core.servlet.WebResponseHeader;
+import tech.mhuang.pacebox.springboot.core.servlet.RequestFilter;
 import tech.mhuang.pacebox.springboot.core.spring.start.SpringContextHolder;
-
-import javax.servlet.FilterChain;
-import javax.servlet.ServletException;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
-import java.io.IOException;
 
 /**
  * 自动配置注入包.
@@ -53,24 +44,14 @@ import java.io.IOException;
 public class SpringBootExtAutoConfiguration {
 
     @Bean
-    @Order(Integer.MIN_VALUE)
-    public HiddenHttpMethodFilter hiddenHttpMethodFilter() {
-        OrderedHiddenHttpMethodFilter hiddenHttpMethodFilter = new OrderedHiddenHttpMethodFilter() {
-            @Override
-            protected void doFilterInternal(HttpServletRequest request,
-                                            HttpServletResponse response, FilterChain filterChain) throws
-                    ServletException, IOException {
-                WebRequestHeader httpRequest = new WebRequestHeader(request);
-                WebResponseHeader httpResponse = new WebResponseHeader(response);
-                filterChain.doFilter(httpRequest, httpResponse);
-                //用于重构后需要自行输出
-                String content = new String(httpResponse.getContent());
-                httpResponse.setCharacterEncoding("UTF-8");
-                httpResponse.getWriter().write(content);
-            }
-        };
-        hiddenHttpMethodFilter.setOrder(Integer.MIN_VALUE);
-        return hiddenHttpMethodFilter;
+    public FilterRegistrationBean<RequestFilter> requestRegisterBean() {
+        RequestFilter requestFilter = new RequestFilter();
+        FilterRegistrationBean registration = new FilterRegistrationBean();
+        registration.setFilter(requestFilter);
+        registration.setOrder(1);
+        registration.addUrlPatterns("/*");
+        registration.setName("RequestFilter");
+        return registration;
     }
 
     /**

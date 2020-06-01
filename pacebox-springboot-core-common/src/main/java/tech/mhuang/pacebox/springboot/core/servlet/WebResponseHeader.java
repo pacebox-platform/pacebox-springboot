@@ -1,10 +1,8 @@
 package tech.mhuang.pacebox.springboot.core.servlet;
 
 import javax.servlet.ServletOutputStream;
-import javax.servlet.WriteListener;
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpServletResponseWrapper;
-import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 
 /**
@@ -13,11 +11,10 @@ import java.io.IOException;
  * @author mhuang
  * @since 1.0.2
  */
-public class WebResponseHeader extends HttpServletResponseWrapper {
+public class WebResponseHeader extends HttpServletResponseWrapper implements HttpServletResponse {
 
-    private ByteArrayOutputStream buffer;
-
-    private ServletOutputStream out;
+    private HttpServletResponse response;
+    private WebServletOutPutStream buffer;
 
     /**
      * Constructs a response adaptor wrapping the given response.
@@ -27,20 +24,19 @@ public class WebResponseHeader extends HttpServletResponseWrapper {
      */
     public WebResponseHeader(HttpServletResponse response) {
         super(response);
-        buffer = new ByteArrayOutputStream();
-        out = new WrapperOutputStream(buffer);
+        this.response = response;
+        this.buffer = new WebServletOutPutStream(response);
     }
 
+
     @Override
-    public ServletOutputStream getOutputStream() {
-        return out;
+    public ServletOutputStream getOutputStream() throws IOException {
+        return response.getOutputStream();
     }
 
     @Override
     public void flushBuffer() throws IOException {
-        if (out != null) {
-            out.flush();
-        }
+        response.flushBuffer();
     }
 
     /**
@@ -51,30 +47,6 @@ public class WebResponseHeader extends HttpServletResponseWrapper {
      * @since 1.0.2
      */
     public byte[] getContent() throws IOException {
-        flushBuffer();
         return buffer.toByteArray();
-
-    }
-
-    class WrapperOutputStream extends ServletOutputStream {
-        private ByteArrayOutputStream bos;
-
-        public WrapperOutputStream(ByteArrayOutputStream bos) {
-            this.bos = bos;
-        }
-
-        @Override
-        public void write(int b) {
-            bos.write(b);
-        }
-
-        @Override
-        public boolean isReady() {
-            return false;
-        }
-
-        @Override
-        public void setWriteListener(WriteListener arg0) {
-        }
     }
 }
