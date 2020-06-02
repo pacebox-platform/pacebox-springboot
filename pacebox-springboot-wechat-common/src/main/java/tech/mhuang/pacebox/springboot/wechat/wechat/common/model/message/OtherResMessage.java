@@ -78,13 +78,13 @@ public class OtherResMessage<T> extends BaseMessage implements Serializable {
      * @param title        标题
      * @param descption    内容
      * @param musicUrl     音乐Url
-     * @param hQMusicUrl   高清url
+     * @param hqMusicUrl   高清url
      * @param thumbMediaId 背景媒体id
      */
     @SuppressWarnings("unchecked")
-    public void saveMusic(String title, String descption, String musicUrl, String hQMusicUrl, String thumbMediaId) {
+    public void saveMusic(String title, String descption, String musicUrl, String hqMusicUrl, String thumbMediaId) {
         setMsgType(WechatConsts.MUSIC);
-        otherMessage = (T) Music.setMusicMessage(title, descption, musicUrl, hQMusicUrl, thumbMediaId);
+        otherMessage = (T) Music.setMusicMessage(title, descption, musicUrl, hqMusicUrl, thumbMediaId);
     }
 
     @SuppressWarnings("unchecked")

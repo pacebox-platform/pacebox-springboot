@@ -2,6 +2,7 @@ package tech.mhuang.pacebox.springboot.wechat.wechat.common.util;
 
 import org.dom4j.Document;
 import org.dom4j.Element;
+import tech.mhuang.pacebox.core.util.StringUtil;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -14,7 +15,7 @@ import java.util.Map;
  */
 public class XmlUtil {
 
-    public static Map<String, Object> Dom2Map(Document doc) {
+    public static Map<String, Object> dom2Map(Document doc) {
         Map<String, Object> map = new HashMap<>();
         if (doc == null) {
             return map;
@@ -25,7 +26,7 @@ public class XmlUtil {
             Element e = (Element) iterator.next();
             List list = e.elements();
             if (list.size() > 0) {
-                map.put(e.getName(), Dom2Map(e));
+                map.put(e.getName(), dom2Map(e));
             } else {
                 map.put(e.getName(), e.getText());
             }
@@ -35,7 +36,7 @@ public class XmlUtil {
     }
 
 
-    public static Map Dom2Map(Element e) {
+    public static Map dom2Map(Element e) {
         Map map = new HashMap();
         List list = e.elements();
         if (list.size() > 0) {
@@ -44,16 +45,15 @@ public class XmlUtil {
                 List mapList = new ArrayList();
 
                 if (iter.elements().size() > 0) {
-                    Map m = Dom2Map(iter);
+                    Map m = dom2Map(iter);
                     if (map.get(iter.getName()) != null) {
                         Object obj = map.get(iter.getName());
-                        if (!obj.getClass().getName().equals("java.util.ArrayList")) {
+                        if(StringUtil.equals(obj.getClass().getName(),"java.util.ArrayList")) {
+                            mapList = (List) obj;
+                            mapList.add(m);
+                        }else{
                             mapList = new ArrayList();
                             mapList.add(obj);
-                            mapList.add(m);
-                        }
-                        if (obj.getClass().getName().equals("java.util.ArrayList")) {
-                            mapList = (List) obj;
                             mapList.add(m);
                         }
                         map.put(iter.getName(), mapList);
@@ -63,13 +63,12 @@ public class XmlUtil {
                 } else {
                     if (map.get(iter.getName()) != null) {
                         Object obj = map.get(iter.getName());
-                        if (!obj.getClass().getName().equals("java.util.ArrayList")) {
+                        if(StringUtil.equals(obj.getClass().getName(),"java.util.ArrayList")) {
+                            mapList = (List) obj;
+                            mapList.add(iter.getText());
+                        }else{
                             mapList = new ArrayList();
                             mapList.add(obj);
-                            mapList.add(iter.getText());
-                        }
-                        if (obj.getClass().getName().equals("java.util.ArrayList")) {
-                            mapList = (List) obj;
                             mapList.add(iter.getText());
                         }
                         map.put(iter.getName(), mapList);

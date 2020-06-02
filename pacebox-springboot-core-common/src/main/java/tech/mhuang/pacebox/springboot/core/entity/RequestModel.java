@@ -20,7 +20,7 @@ import java.util.Map;
  */
 @Data
 @AllArgsConstructor
-public abstract class RequestModel<T> {
+public class RequestModel<T> {
 
     private Type type;
 

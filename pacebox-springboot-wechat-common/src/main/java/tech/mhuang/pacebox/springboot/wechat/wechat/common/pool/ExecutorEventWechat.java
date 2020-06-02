@@ -6,7 +6,6 @@ import tech.mhuang.pacebox.core.pool.BaseExecutor;
 import tech.mhuang.pacebox.core.reflect.DefaultReflectInvoke;
 import tech.mhuang.pacebox.springboot.core.spring.reflect.SpringReflectInvoke;
 import tech.mhuang.pacebox.springboot.wechat.wechat.common.pool.service.ExecuteService;
-import tech.mhuang.pacebox.springboot.wechat.wechat.common.pool.thread.ShareThread;
 import tech.mhuang.pacebox.springboot.wechat.wechat.common.pool.thread.SubscribeThread;
 import tech.mhuang.pacebox.springboot.wechat.wechat.common.pool.thread.TextThread;
 
@@ -36,9 +35,6 @@ public class ExecutorEventWechat {
         eService.execute(new TextThread(openId, content, weChatService));
     }
 
-    public void share(String usrId, String status, String type, String shareName, String uuid, ExecuteService weChatService) {
-        eService.execute(new ShareThread(usrId, status, type, shareName, uuid, weChatService));
-    }
 
     /**
      * 其他方式调用线程池处理（异步）

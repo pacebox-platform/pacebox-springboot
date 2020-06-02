@@ -13,7 +13,7 @@ import java.net.Proxy;
  */
 @Data
 @EqualsAndHashCode(callSuper = false)
-public abstract class RestProperties {
+public class RestProperties {
 
     /**
      * read time out

@@ -11,7 +11,7 @@ import java.util.Map;
  * @author mhuang
  * @since 1.0.0
  */
-public abstract class CoreService extends EventService {
+public abstract class BaseWechatService extends BaseWechatEventService {
 
     public static final String WECHAT_SUBSCRIBE = "1";
     public static final String WECHAT_UNSUBSCRIBE = "2";
@@ -59,8 +59,9 @@ public abstract class CoreService extends EventService {
                 return view(openId, appId, eventKey);
             case "SCAN":
                 return scan(openId, appId, eventKey);
+            default:
+                return null;
         }
-        return null;
     }
 
     private String other(Map<String, String> map) {
@@ -77,7 +78,8 @@ public abstract class CoreService extends EventService {
             case SHORT_VIDEO_MSG:
             case LOCATION_MSG:
             case LINK_MSG:
+            default:
+                return null;
         }
-        return null;
     }
 }

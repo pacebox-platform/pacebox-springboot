@@ -13,11 +13,11 @@ public class PayCommonUtil {
      *
      * @param characterEncoding 验证签名的编码
      * @param packageParams     验证param
-     * @param API_KEY           API_KEY
+     * @param apiKey           API_KEY
      * @return boolean
      */
     @SuppressWarnings({"rawtypes"})
-    public static boolean isTenpaySign(String characterEncoding, SortedMap<Object, Object> packageParams, String API_KEY) {
+    public static boolean isTenpaySign(String characterEncoding, SortedMap<Object, Object> packageParams, String apiKey) {
         StringBuffer sb = new StringBuffer();
         Set es = packageParams.entrySet();
         Iterator it = es.iterator();
@@ -29,7 +29,7 @@ public class PayCommonUtil {
                 sb.append(k + "=" + v + "&");
             }
         }
-        sb.append("key=" + API_KEY);
+        sb.append("key=" + apiKey);
         //算出摘要  
         String mysign = MD5Util.MD5Encode(sb.toString(), characterEncoding).toLowerCase();
         String tenpaySign = ((String) packageParams.get("sign")).toLowerCase();
@@ -38,7 +38,7 @@ public class PayCommonUtil {
 
     private final static String CHARS = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
 
-    public static String CreateNoncestr() {
+    public static String createNoncestr() {
         StringBuilder res = new StringBuilder();
         for (int i = 0; i < 16; i++) {
             Random rd = new Random();
@@ -52,11 +52,11 @@ public class PayCommonUtil {
      *
      * @param characterEncoding 签名的编码
      * @param packageParams     签名的map
-     * @param API_KEY           签名需要的key
+     * @param apiKey           签名需要的key
      * @return String
      */
     @SuppressWarnings({"rawtypes"})
-    public static String createSign(String characterEncoding, SortedMap<Object, Object> packageParams, String API_KEY) {
+    public static String createSign(String characterEncoding, SortedMap<Object, Object> packageParams, String apiKey) {
         StringBuffer sb = new StringBuffer();
         Set es = packageParams.entrySet();
         Iterator it = es.iterator();
@@ -68,7 +68,7 @@ public class PayCommonUtil {
                 sb.append(k + "=" + v + "&");
             }
         }
-        sb.append("key=" + API_KEY);
+        sb.append("key=" + apiKey);
         String sign = MD5Util.MD5Encode(sb.toString(), characterEncoding).toUpperCase();
         return sign;
     }

@@ -5,7 +5,7 @@ import tech.mhuang.pacebox.core.util.StringUtil;
 
 import java.math.BigDecimal;
 
-public class CommonUtil {
+public class BigDecimalUtil {
     /**
      * 除法
      *
@@ -61,7 +61,7 @@ public class CommonUtil {
         return add(arg1, arg2).toString();
     }
 
-    private static enum BigDesimalType {
+    private  enum BigDesimalType {
         ADD, SUBTRACT, MULTIPLY, DIVIDE
     }
 

@@ -20,7 +20,7 @@ public class WechatRefundDTO {
     private String mchId;
     //商户id
 
-    private String nonce_str;
+    private String nonceStr;
     //随机字符
 
     private String tradeNo;

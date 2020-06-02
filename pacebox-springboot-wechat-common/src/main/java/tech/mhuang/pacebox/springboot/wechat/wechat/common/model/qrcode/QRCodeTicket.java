@@ -19,9 +19,18 @@ public class QRCodeTicket implements Serializable {
 
 
     public enum QRCODE_TYPE {
-        QR_SCENE,//临时二维码
-        QR_LIMIT_SCENE,//永久二维码
-        QR_LIMIT_STR_SCENE;//永久二维码（字符串）
+        /**
+         * 临时二维码
+         */
+        QR_SCENE,
+        /**
+         * 永久二维码
+         */
+        QR_LIMIT_SCENE,
+        /**
+         * 永久二维码（字符串）
+         */
+        QR_LIMIT_STR_SCENE;
 
         @Override
         public String toString() {
@@ -51,10 +60,10 @@ public class QRCodeTicket implements Serializable {
     private Map<String, Scene> actionInfo = new HashMap<String, QRCodeTicket.Scene>();//二维码详细信息
 
 
-    public void createTicket(String scene_id, QRCODE_TYPE qrcodeType) {
+    public void createTicket(String sceneId, QRCODE_TYPE qrcodeType) {
         setActionName(qrcodeType);
         Scene scene = new Scene();
-        scene.setSceneId(scene_id);
+        scene.setSceneId(sceneId);
         getActionInfo().put(WechatConsts.SCENE, scene);
     }
 

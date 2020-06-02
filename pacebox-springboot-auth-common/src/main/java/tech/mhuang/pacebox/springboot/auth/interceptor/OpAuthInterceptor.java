@@ -184,7 +184,7 @@ public class OpAuthInterceptor implements HandlerInterceptor {
             return servletPath;
         }
 
-        int startIndex = request.getContextPath().equals("") ? 0 : request.getContextPath().length();
+        int startIndex = StringUtil.equals(request.getContextPath(),"") ? 0 : request.getContextPath().length();
         int endIndex = request.getPathInfo() == null ? requestUri.length() : requestUri.lastIndexOf(request.getPathInfo());
 
         if (startIndex > endIndex) {

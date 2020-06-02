@@ -1,6 +1,6 @@
 package tech.mhuang.pacebox.springboot.wechat.wechat.common.service;
 
-public abstract class EventService {
+public abstract class BaseWechatEventService {
 
 
     /**

@@ -5,7 +5,7 @@
 
     <groupId>tech.mhuang.pacebox</groupId>
     <artifactId>pacebox-springboot</artifactId>
-    <version>1.0.4</version>
+    <version>1.0.5</version>
     <packaging>pom</packaging>
     <name>springboot component extension package</name>
     <url>http://gitee.com/pacebox/pacebox-springboot.git</url>
@@ -18,11 +18,11 @@
         <pacebox.jwt.version>1.0.0</pacebox.jwt.version>
         <pacebox.kafka.version>1.0.0</pacebox.kafka.version>
         <pacebox.elasticsearch.version>1.0.0</pacebox.elasticsearch.version>
-        <bootstrap.swagger.version>2.0.2</bootstrap.swagger.version>
+        <bootstrap.swagger.version>2.0.3</bootstrap.swagger.version>
         <jdom.version>2.0.6</jdom.version>
         <dom4j.version>2.1.1</dom4j.version>
-        <mybatis.spring.boot.starter.version>2.0.0</mybatis.spring.boot.starter.version>
-        <alipay.sdk.java.version>3.4.49.ALL</alipay.sdk.java.version>
+        <mybatis.spring.boot.starter.version>2.1.2</mybatis.spring.boot.starter.version>
+        <alipay.sdk.java.version>4.10.0.ALL</alipay.sdk.java.version>
         <zxing.core.version>3.3.3</zxing.core.version>
         <fastjson.version>1.2.67</fastjson.version>
         <xstream.version>1.4.11.1</xstream.version>
@@ -31,14 +31,14 @@
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>2.2.7.RELEASE</version>
+        <version>2.3.0.RELEASE</version>
     </parent>
     <dependencyManagement>
         <dependencies>
             <dependency>
                 <groupId>org.springframework.cloud</groupId>
                 <artifactId>spring-cloud-dependencies</artifactId>
-                <version>Hoxton.SR4</version>
+                <version>Hoxton.SR5</version>
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
