@@ -2,6 +2,7 @@ package tech.mhuang.pacebox.springboot.wechat.wechat.common.model.message;
 
 import com.alibaba.fastjson.annotation.JSONField;
 import lombok.Data;
+import tech.mhuang.pacebox.core.timer.SystemClock;
 import tech.mhuang.pacebox.springboot.wechat.wechat.common.consts.WechatConsts;
 
 import java.io.Serializable;
@@ -40,6 +41,6 @@ public abstract class BaseMessage implements Serializable {
     public BaseMessage(String toUserName, String fromUserName) {
         setToUserName(toUserName);
         setFromUserName(fromUserName);
-        setCreateTime(System.currentTimeMillis());
+        setCreateTime(SystemClock.now());
     }
 }

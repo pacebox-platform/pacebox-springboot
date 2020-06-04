@@ -21,6 +21,7 @@ import org.apache.ibatis.session.ResultHandler;
 import org.apache.ibatis.session.RowBounds;
 import org.apache.ibatis.type.TypeHandlerRegistry;
 import tech.mhuang.pacebox.core.dict.BasicDict;
+import tech.mhuang.pacebox.core.timer.SystemClock;
 import tech.mhuang.pacebox.core.util.CollectionUtil;
 import tech.mhuang.pacebox.core.util.ObjectUtil;
 
@@ -73,9 +74,9 @@ public class TraceMybatisInterceptor implements Interceptor {
                 /**
                  * 输出日志
                  */
-                long start = System.currentTimeMillis();
+                long start = SystemClock.now();
                 Object proceed = invocation.proceed();
-                long end = System.currentTimeMillis();
+                long end = SystemClock.now();
                 BasicDict basicDict = new BasicDict();
                 basicDict.set(((end - start) / 1000) + "s", JSON.toJSONString(proceed));
                 span.log(basicDict);

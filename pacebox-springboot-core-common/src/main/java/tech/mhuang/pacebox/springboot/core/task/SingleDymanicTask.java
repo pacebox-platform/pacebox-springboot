@@ -7,6 +7,7 @@ import org.springframework.scheduling.support.CronSequenceGenerator;
 import org.springframework.scheduling.support.CronTrigger;
 import org.springframework.scheduling.support.PeriodicTrigger;
 import tech.mhuang.pacebox.core.date.DateTimeUtil;
+import tech.mhuang.pacebox.core.timer.SystemClock;
 
 import java.util.Date;
 import java.util.Map;
@@ -56,7 +57,7 @@ public class SingleDymanicTask implements ISingleDymanicTask {
 
     @Override
     public Boolean startJobOnly(String jobName, Runnable run, Long peroid) {
-        Long currentTime = System.currentTimeMillis();
+        Long currentTime = SystemClock.now();
         currentTime = currentTime + peroid;
         Date date = new Date(currentTime);
         return startJobOnly(jobName, run, date);
@@ -107,7 +108,7 @@ public class SingleDymanicTask implements ISingleDymanicTask {
                 }
                 Date nextTime;
                 if (triggerContext.lastCompletionTime() == null && !real) {
-                    nextTime = new Date(System.currentTimeMillis() + nexPeriod);
+                    nextTime = new Date(SystemClock.now() + nexPeriod);
                 } else {
                     nextTime = new PeriodicTrigger(nexPeriod).nextExecutionTime(triggerContext);
                 }

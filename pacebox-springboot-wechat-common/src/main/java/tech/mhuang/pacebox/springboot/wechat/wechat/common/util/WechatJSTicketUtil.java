@@ -1,6 +1,7 @@
 package tech.mhuang.pacebox.springboot.wechat.wechat.common.util;
 
 
+import tech.mhuang.pacebox.core.timer.SystemClock;
 import tech.mhuang.pacebox.core.util.CryptoUtil;
 
 import java.io.UnsupportedEncodingException;
@@ -60,6 +61,6 @@ public class WechatJSTicketUtil {
     }
 
     private static String create_timestamp() {
-        return Long.toString(System.currentTimeMillis() / 1000);
+        return Long.toString(SystemClock.now() / 1000);
     }
 }
