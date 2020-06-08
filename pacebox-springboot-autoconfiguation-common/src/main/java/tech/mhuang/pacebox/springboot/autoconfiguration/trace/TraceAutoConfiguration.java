@@ -10,6 +10,8 @@ import tech.mhuang.pacebox.springboot.autoconfiguration.ConfigConsts;
 import tech.mhuang.pacebox.springboot.autoconfiguration.trace.mybatis.TraceMybatisConfiguration;
 import tech.mhuang.pacebox.springboot.autoconfiguration.trace.rest.TraceRestTemplateConfiguration;
 import tech.mhuang.pacebox.springboot.autoconfiguration.trace.servlet.TraceServletConfiguration;
+import tech.mhuang.pacebox.springboot.autoconfiguration.trace.sms.TraceSmsConfiguration;
+import tech.mhuang.pacebox.springboot.autoconfiguration.trace.sms.TraceSmsTemplateInteceptor;
 
 /**
  * 自动Trace注入
@@ -18,7 +20,7 @@ import tech.mhuang.pacebox.springboot.autoconfiguration.trace.servlet.TraceServl
  * @since 1.0.0
  */
 @Configuration
-@Import({TraceMybatisConfiguration.class, TraceRestTemplateConfiguration.class, TraceServletConfiguration.class})
+@Import({TraceMybatisConfiguration.class, TraceRestTemplateConfiguration.class, TraceServletConfiguration.class, TraceSmsConfiguration.class})
 @EnableConfigurationProperties(value = TraceProperties.class)
 @ConditionalOnProperty(prefix = ConfigConsts.TRACE, name = ConfigConsts.ENABLE, havingValue = ConfigConsts.TRUE)
 @AutoConfigureAfter(TracerAutoConfiguration.class)
