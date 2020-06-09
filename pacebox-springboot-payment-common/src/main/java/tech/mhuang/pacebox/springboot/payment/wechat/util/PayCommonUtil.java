@@ -13,7 +13,7 @@ public class PayCommonUtil {
      *
      * @param characterEncoding 验证签名的编码
      * @param packageParams     验证param
-     * @param apiKey           API_KEY
+     * @param apiKey            API_KEY
      * @return boolean
      */
     @SuppressWarnings({"rawtypes"})
@@ -52,7 +52,7 @@ public class PayCommonUtil {
      *
      * @param characterEncoding 签名的编码
      * @param packageParams     签名的map
-     * @param apiKey           签名需要的key
+     * @param apiKey            签名需要的key
      * @return String
      */
     @SuppressWarnings({"rawtypes"})

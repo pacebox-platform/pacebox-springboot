@@ -15,7 +15,7 @@ import lombok.experimental.Tolerate;
 public class SmsFieldProperties {
 
     @Tolerate
-    public SmsFieldProperties(){
+    public SmsFieldProperties() {
 
     }
 

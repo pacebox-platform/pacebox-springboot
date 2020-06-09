@@ -7,8 +7,6 @@ import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
 import tech.mhuang.pacebox.core.dict.BasicDict;
 
-import java.util.Map;
-
 /**
  * 短信发送工具类
  *

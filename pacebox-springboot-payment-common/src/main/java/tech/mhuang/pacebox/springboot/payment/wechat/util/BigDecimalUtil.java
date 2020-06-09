@@ -61,7 +61,7 @@ public class BigDecimalUtil {
         return add(arg1, arg2).toString();
     }
 
-    private  enum BigDesimalType {
+    private enum BigDesimalType {
         ADD, SUBTRACT, MULTIPLY, DIVIDE
     }
 

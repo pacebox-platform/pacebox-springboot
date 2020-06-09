@@ -11,7 +11,6 @@ import tech.mhuang.pacebox.springboot.autoconfiguration.trace.mybatis.TraceMybat
 import tech.mhuang.pacebox.springboot.autoconfiguration.trace.rest.TraceRestTemplateConfiguration;
 import tech.mhuang.pacebox.springboot.autoconfiguration.trace.servlet.TraceServletConfiguration;
 import tech.mhuang.pacebox.springboot.autoconfiguration.trace.sms.TraceSmsConfiguration;
-import tech.mhuang.pacebox.springboot.autoconfiguration.trace.sms.TraceSmsTemplateInteceptor;
 
 /**
  * 自动Trace注入

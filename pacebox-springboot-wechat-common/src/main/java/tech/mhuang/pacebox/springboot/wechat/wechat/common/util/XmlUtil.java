@@ -48,10 +48,10 @@ public class XmlUtil {
                     Map m = dom2Map(iter);
                     if (map.get(iter.getName()) != null) {
                         Object obj = map.get(iter.getName());
-                        if(StringUtil.equals(obj.getClass().getName(),"java.util.ArrayList")) {
+                        if (StringUtil.equals(obj.getClass().getName(), "java.util.ArrayList")) {
                             mapList = (List) obj;
                             mapList.add(m);
-                        }else{
+                        } else {
                             mapList = new ArrayList();
                             mapList.add(obj);
                             mapList.add(m);
@@ -63,10 +63,10 @@ public class XmlUtil {
                 } else {
                     if (map.get(iter.getName()) != null) {
                         Object obj = map.get(iter.getName());
-                        if(StringUtil.equals(obj.getClass().getName(),"java.util.ArrayList")) {
+                        if (StringUtil.equals(obj.getClass().getName(), "java.util.ArrayList")) {
                             mapList = (List) obj;
                             mapList.add(iter.getText());
-                        }else{
+                        } else {
                             mapList = new ArrayList();
                             mapList.add(obj);
                             mapList.add(iter.getText());

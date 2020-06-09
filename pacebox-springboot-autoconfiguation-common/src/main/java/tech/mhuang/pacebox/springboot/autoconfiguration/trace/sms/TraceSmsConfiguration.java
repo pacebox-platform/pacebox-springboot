@@ -25,7 +25,7 @@ public class TraceSmsConfiguration {
     }
 
     @Bean
-    public TraceSmsTemplateInteceptor traceSmsTemplateInteceptor(){
+    public TraceSmsTemplateInteceptor traceSmsTemplateInteceptor() {
         return new TraceSmsTemplateInteceptor(tracer);
     }
 }

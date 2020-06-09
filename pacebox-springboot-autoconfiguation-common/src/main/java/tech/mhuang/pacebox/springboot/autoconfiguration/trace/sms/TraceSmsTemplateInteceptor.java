@@ -22,9 +22,11 @@ public class TraceSmsTemplateInteceptor implements SmsSendInterceptor {
     private final Tracer tracer;
 
     private ThreadLocal<Span> spanThreadLocal = ThreadLocal.withInitial(() -> null);
-    public TraceSmsTemplateInteceptor(Tracer tracer){
+
+    public TraceSmsTemplateInteceptor(Tracer tracer) {
         this.tracer = tracer;
     }
+
     @Override
     public void onRequest(SmsSendRequest data) {
         Span span = tracer.buildSpan(data.getType())
@@ -38,7 +40,7 @@ public class TraceSmsTemplateInteceptor implements SmsSendInterceptor {
     @Override
     public void onResponse(SmsSendResult data) {
         Span span = spanThreadLocal.get();
-        span.setTag("response.body",JSON.toJSONString(data));
+        span.setTag("response.body", JSON.toJSONString(data));
         span.finish();
         spanThreadLocal.remove();
     }
@@ -46,7 +48,7 @@ public class TraceSmsTemplateInteceptor implements SmsSendInterceptor {
     @Override
     public void onError(Throwable e) {
         Span span = spanThreadLocal.get();
-        Tags.ERROR.set(span,true);
+        Tags.ERROR.set(span, true);
         StackTraceElement[] stes = e.getStackTrace();
         StringBuilder errDetailMsg = new StringBuilder();
         if (stes != null && stes.length > 0) {

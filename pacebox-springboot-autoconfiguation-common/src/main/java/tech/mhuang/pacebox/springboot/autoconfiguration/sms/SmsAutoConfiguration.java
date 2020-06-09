@@ -2,7 +2,6 @@ package tech.mhuang.pacebox.springboot.autoconfiguration.sms;
 
 
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.boot.autoconfigure.condition.ConditionalOnBean;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
@@ -46,23 +45,24 @@ public class SmsAutoConfiguration {
 
     /**
      * 配置短信模板
+     *
      * @param smsTemplate 短信模板
      */
     private void configure(SmsTemplate smsTemplate) {
         Map<String, SmsFieldProperties> smsHandlerMap = properties.getBeanMap();
         Set<String> keys = smsHandlerMap.keySet();
-        for(String key : keys){
+        for (String key : keys) {
             SmsFieldProperties fieldProperties = smsHandlerMap.get(key);
             try {
                 BaseSmsHandler smsHandler = (BaseSmsHandler) Class.forName(fieldProperties.getDriverName()).newInstance();
                 smsHandler.setFieldProperties(smsHandlerMap.get(key));
                 smsTemplate.addHandler(key, smsHandler);
             } catch (InstantiationException e) {
-                log.error("获取短信处理类失败",e);
+                log.error("获取短信处理类失败", e);
             } catch (IllegalAccessException e) {
-                log.error("获取短信处理类失败",e);
+                log.error("获取短信处理类失败", e);
             } catch (ClassNotFoundException e) {
-                log.error("找不到短信处理类",e);
+                log.error("找不到短信处理类", e);
             }
         }
     }

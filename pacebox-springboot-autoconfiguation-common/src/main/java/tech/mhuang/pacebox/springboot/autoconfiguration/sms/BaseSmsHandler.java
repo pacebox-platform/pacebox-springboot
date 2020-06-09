@@ -12,6 +12,7 @@ import tech.mhuang.pacebox.springboot.autoconfiguration.sms.domain.SmsSendResult
 public interface BaseSmsHandler {
 
     void setFieldProperties(SmsFieldProperties properties);
+
     /**
      * 短信发送
      *
