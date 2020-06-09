@@ -54,15 +54,13 @@ public class SmsAutoConfiguration {
         for (String key : keys) {
             SmsFieldProperties fieldProperties = smsHandlerMap.get(key);
             try {
-                BaseSmsHandler smsHandler = (BaseSmsHandler) Class.forName(fieldProperties.getDriverName()).newInstance();
+                BaseSmsHandler smsHandler = fieldProperties.getDriver().newInstance();
                 smsHandler.setFieldProperties(smsHandlerMap.get(key));
                 smsTemplate.addHandler(key, smsHandler);
             } catch (InstantiationException e) {
                 log.error("获取短信处理类失败", e);
             } catch (IllegalAccessException e) {
                 log.error("获取短信处理类失败", e);
-            } catch (ClassNotFoundException e) {
-                log.error("找不到短信处理类", e);
             }
         }
     }

@@ -22,7 +22,7 @@ public class SmsFieldProperties {
     /**
      * 短信驱动
      */
-    private String driverName;
+    private Class<? extends BaseSmsHandler> driver;
 
     /**
      * 区域
@@ -45,12 +45,12 @@ public class SmsFieldProperties {
     private boolean useProxy;
 
     /**
-     * 代理ip
+     * 代理主机
      */
-    private String proxyIp;
+    private String proxyHost;
 
     /**
      * 代理端口
      */
-    private String proxyPort;
+    private int proxyPort;
 }

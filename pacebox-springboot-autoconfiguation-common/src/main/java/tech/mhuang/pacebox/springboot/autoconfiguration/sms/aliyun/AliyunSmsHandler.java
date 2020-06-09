@@ -37,8 +37,8 @@ public class AliyunSmsHandler implements BaseSmsHandler {
         DefaultProfile profile = DefaultProfile.getProfile(properties.getRegion(), properties.getAccessKey(), properties.getAccessSecret());
         if (properties.isUseProxy()) {
             HttpClientConfig httpClientConfig = profile.getHttpClientConfig();
-            httpClientConfig.setHttpProxy("http://" + properties.getProxyIp() + ":" + properties.getProxyPort());
-            httpClientConfig.setHttpsProxy("https://" + properties.getProxyIp() + ":" + properties.getProxyPort());
+            httpClientConfig.setHttpProxy("http://" + properties.getProxyHost() + ":" + properties.getProxyPort());
+            httpClientConfig.setHttpsProxy("https://" + properties.getProxyHost() + ":" + properties.getProxyPort());
         }
         this.acsClient = new DefaultAcsClient(profile);
     }
@@ -49,8 +49,8 @@ public class AliyunSmsHandler implements BaseSmsHandler {
         CommonRequest request = getCommonRequest(AliyunSmsConsts.Action.SEND);
         try {
             request.putQueryParameter("PhoneNumbers", smsSendRequest.getMobile());
-            request.putQueryParameter("SignName", smsSendRequest.getSignName());
-            request.putQueryParameter("TemplateCode", smsSendRequest.getAliTemplateCode());
+            request.putQueryParameter("SignName", smsSendRequest.getSign());
+            request.putQueryParameter("TemplateCode", smsSendRequest.getTemplateCode());
             request.putQueryParameter("TemplateParam", JSON.toJSONString(smsSendRequest.getTemplateParam()));
             CommonResponse commonResponse = acsClient.getCommonResponse(request);
             JSONObject rstJson = JSON.parseObject(commonResponse.getData());

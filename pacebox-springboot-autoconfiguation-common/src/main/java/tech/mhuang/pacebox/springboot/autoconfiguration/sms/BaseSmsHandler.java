@@ -16,8 +16,8 @@ public interface BaseSmsHandler {
     /**
      * 短信发送
      *
-     * @param smsBean 短信发送实体
+     * @param smsSendRequest 短信发送实体
      * @return 短信发送结果
      */
-    SmsSendResult send(SmsSendRequest smsBean);
+    SmsSendResult send(SmsSendRequest smsSendRequest);
 }

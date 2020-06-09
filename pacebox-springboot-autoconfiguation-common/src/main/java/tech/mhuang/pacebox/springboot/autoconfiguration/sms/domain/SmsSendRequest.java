@@ -20,7 +20,15 @@ import tech.mhuang.pacebox.core.dict.BasicDict;
 @EqualsAndHashCode(callSuper = false)
 public class SmsSendRequest {
 
+    /**
+     * 冗余短信key（不需要赋值）
+     */
     String type;
+
+    /**
+     * 调用短信得应用id
+     */
+    String appId;
     /**
      * 手机号
      */
@@ -34,12 +42,12 @@ public class SmsSendRequest {
     /**
      * 签名
      */
-    String signName;
+    String sign;
 
     /**
      * 替换的模板code
      */
-    String aliTemplateCode;
+    String templateCode;
 
     /**
      * 模板参数

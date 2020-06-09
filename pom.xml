@@ -5,7 +5,7 @@
 
     <groupId>tech.mhuang.pacebox</groupId>
     <artifactId>pacebox-springboot</artifactId>
-    <version>1.0.7</version>
+    <version>1.0.8</version>
     <packaging>pom</packaging>
     <name>springboot component extension package</name>
     <url>http://gitee.com/pacebox/pacebox-springboot.git</url>
@@ -27,7 +27,9 @@
         <fastjson.version>1.2.67</fastjson.version>
         <xstream.version>1.4.11.1</xstream.version>
         <resthigh.client.version>7.5.0</resthigh.client.version>
-        <ali.sms.version>4.4.0</ali.sms.version>
+        <aliyun.sdk.core.version>4.4.0</aliyun.sdk.core.version>
+        <tencent.sdk.core.version>3.1.66</tencent.sdk.core.version>
+        <bce.sdk.core.version>0.10.109</bce.sdk.core.version>
     </properties>
     <parent>
         <groupId>org.springframework.boot</groupId>
@@ -128,7 +130,17 @@
             <dependency>
                 <groupId>com.aliyun</groupId>
                 <artifactId>aliyun-java-sdk-core</artifactId>
-                <version>${ali.sms.version}</version>
+                <version>${aliyun.sdk.core.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.tencentcloudapi</groupId>
+                <artifactId>tencentcloud-sdk-java</artifactId>
+                <version>${tencent.sdk.core.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.baidubce</groupId>
+                <artifactId>bce-java-sdk</artifactId>
+                <version>${bce.sdk.core.version}</version>
             </dependency>
         </dependencies>
     </dependencyManagement>
