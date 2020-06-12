@@ -1,5 +1,7 @@
 package tech.mhuang.pacebox.springboot.core.servlet;
 
+import org.springframework.web.util.ContentCachingRequestWrapper;
+import org.springframework.web.util.ContentCachingResponseWrapper;
 import tech.mhuang.pacebox.core.io.IOUtil;
 import tech.mhuang.pacebox.core.util.StringUtil;
 
@@ -8,13 +10,12 @@ import javax.servlet.ServletInputStream;
 import javax.servlet.ServletRequestWrapper;
 import javax.servlet.http.Cookie;
 import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletRequestWrapper;
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
 import javax.servlet.http.HttpUpgradeHandler;
 import javax.servlet.http.Part;
-import java.io.BufferedReader;
 import java.io.IOException;
-import java.io.InputStreamReader;
 import java.security.Principal;
 import java.util.Collection;
 import java.util.Collections;
@@ -25,37 +26,20 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * 重写HttpServletRequest、达到可添加Header、spring可重复读取数据封装
+ * 重写HttpServletRequest、达到可添加Header
  *
  * @author mhuang
  * @since 1.0.0
  */
-public class WebRequestHeader extends ServletRequestWrapper implements HttpServletRequest {
+public class WebRequestHeader extends HttpServletRequestWrapper implements WebServletRequest {
 
-    //只有json提交时才获取流
-    private byte[] body;
     private final Map<String, String> customHeaders;
     private HttpServletRequest request;
 
-    public WebRequestHeader(HttpServletRequest request) throws IOException {
+    public WebRequestHeader(HttpServletRequest request) {
         super(request);
         this.request = request;
         this.customHeaders = new HashMap<>();
-        this.body = toBody();
-    }
-
-    private final String BODY_CONTENT_TYPE = "application/json";
-
-    private byte[] toBody() throws IOException {
-        String contentType = request.getContentType();
-        byte[] contentBody = new byte[0];
-        if (StringUtil.isNotEmpty(contentType)) {
-            contentType = contentType.split(";")[0];
-            if (StringUtil.equals(contentType, BODY_CONTENT_TYPE)) {
-                contentBody = IOUtil.toByteArray(request.getInputStream(), false);
-            }
-        }
-        return contentBody;
     }
 
     /**
@@ -250,15 +234,5 @@ public class WebRequestHeader extends ServletRequestWrapper implements HttpServl
     public <T extends HttpUpgradeHandler> T upgrade(Class<T> httpUpgradeHandlerClass)
             throws IOException, ServletException {
         return request.upgrade(httpUpgradeHandlerClass);
-    }
-
-    @Override
-    public BufferedReader getReader() throws IOException {
-        return new BufferedReader(new InputStreamReader(getInputStream()));
-    }
-
-    @Override
-    public ServletInputStream getInputStream() throws IOException {
-        return new WebServletInputStream(this.body);
     }
 }

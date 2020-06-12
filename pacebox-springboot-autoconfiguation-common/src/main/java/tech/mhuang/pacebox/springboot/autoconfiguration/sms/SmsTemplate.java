@@ -1,11 +1,10 @@
 package tech.mhuang.pacebox.springboot.autoconfiguration.sms;
 
-import com.alibaba.fastjson.JSON;
 import lombok.extern.slf4j.Slf4j;
-import tech.mhuang.pacebox.core.util.ObjectUtil;
+import tech.mhuang.pacebox.core.chain.BaseChain;
+import tech.mhuang.pacebox.core.chain.ChainAdapter;
 import tech.mhuang.pacebox.springboot.autoconfiguration.sms.domain.SmsSendRequest;
 import tech.mhuang.pacebox.springboot.autoconfiguration.sms.domain.SmsSendResult;
-import tech.mhuang.pacebox.springboot.core.exception.BusinessException;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -47,29 +46,20 @@ public class SmsTemplate implements SmsOperation {
 
     @Override
     public SmsSendResult send(SmsSendRequest smsSendRequest) {
-        log.info("开始发送短信====request:{}", JSON.toJSONString(smsSendRequest));
-        for (SmsSendInterceptor interceptor : interceptors) {
-            interceptor.onRequest(smsSendRequest);
-        }
-        SmsSendResult result;
-        BaseSmsHandler smsHandler = smsHandlerMap.get(smsSendRequest.getType());
-        if (ObjectUtil.isEmpty(smsHandler)) {
-            result = SmsSendResult.builder().success(false)
-                    .message("找不到发送的短信配置")
-                    .throwable(new BusinessException(500, "找不到发送的短信配置")).build();
-        } else {
-            result = smsHandler.send(smsSendRequest);
-        }
-        if (ObjectUtil.isEmpty(result.getThrowable())) {
-            for (SmsSendInterceptor interceptor : interceptors) {
-                interceptor.onResponse(result);
-            }
-        } else {
-            for (SmsSendInterceptor interceptor : interceptors) {
-                interceptor.onError(result.getThrowable());
-            }
-        }
-        log.info("短信发送结果====request:{},response:{}", JSON.toJSONString(smsSendRequest), JSON.toJSONString(result));
-        return result;
+        return doSend(smsSendRequest);
+    }
+
+    /**
+     * 开始发送短信
+     *
+     * @return 短信发送结果
+     */
+    protected SmsSendResult doSend(SmsSendRequest smsSendRequest) {
+        List<SmsSendInterceptor> interceptorList = new ArrayList<>();
+        interceptorList.addAll(interceptors);
+        //最后执行短信模板调用
+        interceptorList.add(new SmsTemplateCallInterceptor(smsHandlerMap));
+        BaseChain<SmsSendRequest, SmsSendResult> chain = new ChainAdapter(interceptorList, 0, smsSendRequest);
+        return chain.procced(smsSendRequest);
     }
 }

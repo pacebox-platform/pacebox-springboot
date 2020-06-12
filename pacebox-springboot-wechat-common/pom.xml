@@ -6,7 +6,7 @@
     <parent>
         <groupId>tech.mhuang.pacebox</groupId>
         <artifactId>pacebox-springboot</artifactId>
-        <version>1.0.8</version>
+        <version>1.0.9</version>
     </parent>
     <artifactId>pacebox-springboot-wechat-common</artifactId>
     <dependencies>

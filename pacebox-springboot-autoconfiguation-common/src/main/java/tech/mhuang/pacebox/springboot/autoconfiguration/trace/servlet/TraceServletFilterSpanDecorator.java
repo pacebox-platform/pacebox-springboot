@@ -7,7 +7,9 @@ import io.opentracing.tag.Tags;
 import lombok.extern.slf4j.Slf4j;
 import tech.mhuang.pacebox.core.io.IOUtil;
 import tech.mhuang.pacebox.core.util.StringUtil;
-import tech.mhuang.pacebox.springboot.core.servlet.WebResponseHeader;
+import tech.mhuang.pacebox.springboot.core.servlet.WebRequestHeader;
+import tech.mhuang.pacebox.springboot.core.servlet.WebRequestStreamHeader;
+import tech.mhuang.pacebox.springboot.core.servlet.WebResponseStreamHeader;
 
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
@@ -21,6 +23,12 @@ import java.util.Enumeration;
 import java.util.HashMap;
 import java.util.Map;
 
+/**
+ * servlet 埋点处理
+ *
+ * @author mhuang
+ * @since 1.0.0
+ */
 @Slf4j
 public class TraceServletFilterSpanDecorator implements ServletFilterSpanDecorator {
 
@@ -36,11 +44,15 @@ public class TraceServletFilterSpanDecorator implements ServletFilterSpanDecorat
             } catch (UnsupportedEncodingException e) {
             }
         }
+        span.setTag("request.cookie",JSON.toJSONString(httpServletRequest.getCookies()));
         span.setTag("request.param", queryParams);
         String requestBody = "";
-        try {
-            requestBody = IOUtil.toString(httpServletRequest.getInputStream());
-        } catch (IOException e) {
+        if(httpServletRequest instanceof WebRequestStreamHeader){
+            try {
+                requestBody = IOUtil.toString(httpServletRequest.getInputStream(),httpServletRequest.getCharacterEncoding());
+            } catch (IOException e) {
+                log.error("获取流失败", e);
+            }
         }
         span.setTag("request.body", requestBody);
         span.setTag("request.header", JSON.toJSONString(getHeadersInfo(httpServletRequest)));
@@ -60,12 +72,10 @@ public class TraceServletFilterSpanDecorator implements ServletFilterSpanDecorat
     @Override
     public void onResponse(HttpServletRequest httpServletRequest, HttpServletResponse httpServletResponse, Span span) {
         Tags.HTTP_STATUS.set(span, httpServletResponse.getStatus());
-        try {
-            WebResponseHeader httpResponse = (WebResponseHeader) httpServletResponse;
-            String content = new String(httpResponse.getContent());
+        if(httpServletResponse instanceof WebResponseStreamHeader){
+            WebResponseStreamHeader httpResponse = (WebResponseStreamHeader)httpServletResponse;
+            String content = new String(httpResponse.getContentAsByteArray());
             span.setTag("response", content);
-        } catch (IOException e) {
-            log.error("应答结果出现异常！", e);
         }
     }
 

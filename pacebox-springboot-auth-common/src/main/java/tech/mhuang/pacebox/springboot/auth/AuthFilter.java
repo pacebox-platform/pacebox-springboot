@@ -14,7 +14,8 @@ import tech.mhuang.pacebox.springboot.core.constans.Global;
 import tech.mhuang.pacebox.springboot.core.exception.BusinessException;
 import tech.mhuang.pacebox.springboot.core.local.GlobalHeaderThreadLocal;
 import tech.mhuang.pacebox.springboot.core.servlet.WebRequestHeader;
-import tech.mhuang.pacebox.springboot.core.servlet.WebResponseHeader;
+import tech.mhuang.pacebox.springboot.core.servlet.WebRequestStreamHeader;
+import tech.mhuang.pacebox.springboot.core.servlet.WebServletRequest;
 import tech.mhuang.pacebox.springboot.core.spring.start.SpringContextHolder;
 import tech.mhuang.pacebox.springboot.core.spring.util.DataUtil;
 import tech.mhuang.pacebox.springboot.core.spring.util.IpUtil;
@@ -59,8 +60,8 @@ public class AuthFilter implements Filter {
             throws IOException, ServletException {
         if (req instanceof HttpServletRequest) {
             try {
-                WebRequestHeader request = (WebRequestHeader) req;
-                WebResponseHeader httpResponse = (WebResponseHeader) response;
+                WebServletRequest request = (WebServletRequest) req;
+                ServletResponse httpResponse = response;
                 logger.info("请求的URL:{},请求类型:{}", request.getRequestURL().toString(), request.getMethod());
                 GlobalHeader globalHeader = new GlobalHeader();
                 globalHeader.setIp(IpUtil.getIp(request));
@@ -113,7 +114,7 @@ public class AuthFilter implements Filter {
                     logger.error("token:{}无效，长度不一致", auth);
                     throw new BusinessException(Result.TOKEN_IS_VALID, Result.TOKEN_IS_VALID_MSG);
                 }
-                chain.doFilter(request, httpResponse);
+                chain.doFilter(request, response);
             } catch (BusinessException e) {
                 response.setContentType("text/json; charset=utf-8");
                 Result<?> result = DataUtil.copyTo(e, Result.class);

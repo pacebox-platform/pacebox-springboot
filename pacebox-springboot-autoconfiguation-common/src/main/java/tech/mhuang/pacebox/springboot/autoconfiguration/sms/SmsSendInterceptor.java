@@ -1,6 +1,7 @@
 package tech.mhuang.pacebox.springboot.autoconfiguration.sms;
 
-import tech.mhuang.pacebox.core.interceptor.BaseInterceptor;
+import tech.mhuang.pacebox.core.chain.BaseChain;
+import tech.mhuang.pacebox.core.chain.BaseInterceptor;
 import tech.mhuang.pacebox.springboot.autoconfiguration.sms.domain.SmsSendRequest;
 import tech.mhuang.pacebox.springboot.autoconfiguration.sms.domain.SmsSendResult;
 
@@ -10,6 +11,6 @@ import tech.mhuang.pacebox.springboot.autoconfiguration.sms.domain.SmsSendResult
  * @author mhuang
  * @since 1.0.7
  */
-public interface SmsSendInterceptor extends BaseInterceptor<SmsSendRequest, SmsSendResult> {
+public interface SmsSendInterceptor extends BaseInterceptor<BaseChain<SmsSendRequest,SmsSendResult>, SmsSendResult> {
 
 }

@@ -1,15 +1,34 @@
 package tech.mhuang.pacebox.springboot.payment.wechat;
 
+import io.netty.handler.ssl.SslContext;
+import io.netty.handler.ssl.SslContextBuilder;
+import io.netty.handler.ssl.util.InsecureTrustManagerFactory;
+import org.apache.http.conn.ssl.NoopHostnameVerifier;
+import org.apache.http.conn.ssl.SSLConnectionSocketFactory;
+import org.apache.http.impl.client.CloseableHttpClient;
+import org.apache.http.impl.client.HttpClients;
+import org.apache.http.ssl.SSLContextBuilder;
+import org.springframework.http.client.HttpComponentsClientHttpRequestFactory;
+import org.springframework.http.client.SimpleClientHttpRequestFactory;
+import org.springframework.http.converter.StringHttpMessageConverter;
+import org.springframework.web.client.RestTemplate;
 import tech.mhuang.pacebox.core.util.StringUtil;
+import tech.mhuang.pacebox.springboot.core.exception.BusinessException;
+import tech.mhuang.pacebox.springboot.core.rest.SingleRestTemplate;
 import tech.mhuang.pacebox.springboot.payment.dto.WechatPayDTO;
 import tech.mhuang.pacebox.springboot.payment.dto.WechatRefundDTO;
-import tech.mhuang.pacebox.springboot.payment.exception.InterchanPayException;
 import tech.mhuang.pacebox.springboot.payment.wechat.util.BigDecimalUtil;
 import tech.mhuang.pacebox.springboot.payment.wechat.util.HttpUtil;
 import tech.mhuang.pacebox.springboot.payment.wechat.util.PayCommonUtil;
 import tech.mhuang.pacebox.springboot.payment.wechat.util.WechatConfigUtil;
 import tech.mhuang.pacebox.springboot.payment.wechat.util.XMLUtil;
 
+import javax.net.ssl.SSLContext;
+import javax.net.ssl.SSLException;
+import java.io.File;
+import java.io.FileInputStream;
+import java.nio.charset.Charset;
+import java.security.KeyStore;
 import java.util.List;
 import java.util.Map;
 import java.util.SortedMap;
@@ -32,6 +51,13 @@ public class WechatPayServer {
     private final static String JSAPI_MODE = "JSAPI";
     private final static List<String> SUPPORT_MODE_LIST = Stream.of(APP_MODE, JSAPI_MODE).collect(Collectors.toList());
 
+    /**
+     * 微信支付
+     *
+     * @param dto 支付的DTO
+     * @return 返回支付实体
+     * @throws Exception 异常
+     */
     public static Map<?, ?> payment(WechatPayDTO dto) throws Exception {
         SortedMap<Object, Object> packageParams = createCommonParmas(dto.getAppId(), dto.getMchId());
         if (SUPPORT_MODE_LIST.contains(dto.getMode().toUpperCase())) {
@@ -41,9 +67,17 @@ public class WechatPayServer {
                 return createJsApiPay(packageParams, dto.getTradeNo(), dto.getSubject(), dto.getAmount(), dto.getApiKey(), dto.getIp(), dto.getNotifyUrl(), dto.getProxyIp(), dto.getProxyPort(), dto.getOpenId());
             }
         }
-        throw new InterchanPayException(500, "暂不支持支付" + dto.getMode() + "方式");
+        throw new BusinessException(500, "暂不支持支付" + dto.getMode() + "方式");
     }
 
+
+    /**
+     * 微信退款
+     *
+     * @param dto 退款的实体
+     * @return 退款结果
+     * @throws Exception 异常
+     */
     public static Map<?, ?> refundOrder(WechatRefundDTO dto) throws Exception {
         SortedMap<Object, Object> packageParams = createCommonParmas(dto.getAppId(), dto.getMchId());
         packageParams.put("out_trade_no", dto.getTradeNo());
@@ -72,7 +106,7 @@ public class WechatPayServer {
         // 签名
         packageParams.put("sign", sign);
         String requestXML = PayCommonUtil.getRequestXml(packageParams);
-        String resXml = HttpUtil.postData(WechatConfigUtil.REFUND_URL, requestXML, null, dto.getProxyIp()
+        String resXml = HttpUtil.postData(WechatConfigUtil.REFUND_URL, requestXML, null, dto.getProxyHost()
                 , dto.getProxyPort());
         return XMLUtil.doXMLParse(resXml);
     }

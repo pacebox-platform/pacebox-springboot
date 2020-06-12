@@ -2,11 +2,16 @@ package tech.mhuang.pacebox.springboot.autoconfiguration;
 
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
+import org.springframework.boot.autoconfigure.web.servlet.DispatcherServletAutoConfiguration;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
+import org.springframework.boot.web.servlet.DelegatingFilterProxyRegistrationBean;
 import org.springframework.boot.web.servlet.FilterRegistrationBean;
+import org.springframework.boot.web.servlet.ServletRegistrationBean;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Import;
+import org.springframework.core.annotation.Order;
+import org.springframework.web.servlet.DispatcherServlet;
 import tech.mhuang.pacebox.core.id.BaseIdeable;
 import tech.mhuang.pacebox.core.id.SnowflakeIdeable;
 import tech.mhuang.pacebox.springboot.autoconfiguration.auth.AuthAutoConfiguration;
@@ -46,11 +51,12 @@ import tech.mhuang.pacebox.springboot.core.spring.start.SpringContextHolder;
 public class SpringBootExtAutoConfiguration {
 
     @Bean
+    @Order(Integer.MIN_VALUE)
     public FilterRegistrationBean<RequestFilter> requestRegisterBean() {
         RequestFilter requestFilter = new RequestFilter();
         FilterRegistrationBean registration = new FilterRegistrationBean();
         registration.setFilter(requestFilter);
-        registration.setOrder(1);
+        registration.setOrder(Integer.MIN_VALUE);
         registration.addUrlPatterns("/*");
         registration.setName("RequestFilter");
         return registration;
@@ -75,7 +81,7 @@ public class SpringBootExtAutoConfiguration {
      */
     @Bean
     @ConditionalOnMissingBean
-    public BaseIdeable snowflake() {
+    public BaseIdeable<String> snowflake() {
         return new SnowflakeIdeable();
     }
 }

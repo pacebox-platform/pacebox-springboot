@@ -48,7 +48,7 @@ public class AuthAutoConfiguration {
         FilterRegistrationBean registrationBean = new FilterRegistrationBean();
         registrationBean.setFilter(authFilter);
         registrationBean.setUrlPatterns(this.properties.getFilterIncludeUrl());
-        registrationBean.setOrder(2);
+        registrationBean.setOrder(200);
         registrationBean.setName("AuthFilter");
         return registrationBean;
     }

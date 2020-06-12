@@ -13,10 +13,10 @@ import com.alipay.api.response.AlipayFundTransToaccountTransferResponse;
 import com.alipay.api.response.AlipayTradeAppPayResponse;
 import com.alipay.api.response.AlipayTradeRefundResponse;
 import tech.mhuang.pacebox.core.util.StringUtil;
+import tech.mhuang.pacebox.springboot.core.exception.BusinessException;
 import tech.mhuang.pacebox.springboot.payment.dto.AliPayDTO;
 import tech.mhuang.pacebox.springboot.payment.dto.AliRefundDTO;
 import tech.mhuang.pacebox.springboot.payment.dto.AliTransDTO;
-import tech.mhuang.pacebox.springboot.payment.exception.InterchanPayException;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -46,7 +46,7 @@ public class AlipayServer {
                     dto.getSubject(),
                     dto.getTradeNo(), dto.getTimeout(), dto.getAmount(), dto.getNotifyUrl());
         }
-        throw new InterchanPayException(500, "暂不支持支付" + dto.getMode() + "方式");
+        throw new BusinessException(500, "暂不支持支付" + dto.getMode() + "方式");
     }
 
     /**
@@ -69,7 +69,7 @@ public class AlipayServer {
             request.setBizModel(model);
             return alipayClient.execute(request);
         } catch (Exception e) {
-            throw new InterchanPayException(500, "退款错误,调用退款失败");
+            throw new BusinessException(500, "退款错误,调用退款失败");
         }
     }
 
