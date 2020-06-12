@@ -60,6 +60,6 @@ public class SmsTemplate implements SmsOperation {
         //最后执行短信模板调用
         interceptorList.add(new SmsTemplateCallInterceptor(smsHandlerMap));
         BaseChain<SmsSendRequest, SmsSendResult> chain = new ChainAdapter(interceptorList, 0, smsSendRequest);
-        return chain.procced(smsSendRequest);
+        return chain.proceed(smsSendRequest);
     }
 }
