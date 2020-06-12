@@ -38,7 +38,7 @@ public class TraceSmsTemplateInteceptor implements SmsSendInterceptor {
         Tags.COMPONENT.set(span, "sms");
         span.setTag("request.body", JSON.toJSONString(request));
         try {
-            result = chain.procced(request);
+            result = chain.proceed(request);
             if (ObjectUtil.isEmpty(result.getThrowable())) {
                 span.setTag("response.body", JSON.toJSONString(result));
             } else {
