@@ -1,20 +1,7 @@
 package tech.mhuang.pacebox.springboot.payment.wechat;
 
-import io.netty.handler.ssl.SslContext;
-import io.netty.handler.ssl.SslContextBuilder;
-import io.netty.handler.ssl.util.InsecureTrustManagerFactory;
-import org.apache.http.conn.ssl.NoopHostnameVerifier;
-import org.apache.http.conn.ssl.SSLConnectionSocketFactory;
-import org.apache.http.impl.client.CloseableHttpClient;
-import org.apache.http.impl.client.HttpClients;
-import org.apache.http.ssl.SSLContextBuilder;
-import org.springframework.http.client.HttpComponentsClientHttpRequestFactory;
-import org.springframework.http.client.SimpleClientHttpRequestFactory;
-import org.springframework.http.converter.StringHttpMessageConverter;
-import org.springframework.web.client.RestTemplate;
 import tech.mhuang.pacebox.core.util.StringUtil;
 import tech.mhuang.pacebox.springboot.core.exception.BusinessException;
-import tech.mhuang.pacebox.springboot.core.rest.SingleRestTemplate;
 import tech.mhuang.pacebox.springboot.payment.dto.WechatPayDTO;
 import tech.mhuang.pacebox.springboot.payment.dto.WechatRefundDTO;
 import tech.mhuang.pacebox.springboot.payment.wechat.util.BigDecimalUtil;
@@ -23,12 +10,6 @@ import tech.mhuang.pacebox.springboot.payment.wechat.util.PayCommonUtil;
 import tech.mhuang.pacebox.springboot.payment.wechat.util.WechatConfigUtil;
 import tech.mhuang.pacebox.springboot.payment.wechat.util.XMLUtil;
 
-import javax.net.ssl.SSLContext;
-import javax.net.ssl.SSLException;
-import java.io.File;
-import java.io.FileInputStream;
-import java.nio.charset.Charset;
-import java.security.KeyStore;
 import java.util.List;
 import java.util.Map;
 import java.util.SortedMap;

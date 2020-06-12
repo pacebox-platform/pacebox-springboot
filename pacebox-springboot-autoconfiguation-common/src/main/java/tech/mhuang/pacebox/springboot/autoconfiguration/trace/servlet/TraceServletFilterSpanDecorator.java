@@ -7,7 +7,6 @@ import io.opentracing.tag.Tags;
 import lombok.extern.slf4j.Slf4j;
 import tech.mhuang.pacebox.core.io.IOUtil;
 import tech.mhuang.pacebox.core.util.StringUtil;
-import tech.mhuang.pacebox.springboot.core.servlet.WebRequestHeader;
 import tech.mhuang.pacebox.springboot.core.servlet.WebRequestStreamHeader;
 import tech.mhuang.pacebox.springboot.core.servlet.WebResponseStreamHeader;
 
@@ -44,12 +43,12 @@ public class TraceServletFilterSpanDecorator implements ServletFilterSpanDecorat
             } catch (UnsupportedEncodingException e) {
             }
         }
-        span.setTag("request.cookie",JSON.toJSONString(httpServletRequest.getCookies()));
+        span.setTag("request.cookie", JSON.toJSONString(httpServletRequest.getCookies()));
         span.setTag("request.param", queryParams);
         String requestBody = "";
-        if(httpServletRequest instanceof WebRequestStreamHeader){
+        if (httpServletRequest instanceof WebRequestStreamHeader) {
             try {
-                requestBody = IOUtil.toString(httpServletRequest.getInputStream(),httpServletRequest.getCharacterEncoding());
+                requestBody = IOUtil.toString(httpServletRequest.getInputStream(), httpServletRequest.getCharacterEncoding());
             } catch (IOException e) {
                 log.error("获取流失败", e);
             }
@@ -72,8 +71,8 @@ public class TraceServletFilterSpanDecorator implements ServletFilterSpanDecorat
     @Override
     public void onResponse(HttpServletRequest httpServletRequest, HttpServletResponse httpServletResponse, Span span) {
         Tags.HTTP_STATUS.set(span, httpServletResponse.getStatus());
-        if(httpServletResponse instanceof WebResponseStreamHeader){
-            WebResponseStreamHeader httpResponse = (WebResponseStreamHeader)httpServletResponse;
+        if (httpServletResponse instanceof WebResponseStreamHeader) {
+            WebResponseStreamHeader httpResponse = (WebResponseStreamHeader) httpServletResponse;
             String content = new String(httpResponse.getContentAsByteArray());
             span.setTag("response", content);
         }

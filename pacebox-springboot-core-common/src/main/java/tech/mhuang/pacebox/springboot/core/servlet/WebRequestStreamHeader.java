@@ -1,7 +1,6 @@
 package tech.mhuang.pacebox.springboot.core.servlet;
 
 import tech.mhuang.pacebox.core.io.IOUtil;
-import tech.mhuang.pacebox.core.util.StringUtil;
 
 import javax.servlet.ServletException;
 import javax.servlet.ServletInputStream;

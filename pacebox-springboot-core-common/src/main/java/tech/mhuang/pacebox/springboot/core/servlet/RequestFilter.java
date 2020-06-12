@@ -1,7 +1,6 @@
 package tech.mhuang.pacebox.springboot.core.servlet;
 
 import org.springframework.web.filter.OncePerRequestFilter;
-import tech.mhuang.pacebox.core.io.IOUtil;
 
 import javax.servlet.FilterChain;
 import javax.servlet.ServletException;
@@ -20,15 +19,15 @@ public class RequestFilter extends OncePerRequestFilter {
         if ((contentType != null) && (contentType.startsWith("multipart/form-data")) && ("POST".equalsIgnoreCase(method))) {
             httpRequest = new WebRequestHeader(request);
             httpResponse = new WebResponseHeader(response);
-        }else{
+        } else {
             httpRequest = new WebRequestStreamHeader(request);
             httpResponse = new WebResponseStreamHeader(response);
         }
-        try{
+        try {
             filterChain.doFilter(httpRequest, httpResponse);
-        }finally {
-            if(httpResponse instanceof WebResponseStreamHeader){
-                ((WebResponseStreamHeader)httpResponse).copyBodyToResponse();
+        } finally {
+            if (httpResponse instanceof WebResponseStreamHeader) {
+                ((WebResponseStreamHeader) httpResponse).copyBodyToResponse();
             }
         }
     }

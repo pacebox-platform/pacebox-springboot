@@ -38,7 +38,7 @@ public class HttpUtil {
         try {
             TrustManager[] e = new TrustManager[]{new TrustAnyTrustManager()};
             SSLContext sslContext = SSLContext.getInstance("TLS");
-            sslContext.init((KeyManager[])null, e, new SecureRandom());
+            sslContext.init((KeyManager[]) null, e, new SecureRandom());
             return sslContext.getSocketFactory();
         } catch (Exception var2) {
             throw new RuntimeException(var2);
@@ -57,9 +57,9 @@ public class HttpUtil {
             } else {
                 conn = url.openConnection();
             }
-            if(conn instanceof HttpsURLConnection) {
-                ((HttpsURLConnection)conn).setSSLSocketFactory(sslSocketFactory);
-                ((HttpsURLConnection)conn).setHostnameVerifier(trustAnyHostnameVerifier);
+            if (conn instanceof HttpsURLConnection) {
+                ((HttpsURLConnection) conn).setSSLSocketFactory(sslSocketFactory);
+                ((HttpsURLConnection) conn).setHostnameVerifier(trustAnyHostnameVerifier);
             }
 
             conn.setDoOutput(true);

@@ -37,11 +37,11 @@ public class TraceSmsTemplateInteceptor implements SmsSendInterceptor {
                 .start();
         Tags.COMPONENT.set(span, "sms");
         span.setTag("request.body", JSON.toJSONString(request));
-        try{
+        try {
             result = chain.procced(request);
             if (ObjectUtil.isEmpty(result.getThrowable())) {
                 span.setTag("response.body", JSON.toJSONString(result));
-            }else{
+            } else {
                 Tags.ERROR.set(span, true);
                 Throwable e = result.getThrowable();
                 StackTraceElement[] stes = e.getStackTrace();
@@ -56,8 +56,7 @@ public class TraceSmsTemplateInteceptor implements SmsSendInterceptor {
                 basicDict.set("event", Tags.ERROR.getKey()).set("error.object", e).set("error.detail", errDetailMsg);
                 span.log(basicDict);
             }
-        }
-        finally {
+        } finally {
             span.finish();
         }
         return result;

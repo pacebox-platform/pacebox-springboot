@@ -11,6 +11,6 @@ import tech.mhuang.pacebox.springboot.autoconfiguration.sms.domain.SmsSendResult
  * @author mhuang
  * @since 1.0.7
  */
-public interface SmsSendInterceptor extends BaseInterceptor<BaseChain<SmsSendRequest,SmsSendResult>, SmsSendResult> {
+public interface SmsSendInterceptor extends BaseInterceptor<BaseChain<SmsSendRequest, SmsSendResult>, SmsSendResult> {
 
 }

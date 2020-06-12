@@ -1,6 +1,5 @@
 package tech.mhuang.pacebox.springboot.autoconfiguration.sms.tencent;
 
-import com.alibaba.fastjson.JSON;
 import com.tencentcloudapi.common.Credential;
 import com.tencentcloudapi.common.exception.TencentCloudSDKException;
 import com.tencentcloudapi.common.profile.ClientProfile;
@@ -8,7 +7,6 @@ import com.tencentcloudapi.common.profile.HttpProfile;
 import com.tencentcloudapi.sms.v20190711.SmsClient;
 import com.tencentcloudapi.sms.v20190711.models.SendSmsRequest;
 import com.tencentcloudapi.sms.v20190711.models.SendSmsResponse;
-import com.tencentcloudapi.sms.v20190711.models.SendStatus;
 import tech.mhuang.pacebox.core.exception.ExceptionUtil;
 import tech.mhuang.pacebox.core.util.StringUtil;
 import tech.mhuang.pacebox.springboot.autoconfiguration.sms.BaseSmsHandler;
@@ -31,19 +29,20 @@ public class TencentSmsHandler implements BaseSmsHandler {
     private SmsFieldProperties properties;
 
     private SmsClient client;
+
     @Override
     public void setFieldProperties(SmsFieldProperties properties) {
         this.properties = properties;
-        Credential credential = new Credential(properties.getAccessKey(),properties.getAccessSecret());
+        Credential credential = new Credential(properties.getAccessKey(), properties.getAccessSecret());
         ClientProfile clientProfile = new ClientProfile();
         HttpProfile httpProfile = clientProfile.getHttpProfile();
         httpProfile.setEndpoint(properties.getRegion());
         httpProfile.setReqMethod("POST");
-        if(properties.isUseProxy()){
+        if (properties.isUseProxy()) {
             httpProfile.setProxyHost(properties.getProxyHost());
             httpProfile.setProxyPort(properties.getProxyPort());
         }
-        this.client = new SmsClient(credential, "",clientProfile);
+        this.client = new SmsClient(credential, "", clientProfile);
     }
 
     @Override
@@ -53,12 +52,12 @@ public class TencentSmsHandler implements BaseSmsHandler {
         request.setSmsSdkAppid(smsSendRequest.getAppId());
         request.setTemplateID(smsSendRequest.getTemplateCode());
         request.setSign(smsSendRequest.getSign());
-        String[] mobile = StringUtil.split(smsSendRequest.getMobile(),",");
+        String[] mobile = StringUtil.split(smsSendRequest.getMobile(), ",");
         request.setPhoneNumberSet(mobile);
         Set<String> keys = smsSendRequest.getTemplateParam().keySet();
         List<String> templateParam = new ArrayList<>(keys.size());
-        for(String key:keys){
-            templateParam.add(smsSendRequest.getTemplateParam().get(key,String.class));
+        for (String key : keys) {
+            templateParam.add(smsSendRequest.getTemplateParam().get(key, String.class));
         }
         request.setTemplateParamSet((String[]) templateParam.toArray());
         try {
