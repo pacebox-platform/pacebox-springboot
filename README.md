@@ -21,6 +21,12 @@ pacebox-springboot 是一个基于pacebox & springboot融合的工具包、将pa
         - datasecure（数据保护）
         - swagger
         - wechat
+        - sms（短信）
+        - trace（opentracing埋点）
+        - rest（resttemplate封装）
+        - auth（基于jwt权限）
+        - redis（redisTemplate封装）
+        - jackson（jackson默认配置）
     - interchan-core-common      核心处理工具包
     - interchan-payment-common   支付工具包
     - interchan-protocol-common  协议工具包
