@@ -58,5 +58,7 @@ pacebox-springboot 是一个基于pacebox & springboot融合的工具包、将pa
 [点击访问源码](http://gitee.com/pacebox/inter-boot-demo)
 ### springcloud
 [点击访问源码](http://gitee.com/pacebox/inter-micro-demo)
+### 代码生成器
+[点击访问源码](http://gitee.com/pacebox/inter-boot-generator)
 > 注意
 > pacebox只支持jdk1.8以上的版本
