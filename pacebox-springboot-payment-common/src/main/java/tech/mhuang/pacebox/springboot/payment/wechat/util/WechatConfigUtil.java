@@ -4,6 +4,7 @@ import tech.mhuang.pacebox.core.date.DatePattern;
 import tech.mhuang.pacebox.core.date.DateTimeUtil;
 
 import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.util.SortedMap;
 
 /**
@@ -28,8 +29,7 @@ public class WechatConfigUtil {
     public static void commonParams(SortedMap<Object, Object> packageParams, String appId, String mchId) {
         // 账号信息
         // 生成随机字符串
-        String currTime = DateTimeUtil.fromDateTime(LocalDateTime.now(), DatePattern.PURE_DATETIME_PATTERN);
-        String strTime = currTime.substring(8, 14);
+        String strTime = LocalTime.now().format(DatePattern.PURE_TIME_FORMAT);
         String strRandom = PayCommonUtil.buildRandom(4) + "";
         String nonce_str = strTime + strRandom;
         // 公众账号ID

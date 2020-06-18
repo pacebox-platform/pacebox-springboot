@@ -41,6 +41,7 @@ public class WebRequestHeader extends HttpServletRequestWrapper implements WebSe
      * @param name  放入header的key
      * @param value 放入header的value
      */
+    @Override
     public void putHeader(String name, String value) {
         this.customHeaders.put(name, value);
     }
@@ -189,12 +190,6 @@ public class WebRequestHeader extends HttpServletRequestWrapper implements WebSe
 
     @Override
     public boolean isRequestedSessionIdFromURL() {
-        return request.isRequestedSessionIdFromURL();
-    }
-
-    @Override
-    @Deprecated
-    public boolean isRequestedSessionIdFromUrl() {
         return request.isRequestedSessionIdFromURL();
     }
 

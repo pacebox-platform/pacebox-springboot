@@ -20,16 +20,16 @@ import org.apache.ibatis.session.Configuration;
 import org.apache.ibatis.session.ResultHandler;
 import org.apache.ibatis.session.RowBounds;
 import org.apache.ibatis.type.TypeHandlerRegistry;
+import tech.mhuang.pacebox.core.date.DateTimeUtil;
 import tech.mhuang.pacebox.core.dict.BasicDict;
 import tech.mhuang.pacebox.core.timer.SystemClock;
 import tech.mhuang.pacebox.core.util.CollectionUtil;
 import tech.mhuang.pacebox.core.util.ObjectUtil;
 
 import javax.sql.DataSource;
-import java.text.DateFormat;
+import java.time.LocalDateTime;
 import java.util.Date;
 import java.util.List;
-import java.util.Locale;
 import java.util.Properties;
 import java.util.regex.Matcher;
 
@@ -103,14 +103,12 @@ public class TraceMybatisInterceptor implements Interceptor {
     }
 
 
-    final static DateFormat formatter = DateFormat.getDateTimeInstance(DateFormat.DEFAULT, DateFormat.DEFAULT, Locale.CHINA);
-
     private static String getParameterValue(Object obj) {
         String value;
         if (obj instanceof String) {
             value = new StringBuilder().append("'").append(obj.toString()).append("'").toString();
         } else if (obj instanceof Date) {
-            value = new StringBuilder().append("'").append(formatter.format(new Date())).append("'").toString();
+            value = new StringBuilder().append("'").append(DateTimeUtil.fromDateTime(LocalDateTime.now())).append("'").toString();
         } else {
             if (obj != null) {
                 value = obj.toString();

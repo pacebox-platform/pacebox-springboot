@@ -1,11 +1,16 @@
 package tech.mhuang.pacebox.springboot.payment.wechat;
 
+import okhttp3.OkHttpClient;
+import okhttp3.Request;
+import okhttp3.RequestBody;
+import okhttp3.Response;
 import tech.mhuang.pacebox.core.util.StringUtil;
 import tech.mhuang.pacebox.springboot.core.exception.BusinessException;
 import tech.mhuang.pacebox.springboot.payment.dto.WechatPayDTO;
 import tech.mhuang.pacebox.springboot.payment.dto.WechatRefundDTO;
+import tech.mhuang.pacebox.springboot.payment.okhttp.OkHttpDataType;
+import tech.mhuang.pacebox.springboot.payment.okhttp.OkhttpClientUtil;
 import tech.mhuang.pacebox.springboot.payment.wechat.util.BigDecimalUtil;
-import tech.mhuang.pacebox.springboot.payment.wechat.util.HttpUtil;
 import tech.mhuang.pacebox.springboot.payment.wechat.util.PayCommonUtil;
 import tech.mhuang.pacebox.springboot.payment.wechat.util.WechatConfigUtil;
 import tech.mhuang.pacebox.springboot.payment.wechat.util.XMLUtil;
@@ -86,16 +91,22 @@ public class WechatPayServer {
         String sign = PayCommonUtil.createSign("UTF-8", packageParams, dto.getApiKey());
         // 签名
         packageParams.put("sign", sign);
-        String requestXML = PayCommonUtil.getRequestXml(packageParams);
-        String resXml = HttpUtil.postData(WechatConfigUtil.REFUND_URL, requestXML, null, dto.getProxyHost()
-                , dto.getProxyPort());
-        return XMLUtil.doXMLParse(resXml);
+        String requestXml = PayCommonUtil.getRequestXml(packageParams);
+        OkHttpClient okHttpClient = OkhttpClientUtil.genOkHttpClient(dto.getProxyHost(), dto.getProxyPort(), dto.getCertPath(), dto.getMchId());
+        Request request = new Request.Builder().url(WechatConfigUtil.REFUND_URL)
+                .post(RequestBody.create(OkHttpDataType.XML_DATA_TYPE, requestXml))
+                .build();
+        Response response = okHttpClient.newCall(request).execute();
+        if (response.isSuccessful()) {
+            return XMLUtil.doXmlParse(response.body().string());
+        } else {
+            throw new BusinessException(500, response.message());
+        }
     }
 
     public static SortedMap<Object, Object> createCommonParmas(String appId, String mchId) {
         SortedMap<Object, Object> packageParams = new TreeMap<>();
         WechatConfigUtil.commonParams(packageParams, appId, mchId);
-
         return packageParams;
     }
 
@@ -144,8 +155,16 @@ public class WechatPayServer {
         //密匙
         packageParams.put("sign", sign);
         // 签名
-        String requestXML = PayCommonUtil.getRequestXml(packageParams);
-        String resXml = HttpUtil.postData(WechatConfigUtil.UNIFIED_ORDER_URL, requestXML, null, proxyIp, proxyPort);
-        return XMLUtil.doXMLParse(resXml);
+        String requestXml = PayCommonUtil.getRequestXml(packageParams);
+        OkHttpClient okHttpClient = OkhttpClientUtil.genOkHttpClient(proxyIp, proxyPort);
+        Request request = new Request.Builder().url(WechatConfigUtil.UNIFIED_ORDER_URL)
+                .post(RequestBody.create(OkHttpDataType.XML_DATA_TYPE, requestXml))
+                .build();
+        Response response = okHttpClient.newCall(request).execute();
+        if (response.isSuccessful()) {
+            return XMLUtil.doXmlParse(response.body().string());
+        } else {
+            throw new BusinessException(500, response.message());
+        }
     }
 }

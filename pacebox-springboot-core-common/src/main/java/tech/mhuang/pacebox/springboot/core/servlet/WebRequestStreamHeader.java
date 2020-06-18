@@ -4,9 +4,9 @@ import tech.mhuang.pacebox.core.io.IOUtil;
 
 import javax.servlet.ServletException;
 import javax.servlet.ServletInputStream;
-import javax.servlet.ServletRequestWrapper;
 import javax.servlet.http.Cookie;
 import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletRequestWrapper;
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
 import javax.servlet.http.HttpUpgradeHandler;
@@ -29,7 +29,7 @@ import java.util.Set;
  * @author mhuang
  * @since 1.0.0
  */
-public class WebRequestStreamHeader extends ServletRequestWrapper implements WebServletRequest {
+public class WebRequestStreamHeader extends HttpServletRequestWrapper implements WebServletRequest {
 
     private byte[] body;
     private final Map<String, String> customHeaders;
@@ -197,12 +197,6 @@ public class WebRequestStreamHeader extends ServletRequestWrapper implements Web
 
     @Override
     public boolean isRequestedSessionIdFromURL() {
-        return request.isRequestedSessionIdFromURL();
-    }
-
-    @Override
-    @Deprecated
-    public boolean isRequestedSessionIdFromUrl() {
         return request.isRequestedSessionIdFromURL();
     }
 

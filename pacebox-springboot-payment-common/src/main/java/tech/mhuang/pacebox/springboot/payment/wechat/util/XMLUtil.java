@@ -15,7 +15,7 @@ import java.util.Map;
 
 public class XMLUtil {
 
-    public static Map doXMLParse(String strxml) throws JDOMException, IOException {
+    public static Map doXmlParse(String strxml) throws JDOMException, IOException {
         strxml = strxml.replaceFirst("encoding=\".*\"", "encoding=\"UTF-8\"");
 
         if (null == strxml || "".equals(strxml)) {

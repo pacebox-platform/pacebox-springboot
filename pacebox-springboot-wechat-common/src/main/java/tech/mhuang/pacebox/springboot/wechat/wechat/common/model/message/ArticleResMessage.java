@@ -50,13 +50,13 @@ public class ArticleResMessage extends BaseMessage implements Serializable {
         addArticle(Article.getArticle(title, descption, picUrl, url));
     }
 
-    public void addJSONArticle(Article article) {
+    public void addJsonArticle(Article article) {
         articleList.articles.add(article);
         articleCount = articleList.articles.size();
     }
 
-    public void addJSONArticle(String title, String descption, String picUrl, String url) {
-        addJSONArticle(Article.getArticle(title, descption, picUrl, url));
+    public void addJsonArticle(String title, String descption, String picUrl, String url) {
+        addJsonArticle(Article.getArticle(title, descption, picUrl, url));
     }
 
     @Data
