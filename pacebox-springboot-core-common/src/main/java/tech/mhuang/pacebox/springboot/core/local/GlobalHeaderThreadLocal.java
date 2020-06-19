@@ -22,7 +22,7 @@ public class GlobalHeaderThreadLocal {
     public static GlobalHeader getOrException() {
         GlobalHeader globalHeader = get();
         if (globalHeader == null || StringUtil.isBlank(globalHeader.getUserId())) {
-            throw new BusinessException(Result.TOKEN_IS_VALID, Result.TOKEN_IS_VALID_MSG);
+            throw new BusinessException(Result.TOKEN_EXPIRED, Result.TOKEN_IS_VALID_MSG);
         }
         return globalHeader;
     }

@@ -5,7 +5,7 @@
 
     <groupId>tech.mhuang.pacebox</groupId>
     <artifactId>pacebox-springboot</artifactId>
-    <version>1.1.0</version>
+   <version>1.1.1</version>
     <packaging>pom</packaging>
     <name>springboot component extension package</name>
     <url>http://gitee.com/pacebox/pacebox-springboot.git</url>
@@ -15,9 +15,9 @@
         <project.reporting.outputEncoding>utf-8</project.reporting.outputEncoding>
         <java.version>1.8</java.version>
         <pacebox.core.version>1.0.5</pacebox.core.version>
-        <pacebox.jwt.version>1.0.0</pacebox.jwt.version>
-        <pacebox.kafka.version>1.0.0</pacebox.kafka.version>
-        <pacebox.elasticsearch.version>1.0.0</pacebox.elasticsearch.version>
+        <pacebox.jwt.version>1.0.1</pacebox.jwt.version>
+        <pacebox.kafka.version>1.0.1</pacebox.kafka.version>
+        <pacebox.elasticsearch.version>1.0.1</pacebox.elasticsearch.version>
         <bootstrap.swagger.version>2.0.3</bootstrap.swagger.version>
         <jdom.version>2.0.6</jdom.version>
         <dom4j.version>2.1.3</dom4j.version>

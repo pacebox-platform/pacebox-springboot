@@ -44,6 +44,11 @@ public class SmsTemplate implements SmsOperation {
         this.interceptors = interceptors;
     }
 
+    /**
+     * 发送短信
+     * @param smsSendRequest 短信请求参数
+     * @return 短信发送结果
+     */
     @Override
     public SmsSendResult send(SmsSendRequest smsSendRequest) {
         return doSend(smsSendRequest);
@@ -51,7 +56,7 @@ public class SmsTemplate implements SmsOperation {
 
     /**
      * 开始发送短信
-     *
+     * @param smsSendRequest 短信请求参数
      * @return 短信发送结果
      */
     protected SmsSendResult doSend(SmsSendRequest smsSendRequest) {

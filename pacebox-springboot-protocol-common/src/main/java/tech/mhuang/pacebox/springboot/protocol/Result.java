@@ -22,12 +22,11 @@ public class Result<T> {
     public static final int SYS_FAILD = 500;
     public static final int SYS_RESULT_FAILD = 202;
     public static final int TOKEN_EXPIRED = 401;
-    public static final int TOKEN_IS_VALID = 406;
 
     public static final String SUCCESS_MSG = "操作成功";
     public static final String FAILD_MSG = "操作失败";
-    public static final String TOKEN_EXPIRED_MSG = "Token已经过期";
-    public static final String TOKEN_IS_VALID_MSG = "Token无效";
+    public static final String TOKEN_EXPIRED_MSG = "当前用户登录已过期,请重新登录";
+    public static final String TOKEN_IS_VALID_MSG = "非法访问,请重新登录";
 
     @ApiModelProperty(value = "返回状态")
     private int code;
@@ -86,6 +85,6 @@ public class Result<T> {
     }
 
     public static Result<?> tokenValid() {
-        return new Result<>(TOKEN_IS_VALID, TOKEN_IS_VALID_MSG);
+        return new Result<>(TOKEN_EXPIRED, TOKEN_IS_VALID_MSG);
     }
 }
