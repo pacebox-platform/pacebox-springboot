@@ -13,27 +13,24 @@ pacebox-springboot 基于pacebox & springboot 融合的工具包
 pacebox-springboot 是一个基于pacebox & springboot融合的工具包、将pacebox以及springboot无缝接入
 ## 结构
 ```
-    - interchan-auth-common     权限拦截器工具包
-    - interchan-autoconfiguation springboot 自动注入工具包
-        - jwt   
-        - kafka 
-        - elasticsearch
+    - pacebox.springboot-auth-common     权限拦截器工具包
+    - pacebox.springboot-autoconfiguation  自动注入工具包（根据配置开关进行自行使用）
+        - jwt (基于pacebox-jwt）提供的springboot支持
+        - kafka （基于pacebox-kafka)提供的springboot支持
+        - elasticsearch （基于pacebox-elasticsearch)提供的springboot支持
         - datasecure（数据保护）
-        - swagger
-        - wechat
-        - sms（短信）
-        - trace（opentracing埋点）
-        - rest（resttemplate封装）
-        - auth（基于jwt权限）
-        - redis（redisTemplate封装）
-        - jackson（jackson默认配置）
-    - interchan-core-common      核心处理工具包
-    - interchan-payment-common   支付工具包
-    - interchan-protocol-common  协议工具包
-    - interchan-redis-common     基于redisTemplate简单封装工具包
-    - interchan-redis-kafka-middle-common  kafka消费数据通过aop写入redis的工具包
-    - interchan-starter-common   启动依赖工具包
-    - interchan-wechat-common    微信封装工具包（包含小程序和微信公众号、原jwechat项目）
+        - swagger 在线接口、基于knife4j封装（支持gateway、servlet配置）
+        - wechat 微信相关服务开关
+        - sms 短信配置（支持腾讯、阿里、百度）短信接口
+        - oss 文件配置（支持腾讯COS、阿里OSS、百度BOS）接口
+        - trace 链路追踪 基于opentracing实现、支持restTemplate、webClient、servlet、mybatis、短信埋点
+    - pacebox.springboot-core-common      核心处理工具包
+    - pacebox.springboot-payment-common   支付工具包（支持微信、支付宝支付退款）
+    - pacebox.springboot-protocol-common  协议工具包
+    - pacebox.springboot-redis-common     基于redisTemplate简单封装工具包
+    - pacebox.springboot-redis-kafka-middle-common  kafka消费数据通过aop写入redis的工具包
+    - pacebox.springboot-starter-common   启动依赖工具包
+    - pacebox.springboot-wechat-common    微信封装工具包（包含小程序和微信公众号支持）
 ```
 
 ## 安装
@@ -54,11 +51,11 @@ pacebox-springboot 是一个基于pacebox & springboot融合的工具包、将pa
 
 ## demo案例
 
-### springboot
+### SpringBoot
 [点击访问源码](http://gitee.com/pacebox/inter-boot-demo)
-### springcloud
+### SpringCloud
 [点击访问源码](http://gitee.com/pacebox/inter-micro-demo)
 ### 代码生成器
-[点击访问源码](http://gitee.com/pacebox/inter-boot-generator)
+[点击访问源码](http://gitee.com/pacebox/inter-boot-fastdfs)
 > 注意
 > pacebox只支持jdk1.8以上的版本
