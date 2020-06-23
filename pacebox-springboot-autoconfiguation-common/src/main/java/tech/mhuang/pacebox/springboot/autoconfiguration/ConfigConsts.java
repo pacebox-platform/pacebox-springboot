@@ -19,6 +19,7 @@ public class ConfigConsts {
     public static final String WECHAT = PROP + "wechat";
     public static final String WECHAT_POOL = WECHAT + ".pool";
     public static final String SMS = PROP + "sms";
+    public static final String OSS = PROP + "oss";
 
     public static final String ENABLE = "enable";
     public static final String TRACE = PROP + "trace";

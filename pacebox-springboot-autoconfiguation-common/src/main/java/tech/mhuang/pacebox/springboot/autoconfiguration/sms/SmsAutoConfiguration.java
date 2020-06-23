@@ -8,8 +8,12 @@ import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import tech.mhuang.pacebox.sms.BaseSmsHandler;
+import tech.mhuang.pacebox.sms.SmsFieldProperties;
+import tech.mhuang.pacebox.sms.SmsOperation;
+import tech.mhuang.pacebox.sms.SmsTemplate;
+import tech.mhuang.pacebox.sms.inteceptor.SmsSendInterceptor;
 import tech.mhuang.pacebox.springboot.autoconfiguration.ConfigConsts;
-import tech.mhuang.pacebox.springboot.autoconfiguration.sms.domain.SmsProperties;
 
 import javax.annotation.PostConstruct;
 import java.util.List;
@@ -57,9 +61,7 @@ public class SmsAutoConfiguration {
                 BaseSmsHandler smsHandler = fieldProperties.getDriver().newInstance();
                 smsHandler.setFieldProperties(smsHandlerMap.get(key));
                 smsTemplate.addHandler(key, smsHandler);
-            } catch (InstantiationException e) {
-                log.error("获取短信处理类失败", e);
-            } catch (IllegalAccessException e) {
+            } catch (Exception e) {
                 log.error("获取短信处理类失败", e);
             }
         }

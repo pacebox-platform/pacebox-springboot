@@ -1,4 +1,4 @@
-package tech.mhuang.pacebox.springboot.core.page;
+package tech.mhuang.pacebox.springboot.core.protocol.page;
 
 import tech.mhuang.pacebox.springboot.protocol.data.PageDTO;
 

@@ -8,9 +8,9 @@ import lombok.extern.slf4j.Slf4j;
 import tech.mhuang.pacebox.core.chain.BaseChain;
 import tech.mhuang.pacebox.core.dict.BasicDict;
 import tech.mhuang.pacebox.core.util.ObjectUtil;
-import tech.mhuang.pacebox.springboot.autoconfiguration.sms.SmsSendInterceptor;
-import tech.mhuang.pacebox.springboot.autoconfiguration.sms.domain.SmsSendRequest;
-import tech.mhuang.pacebox.springboot.autoconfiguration.sms.domain.SmsSendResult;
+import tech.mhuang.pacebox.sms.domain.SmsSendRequest;
+import tech.mhuang.pacebox.sms.domain.SmsSendResult;
+import tech.mhuang.pacebox.sms.inteceptor.SmsSendInterceptor;
 
 /**
  * 短信埋点

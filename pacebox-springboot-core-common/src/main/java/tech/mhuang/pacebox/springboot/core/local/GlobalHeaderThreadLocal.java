@@ -1,7 +1,7 @@
 package tech.mhuang.pacebox.springboot.core.local;
 
+import tech.mhuang.pacebox.core.exception.BusinessException;
 import tech.mhuang.pacebox.core.util.StringUtil;
-import tech.mhuang.pacebox.springboot.core.exception.BusinessException;
 import tech.mhuang.pacebox.springboot.protocol.GlobalHeader;
 import tech.mhuang.pacebox.springboot.protocol.Result;
 

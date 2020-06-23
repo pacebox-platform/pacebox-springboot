@@ -5,6 +5,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseBody;
+import tech.mhuang.pacebox.core.exception.BusinessException;
 import tech.mhuang.pacebox.springboot.protocol.Result;
 
 import javax.servlet.http.HttpServletRequest;

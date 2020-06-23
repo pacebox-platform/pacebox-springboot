@@ -5,7 +5,7 @@
     <parent>
         <groupId>tech.mhuang.pacebox</groupId>
         <artifactId>pacebox-springboot</artifactId>
-       <version>1.1.1</version>
+       <version>1.1.2</version>
     </parent>
     <modelVersion>4.0.0</modelVersion>
     <artifactId>pacebox-springboot-autoconfiguation-common</artifactId>
@@ -117,18 +117,13 @@
             <scope>provided</scope>
         </dependency>
         <dependency>
-            <groupId>com.aliyun</groupId>
-            <artifactId>aliyun-java-sdk-core</artifactId>
+            <groupId>tech.mhuang.pacebox</groupId>
+            <artifactId>pacebox-sms</artifactId>
             <scope>provided</scope>
         </dependency>
         <dependency>
-            <groupId>com.tencentcloudapi</groupId>
-            <artifactId>tencentcloud-sdk-java</artifactId>
-            <scope>provided</scope>
-        </dependency>
-        <dependency>
-            <groupId>com.baidubce</groupId>
-            <artifactId>bce-java-sdk</artifactId>
+            <groupId>tech.mhuang.pacebox</groupId>
+            <artifactId>pacebox-oss</artifactId>
             <scope>provided</scope>
         </dependency>
     </dependencies>

@@ -5,7 +5,7 @@
 
     <groupId>tech.mhuang.pacebox</groupId>
     <artifactId>pacebox-springboot</artifactId>
-   <version>1.1.1</version>
+    <version>1.1.2</version>
     <packaging>pom</packaging>
     <name>springboot component extension package</name>
     <url>http://gitee.com/pacebox/pacebox-springboot.git</url>
@@ -14,7 +14,7 @@
         <project.build.sourceEncoding>utf-8</project.build.sourceEncoding>
         <project.reporting.outputEncoding>utf-8</project.reporting.outputEncoding>
         <java.version>1.8</java.version>
-        <pacebox.core.version>1.0.5</pacebox.core.version>
+        <pacebox.core.version>1.0.6</pacebox.core.version>
         <pacebox.jwt.version>1.0.1</pacebox.jwt.version>
         <pacebox.kafka.version>1.0.1</pacebox.kafka.version>
         <pacebox.elasticsearch.version>1.0.1</pacebox.elasticsearch.version>
@@ -27,9 +27,16 @@
         <fastjson.version>1.2.71</fastjson.version>
         <xstream.version>1.4.12</xstream.version>
         <resthigh.client.version>7.5.0</resthigh.client.version>
+        <!--短信-->
+        <pacebox.sms.version>1.0.0</pacebox.sms.version>
         <aliyun.sdk.core.version>4.5.2</aliyun.sdk.core.version>
         <tencent.sdk.core.version>3.1.72</tencent.sdk.core.version>
+        <!--百度短信和bos-->
         <bce.sdk.core.version>0.10.110</bce.sdk.core.version>
+        <!--oss-->
+        <pacebox.oss.version>1.0.0</pacebox.oss.version>
+        <aliyun.oss.version>3.10.0</aliyun.oss.version>
+        <tencent.oss.version>5.6.25</tencent.oss.version>
     </properties>
     <parent>
         <groupId>org.springframework.boot</groupId>
@@ -126,6 +133,27 @@
                 <groupId>org.dom4j</groupId>
                 <artifactId>dom4j</artifactId>
                 <version>${dom4j.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>tech.mhuang.pacebox</groupId>
+                <artifactId>pacebox-oss</artifactId>
+                <version>${pacebox.oss.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.aliyun.oss</groupId>
+                <artifactId>aliyun-sdk-oss</artifactId>
+                <version>${aliyun.oss.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.qcloud</groupId>
+                <artifactId>cos_api</artifactId>
+                <version>${tencent.oss.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>tech.mhuang.pacebox</groupId>
+                <artifactId>pacebox-sms</artifactId>
+                <version>${pacebox.oss.version}</version>
             </dependency>
             <dependency>
                 <groupId>com.aliyun</groupId>

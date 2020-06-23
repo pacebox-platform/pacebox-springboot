@@ -1,9 +1,9 @@
-package tech.mhuang.pacebox.springboot.autoconfiguration.sms.domain;
+package tech.mhuang.pacebox.springboot.autoconfiguration.sms;
 
 import lombok.Data;
 import org.springframework.boot.context.properties.ConfigurationProperties;
+import tech.mhuang.pacebox.sms.SmsFieldProperties;
 import tech.mhuang.pacebox.springboot.autoconfiguration.ConfigConsts;
-import tech.mhuang.pacebox.springboot.autoconfiguration.sms.SmsFieldProperties;
 
 import java.util.HashMap;
 import java.util.Map;
