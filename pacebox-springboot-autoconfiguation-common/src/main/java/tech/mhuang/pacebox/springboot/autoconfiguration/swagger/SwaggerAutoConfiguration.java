@@ -85,10 +85,9 @@ public class SwaggerAutoConfiguration {
         if (CollectionUtil.isEmpty(this.properties.getGlobalRespMsg())) {
             this.properties.addResp(200, "请求成功");
             this.properties.addResp(202, "请求成功,但是有警告相关");
-            this.properties.addResp(401, "错误的Token（权限）");
+            this.properties.addResp(401, "用户Token问题");
             this.properties.addResp(403, "无权限访问");
             this.properties.addResp(404, "无路径响应");
-            this.properties.addResp(406, "登录已过期");
             this.properties.addResp(500, "系统内部错误");
         }
         return this.properties.getGlobalRespMsg().stream().map(response -> {

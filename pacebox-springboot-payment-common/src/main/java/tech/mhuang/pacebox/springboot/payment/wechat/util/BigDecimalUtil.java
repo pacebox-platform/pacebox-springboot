@@ -14,7 +14,7 @@ public class BigDecimalUtil {
      * @return BigDecimal
      */
     public static BigDecimal divide(String arg1, String arg2) {
-        return convertBigDesimal(arg1, arg2, BigDesimalType.DIVIDE);
+        return convertBigDesimal(arg1, arg2, BigDecimalType.DIVIDE);
     }
 
     /**
@@ -25,7 +25,7 @@ public class BigDecimalUtil {
      * @return BigDecimal
      */
     public static BigDecimal mul(String arg1, String arg2) {
-        return convertBigDesimal(arg1, arg2, BigDesimalType.MULTIPLY);
+        return convertBigDesimal(arg1, arg2, BigDecimalType.MULTIPLY);
     }
 
     /**
@@ -36,7 +36,7 @@ public class BigDecimalUtil {
      * @return BigDecimal
      */
     public static BigDecimal sub(String arg1, String arg2) {
-        return convertBigDesimal(arg1, arg2, BigDesimalType.SUBTRACT);
+        return convertBigDesimal(arg1, arg2, BigDecimalType.SUBTRACT);
     }
 
     /**
@@ -47,7 +47,7 @@ public class BigDecimalUtil {
      * @return BigDecimal
      */
     public static BigDecimal add(String arg1, String arg2) {
-        return convertBigDesimal(arg1, arg2, BigDesimalType.ADD);
+        return convertBigDesimal(arg1, arg2, BigDecimalType.ADD);
     }
 
     /**
@@ -61,11 +61,11 @@ public class BigDecimalUtil {
         return add(arg1, arg2).toString();
     }
 
-    private enum BigDesimalType {
+    private enum BigDecimalType {
         ADD, SUBTRACT, MULTIPLY, DIVIDE
     }
 
-    private static BigDecimal convertBigDesimal(String arg1, String arg2, BigDesimalType type) {
+    private static BigDecimal convertBigDesimal(String arg1, String arg2, BigDecimalType type) {
         if (StringUtil.isEmpty(arg1)) {
             arg1 = "0.0";
         }
@@ -75,13 +75,13 @@ public class BigDecimalUtil {
         BigDecimal big1 = new BigDecimal(arg1);
         BigDecimal big2 = new BigDecimal(arg2);
         BigDecimal big3 = null;
-        if (type == BigDesimalType.ADD) {
+        if (type == BigDecimalType.ADD) {
             big3 = big1.add(big2);
-        } else if (type == BigDesimalType.SUBTRACT) {
+        } else if (type == BigDecimalType.SUBTRACT) {
             big3 = big1.subtract(big2);
-        } else if (type == BigDesimalType.MULTIPLY) {
+        } else if (type == BigDecimalType.MULTIPLY) {
             big3 = big1.multiply(big2);
-        } else if (type == BigDesimalType.DIVIDE) {
+        } else if (type == BigDecimalType.DIVIDE) {
             if (Double.parseDouble(arg2) != 0) {
                 big3 = big1.divide(big2, 2, BigDecimal.ROUND_HALF_EVEN);
             } else {

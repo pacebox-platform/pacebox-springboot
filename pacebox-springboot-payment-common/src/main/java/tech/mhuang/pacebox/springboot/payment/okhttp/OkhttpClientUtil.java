@@ -59,12 +59,12 @@ public class OkhttpClientUtil {
             clientBuilder.proxy(new Proxy(Proxy.Type.HTTP, new InetSocketAddress(proxyHost, proxyPort)));
         }
         if (StringUtil.isNotEmpty(certPath)) {
-            clientBuilder.sslSocketFactory(getSSLContext(certPath, certPass).getSocketFactory(), new TrustAnyTrustManager());
+            clientBuilder.sslSocketFactory(getSslContext(certPath, certPass).getSocketFactory(), new TrustAnyTrustManager());
         }
         return clientBuilder.build();
     }
 
-    public static SSLContext getSSLContext(String certPath, String certPass) {
+    public static SSLContext getSslContext(String certPath, String certPass) {
         try {
             KeyStore clientStore = KeyStore.getInstance("PKCS12");
             FileInputStream inputStream = new FileInputStream(new File(certPath));
