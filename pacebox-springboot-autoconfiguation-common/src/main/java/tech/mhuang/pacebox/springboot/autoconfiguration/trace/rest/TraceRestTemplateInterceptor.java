@@ -18,6 +18,12 @@ import java.io.IOException;
 import java.util.Collections;
 import java.util.List;
 
+/**
+ * restTemplate埋点
+ *
+ * @author mhuang
+ * @since 1.0.0
+ */
 @Slf4j
 public class TraceRestTemplateInterceptor extends TracingRestTemplateInterceptor {
 

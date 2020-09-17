@@ -32,9 +32,11 @@ public abstract class BaseWechatService extends BaseWechatEventService {
     public String manager(Map<String, String> wechatParamsMap) throws Exception {
         String msgType = wechatParamsMap.get("MsgType");
         switch (msgType) {
-            case "event": //事件推送
+            //事件推送
+            case "event":
                 return event(wechatParamsMap);
-            default: //非事件
+            //非事件
+            default:
                 return other(wechatParamsMap);
         }
     }

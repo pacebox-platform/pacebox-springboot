@@ -18,22 +18,39 @@ public class MiniTemplate implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
-    private String touser;//发送的openid
+    /**
+     * 发送的openid
+     */
+    private String touser;
 
+    /**
+     * 模板id
+     */
     @JSONField(name = "template_id")
-    private String templateId = "";//模板id
+    private String templateId = "";
 
+    /**
+     * 跳转的页面
+     */
+    private String page;
 
-    private String page; //跳转的页面
-
+    /**
+     * 表单场景
+     */
     @JSONField(name = "form_id")
-    private String formId; //表单场景
+    private String formId;
 
 
+    /**
+     * 高亮文本
+     */
     @JSONField(name = "emphasis_keyword")
-    private String emphasisKeyword; //高亮
+    private String emphasisKeyword;
 
-    private String color;//默认颜色
+    /**
+     * 默认颜色
+     */
+    private String color;
 
     private Map<String, Map<String, String>> data = new HashMap<>();
 

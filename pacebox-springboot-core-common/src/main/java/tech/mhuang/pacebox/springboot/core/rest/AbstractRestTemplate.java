@@ -61,7 +61,7 @@ public abstract class AbstractRestTemplate extends RestTemplate {
         if (method.equals(HttpMethod.GET) || method.equals(HttpMethod.DELETE)) {
             MultiValueMap<String, String> value = new LinkedMultiValueMap<>();
             if (ObjectUtil.isNotEmpty(params)) {
-                Map tempData = null;
+                Map tempData;
                 if (params instanceof Map) {
                     tempData = (Map) params;
                 } else {
@@ -93,7 +93,7 @@ public abstract class AbstractRestTemplate extends RestTemplate {
      * @return ByteArrayResource资源
      * @throws IOException 完整异常
      */
-    public static ByteArrayResource convertFileToByteArrayResource(File file) throws IOException {
+    public ByteArrayResource convertFileToByteArrayResource(File file) throws IOException {
 
         return new ByteArrayResource(FileUtil.readFileToByteArray(file)) {
             @Override

@@ -4,9 +4,12 @@ import tech.mhuang.pacebox.core.util.CollectionUtil;
 import tech.mhuang.pacebox.core.util.StringUtil;
 import tech.mhuang.pacebox.springboot.protocol.data.BaseTreeNode;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
+import java.util.stream.IntStream;
+import java.util.stream.Stream;
 
 /**
  * 树节点工具类
@@ -16,6 +19,11 @@ import java.util.stream.Collectors;
  */
 public class TreeNodeUtil {
 
+    public static void main(String[] args) {
+        List a=  new ArrayList();
+        a.add(1);
+        a.parallelStream().forEach(System.out::println);
+    }
     /**
      * 将当前列表数据转成封装成树状图数据
      *

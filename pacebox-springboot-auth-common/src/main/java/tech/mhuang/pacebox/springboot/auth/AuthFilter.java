@@ -44,11 +44,9 @@ public class AuthFilter implements Filter {
     @Getter
     private String defaultAuthTypeValue;
 
-    /**
-     * 权限类型--对应jwt的name名
-     */
-    private final String AUTH_TYPE = "authType";
 
+
+    private final String BASIC = "Basic";
     @Override
     public void init(FilterConfig filterConfig) {
     }
@@ -65,8 +63,10 @@ public class AuthFilter implements Filter {
                 globalHeader.setIp(IpUtil.getIp(request));
                 globalHeader.setSource(request.getHeader(Global.SOURCE));
                 globalHeader.setVersion(request.getHeader(Global.VERSION));
+                globalHeader.setTenantId(request.getHeader(Global.TENANT_ID));
+                globalHeader.setLang(request.getHeader(Global.LANGUAGE));
                 JwtFramework jwtFramework = SpringContextHolder.getBean(JwtFramework.class);
-                String authType = request.getHeader(AUTH_TYPE);
+                String authType = request.getHeader(Global.AUTH_TYPE);
                 String auth = null, headerName = null;
                 if (StringUtil.isEmpty(authType)) {
                     authType = defaultAuthTypeValue;
@@ -83,7 +83,7 @@ public class AuthFilter implements Filter {
                 if (StringUtil.isBlank(auth)) {
                     GlobalHeaderThreadLocal.set(globalHeader);
                     request.putHeader(Global.GLOBAL_HEADER, JSON.toJSONString(globalHeader));
-                } else if (StringUtil.indexOf(auth, "Basic") == 0) {
+                } else if (StringUtil.indexOf(auth, BASIC) == 0) {
                     GlobalHeaderThreadLocal.set(globalHeader);
                     request.putHeader(Global.GLOBAL_HEADER, JSON.toJSONString(globalHeader));
                 } else if (StringUtil.length(auth) > headerName.length()) {

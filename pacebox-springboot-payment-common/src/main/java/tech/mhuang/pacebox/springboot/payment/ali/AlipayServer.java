@@ -61,10 +61,12 @@ public class AlipayServer {
             AlipayClient alipayClient = getClient(dto.getMchId(), dto.getRsaPrivateKey(), dto.getRsaPublicKey(),
                     dto.getProxyIp(), dto.getProxyPort());
             AlipayTradeRefundModel model = new AlipayTradeRefundModel();
-            model.setOutTradeNo(dto.getTradeNo()); //与预授权转支付商户订单号相同，代表对该笔交易退款
+            //与预授权转支付商户订单号相同，代表对该笔交易退款
+            model.setOutTradeNo(dto.getTradeNo());
             model.setRefundAmount(dto.getAmount());
             model.setRefundReason(dto.getSubject());
-            model.setOutRequestNo(dto.getOutRequestNo());//标识一次退款请求，同一笔交易多次退款需要保证唯一，如部分退款则此参数必传。
+            //标识一次退款请求，同一笔交易多次退款需要保证唯一，如部分退款则此参数必传。
+            model.setOutRequestNo(dto.getOutRequestNo());
             AlipayTradeRefundRequest request = new AlipayTradeRefundRequest();
             request.setBizModel(model);
             return alipayClient.execute(request);

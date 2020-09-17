@@ -11,7 +11,10 @@ import tech.mhuang.pacebox.springboot.wechat.wechat.common.pool.service.ExecuteS
 public class ScanThread extends BaseThread {
 
 
-    private String eventKey;//关注带事件
+    /**
+     * 关注带事件
+     */
+    private String eventKey;
 
     public ScanThread(String openId, String eventKey, ExecuteService weChatService) {
         super(openId, weChatService);
@@ -20,7 +23,10 @@ public class ScanThread extends BaseThread {
 
     @Override
     public void run() {
-        synchronized (openId) {//关注后开启线程来处理关注数据
+        /**
+         * 关注后开启线程来处理关注数据
+         */
+        synchronized (openId) {
             weChatService.scan(openId, eventKey);
         }
     }

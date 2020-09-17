@@ -2,6 +2,12 @@ package tech.mhuang.pacebox.springboot.wechat.common.util.unicode;
 
 import java.io.UnsupportedEncodingException;
 
+/**
+ * unicode工具类
+ *
+ * @author mhuang
+ * @since 1.0.0
+ */
 public class UnicodeUtil {
 
     /**

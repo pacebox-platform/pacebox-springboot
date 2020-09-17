@@ -139,14 +139,20 @@ public class WechatPayServer {
     public static Map<?, ?> createBasePay(SortedMap<Object, Object> packageParams,
                                           String tradeNo, String subject, String totalFee, String apiKey,
                                           String ip, String notifyUrl, String proxyIp, int proxyPort, String appMode, String openid) throws Exception {
-        packageParams.put("body", subject);// 商品描述
-        packageParams.put("out_trade_no", tradeNo);// 商户订单号
+        // 商品描述
+        packageParams.put("body", subject);
+        // 商户订单号
+        packageParams.put("out_trade_no", tradeNo);
         totalFee = BigDecimalUtil.subZeroAndDot(totalFee);
-        packageParams.put("total_fee", totalFee);// 总金额
+        // 总金额
+        packageParams.put("total_fee", totalFee);
         //H5支付要求商户在统一下单接口中上传用户真实ip地址 spbill_create_ip
-        packageParams.put("spbill_create_ip", ip);// 发起人IP地址
-        packageParams.put("notify_url", notifyUrl);// 回调地址
-        packageParams.put("trade_type", appMode);// 交易类型
+        // 发起人IP地址
+        packageParams.put("spbill_create_ip", ip);
+        // 回调地址
+        packageParams.put("notify_url", notifyUrl);
+        // 交易类型
+        packageParams.put("trade_type", appMode);
         packageParams.put("nonce_str", PayCommonUtil.createNoncestr());
         if (JSAPI_MODE.equalsIgnoreCase(appMode)) {
             packageParams.put("openid", openid);

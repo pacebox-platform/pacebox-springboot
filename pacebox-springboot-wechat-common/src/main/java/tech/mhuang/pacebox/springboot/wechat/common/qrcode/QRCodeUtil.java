@@ -93,7 +93,8 @@ public class QRCodeUtil {
         Image src = ImageIO.read(new File(imgPath));
         int width = src.getWidth(null);
         int height = src.getHeight(null);
-        if (needCompress) { // 压缩LOGO  
+        //压缩LOGO
+        if (needCompress) {
             if (width > WIDTH) {
                 width = WIDTH;
             }
@@ -105,7 +106,8 @@ public class QRCodeUtil {
             BufferedImage tag = new BufferedImage(width, height,
                     BufferedImage.TYPE_INT_RGB);
             Graphics g = tag.getGraphics();
-            g.drawImage(image, 0, 0, null); // 绘制缩小后的图  
+            //绘制缩小后的图
+            g.drawImage(image, 0, 0, null);
             g.dispose();
             src = image;
         }

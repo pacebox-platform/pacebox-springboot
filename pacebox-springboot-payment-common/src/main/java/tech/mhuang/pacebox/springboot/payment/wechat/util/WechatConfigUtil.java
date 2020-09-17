@@ -29,12 +29,12 @@ public class WechatConfigUtil {
         // 生成随机字符串
         String strTime = LocalTime.now().format(DatePattern.PURE_TIME_FORMAT);
         String strRandom = PayCommonUtil.buildRandom(4) + "";
-        String nonce_str = strTime + strRandom;
+        String nonceStr = strTime + strRandom;
         // 公众账号ID
         packageParams.put("appid", appId);
         // 商户号
         packageParams.put("mch_id", mchId);
         // 随机字符串
-        packageParams.put("nonce_str", nonce_str);
+        packageParams.put("nonce_str", nonceStr);
     }
 }

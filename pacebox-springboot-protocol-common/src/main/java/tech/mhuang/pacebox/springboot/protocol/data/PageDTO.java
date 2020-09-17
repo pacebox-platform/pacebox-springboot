@@ -15,6 +15,6 @@ public class PageDTO {
     @ApiModelProperty(value = "每页行数,默认10行")
     Integer rows = 10;
 
-    @ApiModelProperty(value = "开始页数")
+    @ApiModelProperty(value = "开始页数,默认从第一页开始")
     Integer start = 1;
 }

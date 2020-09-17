@@ -1,5 +1,11 @@
 package tech.mhuang.pacebox.springboot.autoconfiguration;
 
+/**
+ * 配置常量
+ *
+ * @author mhuang
+ * @since 1.0.0
+ */
 public class ConfigConsts {
     public static final String PROP = "pacebox.";
     public static final String SPRINGBOOT = PROP + "springboot";
@@ -24,5 +30,9 @@ public class ConfigConsts {
     public static final String ENABLE = "enable";
     public static final String TRACE = PROP + "trace";
     public static final String TRACE_SMS = TRACE + ".sms";
+
+    public static final String EXCEPTION = PROP + "exception";
+    public static final String VALIDATION = PROP + "validation";
+    public static final String KAPTCHA = PROP + "kaptcha";
     public static final String TRUE = "true";
 }

@@ -5,6 +5,12 @@ import tech.mhuang.pacebox.core.util.StringUtil;
 
 import java.math.BigDecimal;
 
+/**
+ * 处理类
+ *
+ * @author mhuang
+ * @since 1.0.0
+ */
 public class BigDecimalUtil {
     /**
      * 除法
@@ -62,7 +68,22 @@ public class BigDecimalUtil {
     }
 
     private enum BigDecimalType {
-        ADD, SUBTRACT, MULTIPLY, DIVIDE
+        /**
+         * 加法
+         */
+        ADD,
+        /**
+         * 减法
+         */
+        SUBTRACT,
+        /**
+         * 乘法
+         */
+        MULTIPLY,
+        /**
+         * 除法
+         */
+        DIVIDE
     }
 
     private static BigDecimal convertBigDesimal(String arg1, String arg2, BigDecimalType type) {

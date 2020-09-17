@@ -17,6 +17,7 @@ import tech.mhuang.pacebox.springboot.autoconfiguration.exception.ExceptionAutoC
 import tech.mhuang.pacebox.springboot.autoconfiguration.jackson.InterJacksonAutoConfiguration;
 import tech.mhuang.pacebox.springboot.autoconfiguration.jwt.JwtAutoConfiguration;
 import tech.mhuang.pacebox.springboot.autoconfiguration.kafka.KafkaAutoConfiguration;
+import tech.mhuang.pacebox.springboot.autoconfiguration.kaptcha.KaptchaAutoConfiguration;
 import tech.mhuang.pacebox.springboot.autoconfiguration.oss.OssAutoConfiguration;
 import tech.mhuang.pacebox.springboot.autoconfiguration.redis.RedisExtAutoConfiguration;
 import tech.mhuang.pacebox.springboot.autoconfiguration.rest.RestAutoConfiguration;
@@ -25,6 +26,7 @@ import tech.mhuang.pacebox.springboot.autoconfiguration.swagger.GatewaySwaggerAu
 import tech.mhuang.pacebox.springboot.autoconfiguration.swagger.SwaggerAutoConfiguration;
 import tech.mhuang.pacebox.springboot.autoconfiguration.task.TaskAutoConfiguration;
 import tech.mhuang.pacebox.springboot.autoconfiguration.trace.TraceAutoConfiguration;
+import tech.mhuang.pacebox.springboot.autoconfiguration.validate.ValidationAutoConfiguration;
 import tech.mhuang.pacebox.springboot.core.servlet.RequestFilter;
 import tech.mhuang.pacebox.springboot.core.spring.start.SpringContextHolder;
 
@@ -42,6 +44,7 @@ import tech.mhuang.pacebox.springboot.core.spring.start.SpringContextHolder;
         ESAutoConfiguration.class, GatewaySwaggerAutoConfiguration.class,
         KafkaAutoConfiguration.class, TraceAutoConfiguration.class,
         SmsAutoConfiguration.class, OssAutoConfiguration.class,
+        KaptchaAutoConfiguration.class,ValidationAutoConfiguration.class,
         ExceptionAutoConfiguration.class})
 @EnableConfigurationProperties(value = SpringBootExtProperties.class)
 @ConditionalOnProperty(prefix = ConfigConsts.SPRINGBOOT, name = ConfigConsts.ENABLE, havingValue = ConfigConsts.TRUE)

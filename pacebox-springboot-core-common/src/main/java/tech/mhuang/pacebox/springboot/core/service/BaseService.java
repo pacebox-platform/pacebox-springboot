@@ -30,14 +30,13 @@ public interface BaseService<T extends Serializable, Id> {
      */
     T getById(Id id);
 
-    /**
-     * 新增单个实例
-     *
-     * @param t 实例对象
-     * @return int 新增个数
-     */
-    int save(T t);
 
+    /**
+     * 插入
+     *
+     * @param t 插入集合
+     * @return 添加个数
+     */
     int insert(T t);
 
     /**
@@ -59,22 +58,6 @@ public interface BaseService<T extends Serializable, Id> {
     int delete(Id id);
 
     /**
-     * 删除单个实例
-     *
-     * @param t 实例对象
-     * @return int 删除成功的个数
-     */
-    int remove(T t);
-
-    /**
-     * 删除单个实例
-     *
-     * @param id 删除的Id
-     * @return int 删除的个数
-     */
-    int remove(Id id);
-
-    /**
      * 查询条数
      *
      * @param t 查询的实例
@@ -82,9 +65,9 @@ public interface BaseService<T extends Serializable, Id> {
      */
     int count(T t);
 
-    public List<T> page(Page<T> page);
+    List<T> page(Page<T> page);
 
-    public int pageCount(Page<T> page);
+    int pageCount(Page<T> page);
 
     List<T> queryAll();
 

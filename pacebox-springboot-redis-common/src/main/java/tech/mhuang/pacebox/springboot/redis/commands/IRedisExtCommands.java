@@ -20,5 +20,12 @@ public interface IRedisExtCommands extends
         IRedisListCommands,
         IRedisSortedSetCommands,
         IRedisKeyCommands {
+    /**
+     * redis执行命令
+     *
+     * @param redisCommand redis命令
+     * @param <T>          应答的class
+     * @return 应答值
+     */
     <T> T executeRedisCommand(RedisCommand<T> redisCommand);
 }

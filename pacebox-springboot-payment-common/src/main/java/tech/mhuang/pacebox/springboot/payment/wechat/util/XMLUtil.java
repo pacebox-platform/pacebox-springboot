@@ -13,6 +13,12 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * xml工具类
+ *
+ * @author mhuang
+ * @since 1.0.0
+ */
 public class XMLUtil {
 
     public static Map doXmlParse(String strxml) throws JDOMException, IOException {

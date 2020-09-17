@@ -15,6 +15,9 @@ public abstract class BaseThread implements Runnable {
     protected ExecuteService weChatService;
 
     @Override
+    /**
+     * 执行
+     */
     public abstract void run();
 
     public BaseThread(String openId, ExecuteService weChatService) {

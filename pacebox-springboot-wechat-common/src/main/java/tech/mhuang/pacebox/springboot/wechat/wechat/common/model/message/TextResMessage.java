@@ -41,7 +41,7 @@ public class TextResMessage extends BaseMessage {
         super(toUser);
     }
 
-    public void saveJSON(String toUser, String content) {
+    public void saveJson(String toUser, String content) {
         setToUserName(toUser);
         if (contentes == null) {
             contentes = new Content();

@@ -29,6 +29,10 @@ public class GlobalHeader {
     private String type;
 
     /**
+     * 语言
+     */
+    private String lang;
+    /**
      * 公司id
      */
     private String companyId;
@@ -54,9 +58,9 @@ public class GlobalHeader {
     private Map<String, Object> extraMap = new HashMap<>();
 
     /**
-     * 客户端ip
+     * 租户Id
      */
-    private String clientIp;
+    private String tenantId;
 
     /**
      * 版本号

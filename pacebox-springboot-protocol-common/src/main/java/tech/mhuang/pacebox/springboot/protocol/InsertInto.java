@@ -5,6 +5,12 @@ import lombok.Data;
 import java.io.Serializable;
 import java.util.Date;
 
+/**
+ * 保存记录
+ *
+ * @author mhuang
+ * @since 1.0.0
+ */
 @Data
 public class InsertInto<Id> implements Serializable {
 

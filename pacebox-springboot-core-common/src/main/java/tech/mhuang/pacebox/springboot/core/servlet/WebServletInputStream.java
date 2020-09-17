@@ -5,6 +5,12 @@ import javax.servlet.ServletInputStream;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 
+/**
+ * input扩展支持重复读
+ *
+ * @author mhuang
+ * @since 1.0.0
+ */
 public class WebServletInputStream extends ServletInputStream {
 
     private final byte[] body;

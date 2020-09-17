@@ -122,20 +122,24 @@ public class TraceMybatisInterceptor implements Interceptor {
 
     public static BasicDict showSql(Configuration configuration, BoundSql boundSql) {
         BasicDict basicDict = new BasicDict();
-        Object parameterObject = boundSql.getParameterObject();  // 获取参数
+        // 获取参数
+        Object parameterObject = boundSql.getParameterObject();
         List<ParameterMapping> parameterMappings = boundSql
                 .getParameterMappings();
-        String sql = boundSql.getSql().replaceAll("[\\s]+", " ");  // sql语句中多个空格都用一个空格代替
+        // sql语句中多个空格都用一个空格代替
+        String sql = boundSql.getSql().replaceAll("[\\s]+", " ");
         BasicDict paramDict = new BasicDict();
 
         if (CollectionUtil.isNotEmpty(parameterMappings) && parameterObject != null) {
-            TypeHandlerRegistry typeHandlerRegistry = configuration.getTypeHandlerRegistry(); // 获取类型处理器注册器，类型处理器的功能是进行java类型和数据库类型的转换<br>　　　　　　　// 如果根据parameterObject.getClass(）可以找到对应的类型，则替换
+            // 获取类型处理器注册器，类型处理器的功能是进行java类型和数据库类型的转换<br>　　　　　　　// 如果根据parameterObject.getClass(）可以找到对应的类型，则替换
+            TypeHandlerRegistry typeHandlerRegistry = configuration.getTypeHandlerRegistry();
             if (typeHandlerRegistry.hasTypeHandler(parameterObject.getClass())) {
                 String paramValue = Matcher.quoteReplacement(getParameterValue(parameterObject));
                 paramDict.set(parameterMappings.get(0).getProperty(), paramValue);
                 sql = sql.replaceFirst("\\?", paramValue);
             } else {
-                MetaObject metaObject = configuration.newMetaObject(parameterObject);// MetaObject主要是封装了originalObject对象，提供了get和set的方法用于获取和设置originalObject的属性值,主要支持对JavaBean、Collection、Map三种类型对象的操作
+                // MetaObject主要是封装了originalObject对象，提供了get和set的方法用于获取和设置originalObject的属性值,主要支持对JavaBean、Collection、Map三种类型对象的操作
+                MetaObject metaObject = configuration.newMetaObject(parameterObject);
                 for (ParameterMapping parameterMapping : parameterMappings) {
                     String propertyName = parameterMapping.getProperty();
                     if (metaObject.hasGetter(propertyName)) {
@@ -144,13 +148,15 @@ public class TraceMybatisInterceptor implements Interceptor {
                         paramDict.set(propertyName, paramValue);
                         sql = sql.replaceFirst("\\?", paramValue);
                     } else if (boundSql.hasAdditionalParameter(propertyName)) {
-                        Object obj = boundSql.getAdditionalParameter(propertyName);  // 该分支是动态sql
+                        // 该分支是动态sql
+                        Object obj = boundSql.getAdditionalParameter(propertyName);
                         String paramValue = Matcher.quoteReplacement(getParameterValue(obj));
                         paramDict.set(propertyName, paramValue);
                         sql = sql.replaceFirst("\\?", paramValue);
                     } else {
                         sql = sql.replaceFirst("\\?", "缺失");
-                    }//打印出缺失，提醒该参数缺失并防止错位
+                    }
+                    //打印出缺失，提醒该参数缺失并防止错位
                 }
             }
         }

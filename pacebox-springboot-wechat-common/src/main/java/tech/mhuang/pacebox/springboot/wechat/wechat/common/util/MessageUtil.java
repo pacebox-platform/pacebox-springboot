@@ -82,8 +82,9 @@ public class MessageUtil<T> {
         xstream.autodetectAnnotations(true);
         xstream.aliasSystemAttribute(null, WechatConsts.CLASS);
         if (obj instanceof OtherResMessage) {
+            // 重定义字段
             xstream.aliasField(((OtherResMessage) obj).getMsgType(),
-                    OtherResMessage.class, WechatConsts.OTHERMESSAGE);// 冲定义字段
+                    OtherResMessage.class, WechatConsts.OTHERMESSAGE);
         } else if (obj instanceof Map) {
             xstream.registerConverter(new MapEntryConverter());
         }

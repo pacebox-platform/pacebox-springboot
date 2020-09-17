@@ -18,12 +18,21 @@ public class Template implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
-    private String touser;//发送的openid
+    /**
+     * 发送的openid
+     */
+    private String touser;
 
+    /**
+     * 模板id
+     */
     @JSONField(name = "template_id")
-    private String templateId = "";//模板id
+    private String templateId = "";
 
-    private String url;//跳转的url
+    /**
+     * 跳转的url
+     */
+    private String url;
 
     private Map<String, Map<String, String>> data = new HashMap<>();
 

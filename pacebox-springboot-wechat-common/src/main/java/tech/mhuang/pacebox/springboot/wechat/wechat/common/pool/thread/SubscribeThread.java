@@ -12,8 +12,14 @@ import tech.mhuang.pacebox.springboot.wechat.wechat.common.pool.service.ExecuteS
 public class SubscribeThread extends BaseThread {
 
 
-    private String status; //0代表关注 1代表取消关注
-    private String eventKey;//关注带事件
+    /**
+     * 0代表关注 1代表取消关注
+     */
+    private String status;
+    /**
+     * 关注带事件
+     */
+    private String eventKey;
 
     public SubscribeThread(String openId, String status, ExecuteService weChatService) {
         super(openId, weChatService);
@@ -28,7 +34,10 @@ public class SubscribeThread extends BaseThread {
 
     @Override
     public void run() {
-        synchronized (openId) {//关注后开启线程来处理关注数据
+        /**
+         * 关注后开启线程来处理关注数据
+         */
+        synchronized (openId) {
             if (StringUtil.isEmpty(eventKey)) {
                 weChatService.subscribe(openId, status);
             } else {

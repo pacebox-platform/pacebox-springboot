@@ -15,6 +15,12 @@ import java.io.StringWriter;
 import java.util.HashMap;
 import java.util.Map;
 
+/**
+ * restTemplate span埋点
+ *
+ * @author mhuang
+ * @since 1.0.0
+ */
 public class TraceRestTemplateSpanDecorator implements RestTemplateSpanDecorator {
     private static final Log log = LogFactory.getLog(StandardTags.class);
 

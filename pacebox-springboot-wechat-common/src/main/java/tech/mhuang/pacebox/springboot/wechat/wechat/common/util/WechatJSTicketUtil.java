@@ -19,15 +19,15 @@ import java.util.UUID;
  */
 public class WechatJSTicketUtil {
 
-    public static Map<String, String> sign(String jsapi_ticket, String url) {
+    public static Map<String, String> sign(String jsapiTicket, String url) {
         Map<String, String> ret = new HashMap<>();
-        String nonce_str = create_nonce_str(),
-                timestamp = create_timestamp(),
+        String nonceStr = createNonceStr(),
+                timestamp = createTimestamp(),
                 string1,
                 signature = "";
         //注意这里参数名必须全部小写，且必须有序
-        string1 = "jsapi_ticket=" + jsapi_ticket +
-                "&noncestr=" + nonce_str +
+        string1 = "jsapi_ticket=" + jsapiTicket +
+                "&noncestr=" + nonceStr +
                 "&timestamp=" + timestamp +
                 "&url=" + url;
         try {
@@ -39,8 +39,8 @@ public class WechatJSTicketUtil {
         }
 
         ret.put("url", url);
-        ret.put("jsapi_ticket", jsapi_ticket);
-        ret.put("nonceStr", nonce_str);
+        ret.put("jsapi_ticket", jsapiTicket);
+        ret.put("nonceStr", nonceStr);
         ret.put("timestamp", timestamp);
         ret.put("signature", signature);
         return ret;
@@ -56,11 +56,11 @@ public class WechatJSTicketUtil {
         return result;
     }
 
-    private static String create_nonce_str() {
+    private static String createNonceStr() {
         return UUID.randomUUID().toString();
     }
 
-    private static String create_timestamp() {
+    private static String createTimestamp() {
         return Long.toString(SystemClock.now() / 1000);
     }
 }

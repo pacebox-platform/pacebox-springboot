@@ -46,15 +46,6 @@ public abstract class BaseServiceImpl<T extends Serializable, Id> implements Bas
 
     /**
      * @param t 实例对象
-     * @return 新增个数
-     */
-    @Override
-    public int save(T t) {
-        return baseMapper.save(t);
-    }
-
-    /**
-     * @param t 实例对象
      * @return 修改个数
      */
     @Override
@@ -65,28 +56,6 @@ public abstract class BaseServiceImpl<T extends Serializable, Id> implements Bas
     @Override
     public int updateAll(T t) {
         return baseMapper.updateAll(t);
-    }
-
-    /**
-     * 删除单个实例
-     *
-     * @param t 实例对象
-     * @return 删除的个数
-     */
-    @Override
-    public int remove(T t) {
-        return baseMapper.remove(t);
-    }
-
-    /**
-     * 删除单个实例
-     *
-     * @param id 删除实例的id
-     * @return int 删除的个数
-     */
-    @Override
-    public int remove(Id id) {
-        return baseMapper.remove(id);
     }
 
     /**

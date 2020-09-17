@@ -10,5 +10,11 @@ import javax.servlet.http.HttpServletRequest;
  */
 public interface WebServletRequest extends HttpServletRequest {
 
+    /**
+     * 设置请求头
+     *
+     * @param name  头名
+     * @param value 头值
+     */
     void putHeader(String name, String value);
 }

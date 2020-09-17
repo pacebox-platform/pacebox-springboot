@@ -18,6 +18,10 @@ public class PageUtil {
      * @return true满足 false不满足
      */
     public static boolean checkPage(Integer totalCount, PageDTO pageDTO) {
-        return totalCount >= (pageDTO.getStart() - 1) * pageDTO.getRows() + 1;
+        boolean result = false;
+        if(totalCount > 0){
+            result = totalCount >= ((pageDTO.getStart() - 1) * pageDTO.getRows())  + 1;
+        }
+        return result;
     }
 }

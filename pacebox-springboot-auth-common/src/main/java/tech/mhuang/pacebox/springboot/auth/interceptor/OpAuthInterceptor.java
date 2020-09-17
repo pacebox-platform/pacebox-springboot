@@ -39,10 +39,10 @@ public class OpAuthInterceptor implements HandlerInterceptor {
     @Override
     public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) {
         if (!(handler instanceof ResourceHttpRequestHandler)) {
-            log.debug("请求的URL:{},请求类型:{}", request.getRequestURL().toString(), request.getMethod());
+            log.info("拦截的URL:{},拦截类型:{}", request.getRequestURL().toString(), request.getMethod());
             try {
                 if (checkUrl) {
-                    boolean flag = this.checkUrlIsNotLogin(getUri(request), request);
+                    boolean flag = this.checkUrlIsNotLogin(getUri(request));
                     if (!flag) {
                         String headJson = request.getHeader(Global.GLOBAL_HEADER);
                         if (StringUtil.isNotBlank(headJson)) {
@@ -54,7 +54,7 @@ public class OpAuthInterceptor implements HandlerInterceptor {
                                 }
                             } else {
                                 //检查是否在排除的路径中
-                                flag = this.checkUrlIsNotLogin(getUri(request), request);
+                                flag = this.checkUrlIsNotLogin(getUri(request));
                                 if (!flag) {
                                     throw new BusinessException(Result.SYS_FAILD, "您没有权限访问!");
                                 }
@@ -81,18 +81,16 @@ public class OpAuthInterceptor implements HandlerInterceptor {
      * 检查地址是否不需要登录
      *
      * @param uri
-     * @param httpRequest
      * @return boolean
      * @Title: checkUrlIsNotLogin
      */
-    private boolean checkUrlIsNotLogin(String uri, HttpServletRequest httpRequest) {
+    private boolean checkUrlIsNotLogin(String uri) {
         //检查路径权限
         IRedisExtCommands repository = SpringContextHolder.getBean(IRedisExtCommands.class);
         boolean filterFlag = false;
         log.debug("开始检查请求的URI:{}是否不需要登录", uri);
         if (repository != null) {
-            String cacheExcludeKey = AuthConstant.NOT_LOGIN_VIST_URLS_CACHEKEY;
-            filterFlag = isFilterFlag(uri, repository, filterFlag, cacheExcludeKey);
+            filterFlag = isFilterFlag(uri, repository, filterFlag, AuthConstant.NOT_LOGIN_VIST_URLS_CACHEKEY);
         }
         return filterFlag;
     }
@@ -170,7 +168,6 @@ public class OpAuthInterceptor implements HandlerInterceptor {
      */
     public static String getServletPath(HttpServletRequest request) {
         String servletPath = request.getServletPath();
-
         String requestUri = request.getRequestURI();
         // Detecting other characters that the servlet container cut off (like anything after ';')
         if (requestUri != null && servletPath != null && !requestUri.endsWith(servletPath)) {

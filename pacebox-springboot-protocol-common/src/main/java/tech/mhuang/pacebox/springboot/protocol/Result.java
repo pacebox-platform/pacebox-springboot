@@ -31,6 +31,10 @@ public class Result<T> {
     @ApiModelProperty(value = "返回状态")
     private int code;
 
+    @ApiModelProperty(value = "提示出错的字段")
+    @JsonInclude(Include.NON_NULL)
+    private String field;
+
     @ApiModelProperty(value = "返回信息")
     private String message;
 
@@ -64,27 +68,27 @@ public class Result<T> {
         this.data = data;
     }
 
-    public static Result<?> ok() {
+    public static Result ok() {
         return new Result<>(SUCCESS, SUCCESS_MSG);
     }
 
-    public static Result<?> faild() {
+    public static Result faild() {
         return new Result<>(SYS_FAILD, FAILD_MSG);
     }
 
-    public static Result<?> faild(String msg) {
+    public static Result faild(String msg) {
         return new Result<>(SYS_FAILD, msg);
     }
 
-    public static Result<?> ok(Object data) {
+    public static Result ok(Object data) {
         return new Result<>(SUCCESS, SUCCESS_MSG, data);
     }
 
-    public static Result<?> tokenExpired() {
+    public static Result tokenExpired() {
         return new Result<>(TOKEN_EXPIRED, TOKEN_EXPIRED_MSG);
     }
 
-    public static Result<?> tokenValid() {
+    public static Result tokenValid() {
         return new Result<>(TOKEN_EXPIRED, TOKEN_IS_VALID_MSG);
     }
 }

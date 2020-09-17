@@ -44,20 +44,29 @@ public class QRCodeTicket implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
+    /**
+     * 二维码类型
+     */
     @Setter
     @Getter
     @JSONField(name = WechatConsts.ACTION_NAME)
-    private QRCODE_TYPE actionName;//二维码类型
+    private QRCODE_TYPE actionName;
 
+    /**
+     * 只有临时二维码有效。该二维码有效时间，以秒为单位。 最大不超过604800（即7天）。
+     */
     @Setter
     @Getter
     @JSONField(name = WechatConsts.EXPRICE_SECONDS)
-    private String expireSeconds;//只有临时二维码有效。该二维码有效时间，以秒为单位。 最大不超过604800（即7天）。
+    private String expireSeconds;
 
+    /**
+     * 二维码详细信息
+     */
     @Setter
     @Getter
     @JSONField(name = WechatConsts.ACTION_INFO)
-    private Map<String, Scene> actionInfo = new HashMap<String, QRCodeTicket.Scene>();//二维码详细信息
+    private Map<String, Scene> actionInfo = new HashMap<>();
 
 
     public void createTicket(String sceneId, QRCODE_TYPE qrcodeType) {
@@ -77,14 +86,20 @@ public class QRCodeTicket implements Serializable {
 
     class Scene {
 
+        /**
+         * 临时/永久二维码采用（数字）
+         */
         @Setter
         @Getter
         @JSONField(name = WechatConsts.SCENE_ID)
-        private String sceneId;//临时/永久二维码采用（数字）
+        private String sceneId;
 
+        /**
+         * 永久二维码采用
+         */
         @Setter
         @Getter
         @JSONField(name = WechatConsts.SCENE_STR)
-        private String sceneStr;//永久二维码采用
+        private String sceneStr;
     }
 }

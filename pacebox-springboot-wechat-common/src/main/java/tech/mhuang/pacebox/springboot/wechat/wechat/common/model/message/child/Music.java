@@ -24,17 +24,17 @@ public class Music extends BaseChildMessage implements Serializable {
     private String musicUrl;
 
     @JSONField(name = WechatConsts.HQMUSICURL)
-    private String hQMusicUrl;
+    private String hqMusicUrl;
 
     @JSONField(name = WechatConsts.THUMB_MEDIA_URL)
     private String thumbMediaId;
 
-    public static Music setMusicMessage(String title, String descption, String musicUrl, String hQMusicUrl, String thumbMediaId) {
+    public static Music setMusicMessage(String title, String descption, String musicUrl, String hqMusicUrl, String thumbMediaId) {
         Music music = new Music();
         music.setTitle(title);
         music.setDescption(descption);
-        music.setMusicUrl(hQMusicUrl);
-        music.setHQMusicUrl(hQMusicUrl);
+        music.setMusicUrl(musicUrl);
+        music.setHqMusicUrl(hqMusicUrl);
         music.setThumbMediaId(thumbMediaId);
         return music;
     }

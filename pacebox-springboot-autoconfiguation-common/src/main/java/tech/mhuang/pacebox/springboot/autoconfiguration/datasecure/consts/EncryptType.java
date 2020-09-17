@@ -7,5 +7,12 @@ package tech.mhuang.pacebox.springboot.autoconfiguration.datasecure.consts;
  * @since 1.0.0
  */
 public enum EncryptType {
-    FIELD, ALL
+    /**
+     * 字段
+     */
+    FIELD,
+    /**
+     * 全部
+     */
+    ALL
 }

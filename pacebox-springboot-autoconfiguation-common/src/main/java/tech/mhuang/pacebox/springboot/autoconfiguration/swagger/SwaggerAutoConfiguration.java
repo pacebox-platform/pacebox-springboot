@@ -21,6 +21,7 @@ import springfox.documentation.spring.web.plugins.Docket;
 import springfox.documentation.swagger2.annotations.EnableSwagger2;
 import tech.mhuang.pacebox.core.util.CollectionUtil;
 import tech.mhuang.pacebox.springboot.autoconfiguration.ConfigConsts;
+import tech.mhuang.pacebox.springboot.core.constans.Global;
 
 import java.util.List;
 import java.util.stream.Collectors;
@@ -63,15 +64,17 @@ public class SwaggerAutoConfiguration {
 
     private List<Parameter> createReqParam() {
         if (CollectionUtil.isEmpty(this.properties.getReqParamList())) {
-            this.properties.addReqParam("Authorization", "Bearer 开头加上登录的时候令牌,填写时表示带用户凭证进行访问", "string", "header", false);
-            this.properties.addReqParam("AuthType", "令牌类型", "string", "header", false);
-            this.properties.addReqParam("source", "用户来源", "string", "header", false);
-            this.properties.addReqParam("version", "版本号", "string", "header", false);
+            this.properties.addReqParam("authorization", "Bearer 开头加上登录的时候令牌,填写时表示带用户凭证进行访问,跟令牌类型配合使用", "string", "header", false);
+            this.properties.addReqParam(Global.AUTH_TYPE, "令牌类型", "string", "header", false);
+            this.properties.addReqParam(Global.LANGUAGE, "语言", "string", "header", false);
+            this.properties.addReqParam(Global.TENANT_ID, "租户id,用于saas平台", "string", "header", false);
+            this.properties.addReqParam(Global.SOURCE, "用户来源", "string", "header", false);
+            this.properties.addReqParam(Global.VERSION, "版本号", "string", "header", false);
         }
         return this.properties.getReqParamList().stream().map(request -> {
             ParameterBuilder builder = new ParameterBuilder();
             return builder.name(request.getName()).description(request.getDescription())
-                    .modelRef(new ModelRef(request.getType())).parameterType(request.getType())
+                    .modelRef(new ModelRef(request.getRef())).parameterType(request.getType())
                     .required(request.isRequired()).build();
         }).collect(Collectors.toList());
     }
