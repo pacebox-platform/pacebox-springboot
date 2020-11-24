@@ -19,11 +19,6 @@ import java.util.stream.Stream;
  */
 public class TreeNodeUtil {
 
-    public static void main(String[] args) {
-        List a=  new ArrayList();
-        a.add(1);
-        a.parallelStream().forEach(System.out::println);
-    }
     /**
      * 将当前列表数据转成封装成树状图数据
      *

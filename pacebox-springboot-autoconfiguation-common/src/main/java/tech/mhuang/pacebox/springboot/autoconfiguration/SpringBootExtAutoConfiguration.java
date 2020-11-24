@@ -27,6 +27,7 @@ import tech.mhuang.pacebox.springboot.autoconfiguration.swagger.SwaggerAutoConfi
 import tech.mhuang.pacebox.springboot.autoconfiguration.task.TaskAutoConfiguration;
 import tech.mhuang.pacebox.springboot.autoconfiguration.trace.TraceAutoConfiguration;
 import tech.mhuang.pacebox.springboot.autoconfiguration.validate.ValidationAutoConfiguration;
+import tech.mhuang.pacebox.springboot.autoconfiguration.wechat.WechatAutoConfiguration;
 import tech.mhuang.pacebox.springboot.core.servlet.RequestFilter;
 import tech.mhuang.pacebox.springboot.core.spring.start.SpringContextHolder;
 
@@ -45,7 +46,7 @@ import tech.mhuang.pacebox.springboot.core.spring.start.SpringContextHolder;
         KafkaAutoConfiguration.class, TraceAutoConfiguration.class,
         SmsAutoConfiguration.class, OssAutoConfiguration.class,
         KaptchaAutoConfiguration.class,ValidationAutoConfiguration.class,
-        ExceptionAutoConfiguration.class})
+        ExceptionAutoConfiguration.class, WechatAutoConfiguration.class})
 @EnableConfigurationProperties(value = SpringBootExtProperties.class)
 @ConditionalOnProperty(prefix = ConfigConsts.SPRINGBOOT, name = ConfigConsts.ENABLE, havingValue = ConfigConsts.TRUE)
 public class SpringBootExtAutoConfiguration {

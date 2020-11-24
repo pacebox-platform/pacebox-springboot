@@ -32,7 +32,7 @@ public class CommonExceptionHandler {
     @Value("${system.error.message:服务器异常,请联系管理员}")
     private String systemErrorMessage;
 
-    @Value("${support.error.message:支持的请求方式}")
+    @Value("${not.support.error.message:不支持的请求方式}")
     private String notSupportedMessage;
 
     @ResponseBody
@@ -66,6 +66,7 @@ public class CommonExceptionHandler {
         if (debug) {
             result.setExceptionMsg(ExceptionUtil.getMessage(e));
         }
+
         return result;
     }
 }

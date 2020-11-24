@@ -1,6 +1,7 @@
 package tech.mhuang.pacebox.springboot.wechat.wechat.common.model.template;
 
 import com.alibaba.fastjson.annotation.JSONField;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.Data;
 
 import java.io.Serializable;
@@ -27,6 +28,7 @@ public class Template implements Serializable {
      * 模板id
      */
     @JSONField(name = "template_id")
+    @JsonProperty(value = "template_id")
     private String templateId = "";
 
     /**

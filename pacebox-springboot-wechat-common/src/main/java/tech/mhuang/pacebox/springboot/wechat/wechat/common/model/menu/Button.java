@@ -1,6 +1,7 @@
 package tech.mhuang.pacebox.springboot.wechat.wechat.common.model.menu;
 
 import com.alibaba.fastjson.annotation.JSONField;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.Data;
 import tech.mhuang.pacebox.core.util.CollectionUtil;
 import tech.mhuang.pacebox.core.util.StringUtil;
@@ -31,9 +32,11 @@ public class Button implements Serializable {
     private String url;
 
     @JSONField(name = WechatConsts.MEDIA_ID)
+    @JsonProperty(value = WechatConsts.MEDIA_ID)
     private String mediaId;
 
     @JSONField(name = WechatConsts.SUB_BUTTON)
+    @JsonProperty(value = WechatConsts.SUB_BUTTON)
     private List<Button> subButton;
 
     /**

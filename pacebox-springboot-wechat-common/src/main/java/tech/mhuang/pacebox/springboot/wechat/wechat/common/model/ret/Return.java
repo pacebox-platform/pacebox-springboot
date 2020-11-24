@@ -1,6 +1,7 @@
 package tech.mhuang.pacebox.springboot.wechat.wechat.common.model.ret;
 
 import com.alibaba.fastjson.annotation.JSONField;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.thoughtworks.xstream.annotations.XStreamAlias;
 import lombok.Data;
 import tech.mhuang.pacebox.springboot.wechat.wechat.common.consts.WechatConsts;
@@ -20,10 +21,12 @@ public class Return implements Serializable {
 
     @JSONField(name = WechatConsts.RETURN_CODE)
     @XStreamAlias(WechatConsts.RETURN_CODE)
+    @JsonProperty(value = WechatConsts.RETURN_CODE)
     private String returnCode;
 
     @JSONField(name = WechatConsts.RETURN_MSG)
     @XStreamAlias(WechatConsts.RETURN_MSG)
+    @JsonProperty(value = WechatConsts.RETURN_MSG)
     private String returnMsg;
 
     public Return() {

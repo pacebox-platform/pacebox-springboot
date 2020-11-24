@@ -41,5 +41,87 @@ public class WechatConsts {
     public final static String OTHERMESSAGE = "otherMessage";
     public final static String RETURN_CODE = "return_code";
     public final static String RETURN_MSG = "return_msg";
+    public final static String ERROR_CODE = "errcode";
+    public final static String ERROR_MSG = "errmsg";
+    public final static String MSG_ID = "msgid";
+
+    /**
+     * 获取Token
+     */
+    public final static String ACCESS_TOKEN_URL = "https://api.weixin.qq.com/cgi-bin/token?grant_type=client_credential&secret=APP_SECRET&appid=APP_ID";
+
+    /**
+     * 创建菜单
+     */
+    public final static String CREATE_MENU_URL = "https://api.weixin.qq.com/cgi-bin/menu/create?access_token=ACCESS_TOKEN";
+
+    /**
+     * 获取用户URL
+     */
+    public final static String GETUSER_URL = "https://api.weixin.qq.com/cgi-bin/user/info?access_token=ACCESS_TOKEN&openid=OPENID&lang=zh_CN";
+
+    /**
+     * auth授权获取code
+     */
+    public final static String WECHAT_OAUTH_GETCODE_URL = "https://open.weixin.qq.com/connect/oauth2/authorize?appid=APP_ID&redirect_uri=REDIRECT_URL&response_type=code&scope=snsapi_base&state=STATE&connect_redirect=CONNECT_REDIRECT#wechat_redirect";
+
+    /**
+     * 微信网页授权Oauth2.0
+     */
+    public final static String WECHAT_OAUTH_URL = "https://api.weixin.qq.com/sns/oauth2/access_token?appid=APP_ID&secret=SECRET&code=CODE&grant_type=authorization_code";
+    /**
+     * 客服消息主动推送接口
+     */
+    public final static String WECHAT_CUSTOMER_SEND_URL = "https://api.weixin.qq.com/cgi-bin/message/custom/send?access_token=ACCESS_TOKEN";
+    /**
+     * 二维码请求票据接口
+     */
+    public final static String WECHAT_QRCODE_CREATE_URL = "https://api.weixin.qq.com/cgi-bin/qrcode/create?access_token=TOKEN";
+    /**
+     * 换取二维码接口
+     */
+    public final static String WECHAT_QRCODE_SHOW_URL = "https://mp.weixin.qq.com/cgi-bin/showqrcode?ticket=TICKET";
+    /**
+     * 微信jsapi token接口
+     */
+    public final static String WECHAT_JSAPI_TOKEN_URL = "https://api.weixin.qq.com/cgi-bin/ticket/getticket?access_token=ACCESS_TOKEN&type=jsapi";
+    /**
+     * 微信下载多媒体接口
+     */
+    public final static String WECHAT_DOWNLOAD_MEDIA_URL = "http://file.api.weixin.qq.com/cgi-bin/media/get?access_token=ACCESS_TOKEN&media_id=MEDIA_ID";
+    /**
+     * 微信上传多媒体接口
+     */
+    public final static String WECHAT_UPLOAD_MEDIA_URL = "https://api.weixin.qq.com/cgi-bin/media/upload?access_token=ACCESS_TOKEN";
+    /**
+     * 模板消息行业设置
+     */
+    public final static String WECHAT_TEMPLATE_SETTING = "https://api.weixin.qq.com/cgi-bin/template/api_set_industry?access_token=ACCESS_TOKEN";
+    /**
+     * 模板消息添加模板
+     */
+    public final static String WECHAT_TEMPLATE_ADD = "https://api.weixin.qq.com/cgi-bin/template/api_add_template?access_token=ACCESS_TOKEN";
+    /**
+     * 模板消息获取模板
+     */
+    public final static String WECHAT_TEMPLATE_GET = "https://api.weixin.qq.com/cgi-bin/template/get_all_private_template?access_token=ACCESS_TOKEN";
+    /**
+     * 模板消息删除模板
+     */
+    public final static String WECHAT_TEMPLATE_DELETE = "https://api,weixin.qq.com/cgi-bin/template/del_private_template?access_token=ACCESS_TOKEN";
+    /**
+     * 模板发送URL
+     */
+    public final static String TEMPLATE_SEND_URL = "https://api.weixin.qq.com/cgi-bin/message/template/send?access_token=ACCESS_TOKEN";
+
+    public final static String ACCESS_TOKEN = "ACCESS_TOKEN";
+    public static final String APP_ID = "APP_ID";
+    public static final String REDIRECT_URL = "REDIRECT_URL";
+    public static final String STATE = "STATE";
+    public static final String CONNECT_REDIRECT = "CONNECT_REDIRECT";
+    public static final String EXPIRES_IN = "expires_in";
+    public static final String APP_SECRET = "APP_SECRET";
+    public static final String ACCESS_TOKEN_FIELD = "access_token";
+    public static final String TICKET_FIELD = "ticket";
 }
 

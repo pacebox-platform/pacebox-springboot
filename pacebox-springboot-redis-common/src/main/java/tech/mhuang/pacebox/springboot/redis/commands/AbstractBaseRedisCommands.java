@@ -134,10 +134,11 @@ public abstract class AbstractBaseRedisCommands implements IRedisExtCommands {
 
     @Override
     public boolean hmsetList(String key, Map<String, List<Object>> params) {
-        Map<String, Object> operaterMap = new HashMap<>(params.size());
         if (CollectionUtil.isEmpty(params)) {
             return false;
         }
+        Map<String, Object> operaterMap = new HashMap<>(params.size());
+
 
         params.forEach((field, value) -> operaterMap.put(field, value));
         return hmset(key, operaterMap);
@@ -145,10 +146,11 @@ public abstract class AbstractBaseRedisCommands implements IRedisExtCommands {
 
     @Override
     public boolean hmsetList(int index, String key, Map<String, List<Object>> params) {
-        Map<String, Object> operaterMap = new HashMap<>(params.size());
         if (CollectionUtil.isEmpty(params)) {
             return false;
         }
+        Map<String, Object> operaterMap = new HashMap<>(params.size());
+
         params.forEach((field, value) -> operaterMap.put(field, value));
         return hmset(key, operaterMap);
     }
@@ -352,8 +354,8 @@ public abstract class AbstractBaseRedisCommands implements IRedisExtCommands {
         return baseTempalte.execute((RedisConnection connection) -> {
             connection.select(index);
             RedisSerializer<String> serializer = baseTempalte.getStringSerializer();
-            byte[] hgerResult = connection.hGet(serializer.serialize(key), serializer.serialize(field));
-            return serializer.deserialize(hgerResult);
+            byte[] hGetResult = connection.hGet(serializer.serialize(key), serializer.serialize(field));
+            return serializer.deserialize(hGetResult);
         });
     }
 
