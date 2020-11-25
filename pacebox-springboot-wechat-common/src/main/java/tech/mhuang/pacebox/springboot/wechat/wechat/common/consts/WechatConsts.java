@@ -68,7 +68,7 @@ public class WechatConsts {
     /**
      * 微信网页授权Oauth2.0
      */
-    public final static String WECHAT_OAUTH_URL = "https://api.weixin.qq.com/sns/oauth2/access_token?appid=APP_ID&secret=SECRET&code=CODE&grant_type=authorization_code";
+    public final static String WECHAT_OAUTH_URL = "https://api.weixin.qq.com/sns/oauth2/access_token?appid=APP_ID&secret=APP_SECRET&code=CODE&grant_type=authorization_code";
     /**
      * 客服消息主动推送接口
      */
@@ -123,5 +123,9 @@ public class WechatConsts {
     public static final String APP_SECRET = "APP_SECRET";
     public static final String ACCESS_TOKEN_FIELD = "access_token";
     public static final String TICKET_FIELD = "ticket";
+    public static final String OPENID = "openid";
+    public static final String REFRESH_TOKEN = "refresh_token";
+    public static final String SCOPE = "scope";
+    public static final String CODE = "CODE";
 }
 
