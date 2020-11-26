@@ -38,6 +38,7 @@ public abstract class AbstractRestTemplate extends RestTemplate {
 
     public AbstractRestTemplate(ClientHttpRequestFactory requestFactory) {
         super(new BufferingClientHttpRequestFactory(requestFactory));
+        this.getMessageConverters().add(new ExtractMappingJackson2HttpMessageConverter());
     }
 
     /**

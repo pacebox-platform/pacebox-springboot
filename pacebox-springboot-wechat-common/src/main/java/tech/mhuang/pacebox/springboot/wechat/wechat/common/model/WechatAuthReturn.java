@@ -12,7 +12,7 @@ public class WechatAuthReturn implements Serializable {
 
     @JSONField(name = WechatConsts.SCOPE)
     @JsonProperty(value = WechatConsts.SCOPE)
-    private int scope;
+    private String scope;
 
     @JSONField(name = WechatConsts.OPENID)
     @JsonProperty(value = WechatConsts.OPENID)
