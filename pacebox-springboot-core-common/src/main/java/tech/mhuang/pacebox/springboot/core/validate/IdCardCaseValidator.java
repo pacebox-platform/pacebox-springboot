@@ -11,7 +11,7 @@ import javax.validation.ConstraintValidatorContext;
  * @author mhuang
  * @since 1.0.0
  */
-public class IdCardCaseValidator implements ConstraintValidator<IdCardCase,String> {
+public class IdCardCaseValidator implements ConstraintValidator<IdCardCase, String> {
 
     @Override
     public boolean isValid(String s, ConstraintValidatorContext constraintValidatorContext) {

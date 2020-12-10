@@ -22,7 +22,7 @@ import java.lang.annotation.Target;
 @Constraint(
         validatedBy = {IdCardCaseValidator.class}
 )
-public @interface IdCardCase{
+public @interface IdCardCase {
     String message() default "{pacebox.validation.IdCardCase.message}";
 
     Class<?>[] groups() default {};

@@ -4,8 +4,6 @@ import tech.mhuang.pacebox.core.util.StringUtil;
 
 import javax.validation.ConstraintValidator;
 import javax.validation.ConstraintValidatorContext;
-import java.util.Arrays;
-import java.util.List;
 
 /**
  * 长度检查方法
@@ -14,7 +12,7 @@ import java.util.List;
  * @since 1.0.0
  */
 
-public class LengthCaseValidator implements ConstraintValidator<LengthCase,String> {
+public class LengthCaseValidator implements ConstraintValidator<LengthCase, String> {
 
     private int length;
 

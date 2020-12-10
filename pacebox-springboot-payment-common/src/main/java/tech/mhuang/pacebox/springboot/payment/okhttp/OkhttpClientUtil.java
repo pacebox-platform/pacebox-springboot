@@ -54,7 +54,7 @@ public class OkhttpClientUtil {
      * @return okHttpClient
      */
     public static OkHttpClient genOkHttpClient(String proxyHost, int proxyPort, String certPath, String certPass) {
-        return genOkHttpClient(Proxy.Type.HTTP,proxyHost,proxyPort,certPath,certPass);
+        return genOkHttpClient(Proxy.Type.HTTP, proxyHost, proxyPort, certPath, certPass);
     }
 
     /**

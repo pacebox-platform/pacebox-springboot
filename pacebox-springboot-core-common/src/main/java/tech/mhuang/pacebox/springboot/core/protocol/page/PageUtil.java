@@ -24,20 +24,21 @@ public class PageUtil {
      */
     public static boolean checkPage(Integer totalCount, PageDTO pageDTO) {
         boolean result = false;
-        if(totalCount > 0){
-            result = totalCount >= ((pageDTO.getStart() - 1) * pageDTO.getRows())  + 1;
+        if (totalCount > 0) {
+            result = totalCount >= ((pageDTO.getStart() - 1) * pageDTO.getRows()) + 1;
         }
         return result;
     }
 
     /**
      * 获取分页条件
+     *
      * @return 分页
      */
-    public static Page buildPage(){
+    public static Page buildPage() {
         Page page = new Page();
-        page.setStart(SpringServletUtil.getParameterAsType(START,Integer.class));
-        page.setRows(SpringServletUtil.getParameterAsType(ROWS,Integer.class));
+        page.setStart(SpringServletUtil.getParameterAsType(START, Integer.class));
+        page.setRows(SpringServletUtil.getParameterAsType(ROWS, Integer.class));
         return page;
     }
 }

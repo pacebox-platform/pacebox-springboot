@@ -27,6 +27,7 @@ import javax.servlet.ServletException;
 import javax.servlet.ServletRequest;
 import javax.servlet.ServletResponse;
 import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.util.Map;
 
@@ -45,8 +46,8 @@ public class AuthFilter implements Filter {
     private String defaultAuthTypeValue;
 
 
-
     private final String BASIC = "Basic";
+
     @Override
     public void init(FilterConfig filterConfig) {
     }
@@ -114,11 +115,23 @@ public class AuthFilter implements Filter {
                 }
                 chain.doFilter(request, response);
             } catch (BusinessException e) {
-                response.setContentType("text/json; charset=utf-8");
-                Result<?> result = DataUtil.copyTo(e, Result.class);
-                response.getWriter().write(JSON.toJSONString(result));
+                setResponseCors(response, e);
             }
         }
+    }
+
+    private void setResponseCors(ServletResponse response, BusinessException e) throws IOException {
+        HttpServletResponse errResponse = (HttpServletResponse) response;
+        errResponse.setHeader("Access-Control-Allow-Origin", "*"); //解决跨域访问报错
+        errResponse.setHeader("Access-Control-Allow-Methods", "POST, PUT, GET, OPTIONS, DELETE");
+        errResponse.setHeader("Access-Control-Max-Age", "3600"); //设置过期时间
+        errResponse.setHeader("Access-Control-Allow-Headers", "Origin, X-Requested-With, Content-Type, Accept, client_id, uuid, Authorization");
+        errResponse.setHeader("Cache-Control", "no-cache, no-store, must-revalidate"); // 支持HTTP 1.1.
+        errResponse.setHeader("Pragma", "no-cache");
+        errResponse.setContentType("application/json;charset=utf-8");
+        Result<?> result = DataUtil.copyTo(e, Result.class);
+        errResponse.getWriter().write(JSON.toJSONString(result));
+        errResponse.getWriter().flush();
     }
 
     @Override

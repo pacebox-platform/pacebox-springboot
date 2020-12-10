@@ -9,7 +9,6 @@ import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
 /**
- *
  * 长度条件默认1
  *
  * @author mhuang
@@ -31,6 +30,7 @@ public @interface LengthCase {
 
     /**
      * 长度
+     *
      * @return 长度
      */
     int length() default 1;

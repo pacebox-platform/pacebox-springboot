@@ -12,7 +12,7 @@ import java.util.List;
  * @since 1.0.0
  */
 
-public class YnCaseValidator implements ConstraintValidator<YnCase,String> {
+public class YnCaseValidator implements ConstraintValidator<YnCase, String> {
 
     private List<String> compare;
 

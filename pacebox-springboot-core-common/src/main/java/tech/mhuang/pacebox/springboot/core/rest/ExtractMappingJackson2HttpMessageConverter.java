@@ -13,7 +13,7 @@ import java.util.List;
  * @since 1.0.0
  */
 public class ExtractMappingJackson2HttpMessageConverter extends MappingJackson2HttpMessageConverter {
-    public ExtractMappingJackson2HttpMessageConverter(){
+    public ExtractMappingJackson2HttpMessageConverter() {
         List<MediaType> mediaTypes = new ArrayList<>();
         mediaTypes.add(MediaType.TEXT_PLAIN);
         setSupportedMediaTypes(mediaTypes);

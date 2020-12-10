@@ -123,7 +123,7 @@ public class OpAuthInterceptor implements HandlerInterceptor {
             Result result = new Result();
             result.setCode(code);
             result.setMessage(message);
-            response.setContentType("text/html;charset=utf-8");
+            response.setContentType("application/json;charset=utf-8");
             response.setStatus(403);
             response.getWriter().write(JSON.toJSONString(result));
             response.getWriter().flush();

@@ -61,9 +61,10 @@ public class SpringServletUtil {
 
     /**
      * 获取请求参数值带转换数据类型
-     * @param name 参数
+     *
+     * @param name  参数
      * @param clazz 参数值类型
-     * @param <T> 参数值泛型
+     * @param <T>   参数值泛型
      * @return 参数值
      */
     public static <T> T getParameterAsType(String name, Class<T> clazz) {

@@ -19,7 +19,7 @@ public class ValidationProperties {
     /**
      * 默认提供i18n和custom扩展
      */
-    private String[] baseNames = {"i18n/message","custom/message"};
+    private String[] baseNames = {"i18n/message", "custom/message"};
 
     private String encoding = "UTF-8";
 

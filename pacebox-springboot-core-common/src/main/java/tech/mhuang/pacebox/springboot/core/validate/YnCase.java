@@ -27,5 +27,5 @@ public @interface YnCase {
 
     Class<? extends Payload>[] payload() default {};
 
-    String[] value() default {"1","0"};
+    String[] value() default {"1", "0"};
 }

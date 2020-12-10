@@ -6,7 +6,6 @@ import org.springframework.boot.context.properties.EnableConfigurationProperties
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import tech.mhuang.pacebox.springboot.autoconfiguration.ConfigConsts;
-import tech.mhuang.pacebox.springboot.autoconfiguration.SpringBootExtProperties;
 import tech.mhuang.pacebox.springboot.core.exception.CommonExceptionHandler;
 
 /**

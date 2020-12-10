@@ -45,7 +45,7 @@ import tech.mhuang.pacebox.springboot.core.spring.start.SpringContextHolder;
         ESAutoConfiguration.class, GatewaySwaggerAutoConfiguration.class,
         KafkaAutoConfiguration.class, TraceAutoConfiguration.class,
         SmsAutoConfiguration.class, OssAutoConfiguration.class,
-        KaptchaAutoConfiguration.class,ValidationAutoConfiguration.class,
+        KaptchaAutoConfiguration.class, ValidationAutoConfiguration.class,
         ExceptionAutoConfiguration.class, WechatAutoConfiguration.class})
 @EnableConfigurationProperties(value = SpringBootExtProperties.class)
 @ConditionalOnProperty(prefix = ConfigConsts.SPRINGBOOT, name = ConfigConsts.ENABLE, havingValue = ConfigConsts.TRUE)
