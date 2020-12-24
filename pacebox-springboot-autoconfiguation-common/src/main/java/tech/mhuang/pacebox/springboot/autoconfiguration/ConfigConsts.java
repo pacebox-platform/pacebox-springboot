@@ -35,4 +35,5 @@ public class ConfigConsts {
     public static final String VALIDATION = PROP + "validation";
     public static final String KAPTCHA = PROP + "kaptcha";
     public static final String TRUE = "true";
+    public static final String CORS = PROP + "cors";
 }

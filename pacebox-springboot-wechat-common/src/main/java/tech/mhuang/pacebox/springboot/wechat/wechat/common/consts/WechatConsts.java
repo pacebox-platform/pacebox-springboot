@@ -58,7 +58,7 @@ public class WechatConsts {
     /**
      * 获取用户URL
      */
-    public final static String GETUSER_URL = "https://api.weixin.qq.com/cgi-bin/user/info?access_token=ACCESS_TOKEN&openid=OPENID&lang=zh_CN";
+    public final static String GETUSER_URL = "https://api.weixin.qq.com/cgi-bin/user/info?access_token=ACCESS_TOKEN&openid=OPEN_ID&lang=zh_CN";
 
     /**
      * auth授权获取code
@@ -68,7 +68,9 @@ public class WechatConsts {
     /**
      * 微信网页授权Oauth2.0
      */
-    public final static String WECHAT_OAUTH_URL = "https://api.weixin.qq.com/sns/oauth2/access_token?appid=APP_ID&secret=APP_SECRET&code=CODE&grant_type=authorization_code";
+    public final static String WECHAT_OAUTH_URL = "https://api.weixin.qq.com/sns/oauth2/access_token?appid=APP_ID&secret=APP_SECRET&code=CODE&grant_type=GRANT_TYPE";
+
+    public final static String USER_INFO_URL = "https://api.weixin.qq.com/sns/userinfo?access_token=ACCESS_TOKEN&openid=OPEN_ID&lang=zh_CN";
     /**
      * 客服消息主动推送接口
      */
@@ -119,6 +121,7 @@ public class WechatConsts {
     public static final String REDIRECT_URL = "REDIRECT_URL";
     public static final String STATE = "STATE";
     public static final String CONNECT_REDIRECT = "CONNECT_REDIRECT";
+    public static final String GRANT_TYPE = "GRANT_TYPE";
     public static final String EXPIRES_IN = "expires_in";
     public static final String APP_SECRET = "APP_SECRET";
     public static final String ACCESS_TOKEN_FIELD = "access_token";
@@ -127,5 +130,15 @@ public class WechatConsts {
     public static final String REFRESH_TOKEN = "refresh_token";
     public static final String SCOPE = "scope";
     public static final String CODE = "CODE";
+    public static final String NICKNAME = "nickname";
+    public static final String SEX = "sex";
+    public static final String PROVINCE = "province";
+    public static final String CITY = "city";
+    public static final String COUNTRY = "country";
+    public static final String HEADIMGURL = "headimgurl";
+    public static final String PRIVILEGE = "privilege";
+    public static final String UNIONID = "unionid";
+
+    public static final String OPEN_ID = "OPEN_ID";
 }
 

@@ -1,5 +1,9 @@
 package tech.mhuang.pacebox.springboot.payment.wechat.util;
 
+import java.security.MessageDigest;
+import java.time.Instant;
+import java.util.Formatter;
+import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Map;
 import java.util.Random;
@@ -71,6 +75,41 @@ public class PayCommonUtil {
         sb.append("key=" + apiKey);
         String sign = MD5Util.MD5Encode(sb.toString(), characterEncoding).toUpperCase();
         return sign;
+    }
+
+    public static Map<String, Object> sign(String jsapi_ticket, String url) throws Exception {
+        Map<String, Object> ret = new HashMap<>();
+        String nonce_str = createNoncestr(),
+                timestamp = String.valueOf(Instant.now().getEpochSecond()),
+                string1,
+                signature = "";
+        //注意这里参数名必须全部小写，且必须有序
+        string1 = "jsapi_ticket=" + jsapi_ticket +
+                "&noncestr=" + nonce_str +
+                "&timestamp=" + timestamp +
+                "&url=" + url;
+        MessageDigest crypt = MessageDigest.getInstance("SHA-1");
+        crypt.reset();
+        crypt.update(string1.getBytes("UTF-8"));
+        signature = byteToHex(crypt.digest());
+
+        ret.put("url", url);
+        ret.put("jsapi_ticket", jsapi_ticket);
+        ret.put("nonceStr", nonce_str);
+        ret.put("timestamp", timestamp);
+        ret.put("signature", signature);
+
+        return ret;
+    }
+
+    private static String byteToHex(final byte[] hash) {
+        Formatter formatter = new Formatter();
+        for (byte b : hash) {
+            formatter.format("%02x", b);
+        }
+        String result = formatter.toString();
+        formatter.close();
+        return result;
     }
 
     /**

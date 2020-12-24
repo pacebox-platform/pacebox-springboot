@@ -17,8 +17,8 @@ import tech.mhuang.pacebox.springboot.wechat.wechat.common.pool.ExecutorEventWec
  */
 @Configuration
 @ConditionalOnClass(ExecutorEventWechat.class)
-@ConditionalOnProperty(prefix = ConfigConsts.WECHAT, name = ConfigConsts.ENABLE, havingValue = ConfigConsts.TRUE)
 @EnableConfigurationProperties({WechatProperties.class, WechatThreadPool.class})
+@ConditionalOnProperty(prefix = ConfigConsts.WECHAT, name = ConfigConsts.ENABLE, havingValue = ConfigConsts.TRUE)
 public class WechatAutoConfiguration {
 
     private final WechatProperties properties;

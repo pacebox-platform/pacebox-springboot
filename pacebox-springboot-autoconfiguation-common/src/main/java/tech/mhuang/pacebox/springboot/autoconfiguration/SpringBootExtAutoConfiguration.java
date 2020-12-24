@@ -11,6 +11,8 @@ import org.springframework.core.annotation.Order;
 import tech.mhuang.pacebox.core.id.BaseIdeable;
 import tech.mhuang.pacebox.core.id.SnowflakeIdeable;
 import tech.mhuang.pacebox.springboot.autoconfiguration.auth.AuthAutoConfiguration;
+import tech.mhuang.pacebox.springboot.autoconfiguration.cors.InterCorsAutoConfiguration;
+import tech.mhuang.pacebox.springboot.autoconfiguration.cors.InterReactorCorsAutoConfiguration;
 import tech.mhuang.pacebox.springboot.autoconfiguration.datasecure.DataSecureAutoConfiguration;
 import tech.mhuang.pacebox.springboot.autoconfiguration.elasticsearch.ESAutoConfiguration;
 import tech.mhuang.pacebox.springboot.autoconfiguration.exception.ExceptionAutoConfiguration;
@@ -38,21 +40,31 @@ import tech.mhuang.pacebox.springboot.core.spring.start.SpringContextHolder;
  * @since 1.0.0
  */
 @Configuration
-@Import({AuthAutoConfiguration.class, RestAutoConfiguration.class,
-        SwaggerAutoConfiguration.class, RedisExtAutoConfiguration.class,
-        TaskAutoConfiguration.class, DataSecureAutoConfiguration.class,
+@Import({InterCorsAutoConfiguration.class, InterReactorCorsAutoConfiguration.class,
+        RestAutoConfiguration.class,
+        RedisExtAutoConfiguration.class, SwaggerAutoConfiguration.class,
+        DataSecureAutoConfiguration.class,
+        AuthAutoConfiguration.class,
+        TaskAutoConfiguration.class,
         InterJacksonAutoConfiguration.class, JwtAutoConfiguration.class,
         ESAutoConfiguration.class, GatewaySwaggerAutoConfiguration.class,
         KafkaAutoConfiguration.class, TraceAutoConfiguration.class,
         SmsAutoConfiguration.class, OssAutoConfiguration.class,
         KaptchaAutoConfiguration.class, ValidationAutoConfiguration.class,
-        ExceptionAutoConfiguration.class, WechatAutoConfiguration.class})
+        ExceptionAutoConfiguration.class, WechatAutoConfiguration.class,
+})
 @EnableConfigurationProperties(value = SpringBootExtProperties.class)
 @ConditionalOnProperty(prefix = ConfigConsts.SPRINGBOOT, name = ConfigConsts.ENABLE, havingValue = ConfigConsts.TRUE)
 public class SpringBootExtAutoConfiguration {
 
+    private final SpringBootExtProperties properties;
+
+    public SpringBootExtAutoConfiguration(SpringBootExtProperties properties) {
+        this.properties = properties;
+    }
+
     @Bean
-    @Order(Integer.MIN_VALUE)
+    @Order(Integer.MIN_VALUE + 1)
     public FilterRegistrationBean<RequestFilter> requestRegisterBean() {
         RequestFilter requestFilter = new RequestFilter();
         FilterRegistrationBean registration = new FilterRegistrationBean();

@@ -1,5 +1,6 @@
 package tech.mhuang.pacebox.springboot.payment.wechat;
 
+import lombok.extern.slf4j.Slf4j;
 import okhttp3.OkHttpClient;
 import okhttp3.Request;
 import okhttp3.RequestBody;
@@ -28,6 +29,7 @@ import java.util.stream.Stream;
  * @author mhuang
  * @since 1.0.0
  */
+@Slf4j
 public class WechatPayServer {
 
     private final static String APP_MODE = "APP";
@@ -47,9 +49,9 @@ public class WechatPayServer {
     public static Map<?, ?> payment(WechatPayDTO dto) throws Exception {
         SortedMap<Object, Object> packageParams = createCommonParmas(dto.getAppId(), dto.getMchId());
         if (SUPPORT_MODE_LIST.contains(dto.getMode().toUpperCase())) {
-            if (APP_MODE.equals(dto.getMode().toUpperCase())) {
+            if (APP_MODE.equalsIgnoreCase(dto.getMode())) {
                 return createAppPay(packageParams, dto.getTradeNo(), dto.getSubject(), dto.getAmount(), dto.getApiKey(), dto.getIp(), dto.getNotifyUrl(), dto.getProxyIp(), dto.getProxyPort());
-            } else if (JSAPI_MODE.equalsIgnoreCase(dto.getMode().toUpperCase())) {
+            } else if (JSAPI_MODE.equalsIgnoreCase(dto.getMode())) {
                 return createJsApiPay(packageParams, dto.getTradeNo(), dto.getSubject(), dto.getAmount(), dto.getApiKey(), dto.getIp(), dto.getNotifyUrl(), dto.getProxyIp(), dto.getProxyPort(), dto.getOpenId());
             }
         }
@@ -160,6 +162,8 @@ public class WechatPayServer {
         String sign = PayCommonUtil.createSign("UTF-8", packageParams, apiKey);
         //密匙
         packageParams.put("sign", sign);
+
+        log.info("微信支付打印的数据是:{}", packageParams);
         // 签名
         String requestXml = PayCommonUtil.getRequestXml(packageParams);
         OkHttpClient okHttpClient = OkhttpClientUtil.genOkHttpClient(proxyIp, proxyPort);
@@ -167,7 +171,7 @@ public class WechatPayServer {
                 .post(RequestBody.create(OkHttpDataType.XML_DATA_TYPE, requestXml))
                 .build();
         Response response = okHttpClient.newCall(request).execute();
-        if (response.isSuccessful()) {
+        if (response.isSuccessful() || StringUtil.equals(response.message(), "OK")) {
             return XMLUtil.doXmlParse(response.body().string());
         } else {
             throw new BusinessException(500, response.message());
