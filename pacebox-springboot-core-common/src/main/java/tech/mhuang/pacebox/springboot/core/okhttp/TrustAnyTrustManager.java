@@ -1,4 +1,4 @@
-package tech.mhuang.pacebox.springboot.payment.okhttp;
+package tech.mhuang.pacebox.springboot.core.okhttp;
 
 import javax.net.ssl.X509TrustManager;
 import java.security.cert.X509Certificate;

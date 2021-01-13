@@ -17,7 +17,7 @@ import java.util.Arrays;
  * cors import
  *
  * @author mhuang
- * @since 2020.0.0.0
+ * @since 2020.0.0.1
  */
 @Configuration
 @EnableConfigurationProperties(value = CorsProperties.class)

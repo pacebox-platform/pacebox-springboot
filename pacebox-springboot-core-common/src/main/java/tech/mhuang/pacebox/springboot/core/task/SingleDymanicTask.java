@@ -3,12 +3,13 @@ package tech.mhuang.pacebox.springboot.core.task;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.scheduling.concurrent.ThreadPoolTaskScheduler;
-import org.springframework.scheduling.support.CronSequenceGenerator;
+import org.springframework.scheduling.support.CronExpression;
 import org.springframework.scheduling.support.CronTrigger;
 import org.springframework.scheduling.support.PeriodicTrigger;
 import tech.mhuang.pacebox.core.date.DateTimeUtil;
 import tech.mhuang.pacebox.core.timer.SystemClock;
 
+import java.time.LocalDateTime;
 import java.util.Date;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
@@ -50,9 +51,9 @@ public class SingleDymanicTask implements ISingleDymanicTask {
 
     @Override
     public Boolean startJobOnly(String jobName, Runnable run, String cron) {
-        CronSequenceGenerator generator = new CronSequenceGenerator(cron);
-        Date date = generator.next(DateTimeUtil.currentDate());
-        return startJobOnly(jobName, run, date);
+        CronExpression expression = CronExpression.parse(cron);
+        LocalDateTime date = expression.next(LocalDateTime.now());
+        return startJobOnly(jobName, run, DateTimeUtil.localDateTimeToDate(date));
     }
 
     @Override
@@ -77,8 +78,9 @@ public class SingleDymanicTask implements ISingleDymanicTask {
                 }
                 Date nextTime;
                 if (triggerContext.lastCompletionTime() == null && !real) {
-                    CronSequenceGenerator generator = new CronSequenceGenerator(nextCron);
-                    nextTime = generator.next(DateTimeUtil.currentDate());
+                    CronExpression expression = CronExpression.parse(nextCron);
+                    LocalDateTime date = expression.next(LocalDateTime.now());
+                    nextTime = DateTimeUtil.localDateTimeToDate(date);
                 } else {
                     nextTime = new CronTrigger(nextCron).nextExecutionTime(triggerContext);
                 }

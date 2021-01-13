@@ -5,7 +5,7 @@
 
     <groupId>tech.mhuang.pacebox</groupId>
     <artifactId>pacebox-springboot</artifactId>
-    <version>2020.0.0.0</version>
+    <version>2020.0.0.1</version>
     <packaging>pom</packaging>
     <name>springboot component extension package</name>
     <url>http://gitee.com/pacebox/pacebox-springboot.git</url>
@@ -16,7 +16,7 @@
         <java.version>1.8</java.version>
         <pacebox.core.version>1.0.9</pacebox.core.version>
         <pacebox.jwt.version>1.0.3</pacebox.jwt.version>
-        <pacebox.kafka.version>1.0.1</pacebox.kafka.version>
+        <pacebox.kafka.version>1.0.2</pacebox.kafka.version>
         <pacebox.elasticsearch.version>1.0.1</pacebox.elasticsearch.version>
         <knife4j.version>3.0.2</knife4j.version>
         <jdom.version>2.0.6</jdom.version>

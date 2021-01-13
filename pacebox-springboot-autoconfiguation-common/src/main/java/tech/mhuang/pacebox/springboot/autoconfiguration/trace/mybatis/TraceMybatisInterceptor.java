@@ -25,8 +25,10 @@ import tech.mhuang.pacebox.core.dict.BasicDict;
 import tech.mhuang.pacebox.core.timer.SystemClock;
 import tech.mhuang.pacebox.core.util.CollectionUtil;
 import tech.mhuang.pacebox.core.util.ObjectUtil;
+import tech.mhuang.pacebox.core.util.StringUtil;
 
 import javax.sql.DataSource;
+import java.lang.reflect.Method;
 import java.time.LocalDateTime;
 import java.util.Date;
 import java.util.List;
@@ -56,6 +58,18 @@ public class TraceMybatisInterceptor implements Interceptor {
             Object[] objects = invocation.getArgs();
             MappedStatement ms = (MappedStatement) objects[0];
             String id = ms.getId();
+            int indexOf = id.lastIndexOf(".");
+            Class clazz = Class.forName(id.substring(0,indexOf));
+            String methodName = id.substring(indexOf + 1);
+            for(Method method : clazz.getDeclaredMethods()){
+                if(StringUtil.equals(method.getName(),methodName)){
+                    IgnoreTrace ignoreTrace = method.getAnnotation(IgnoreTrace.class);
+                    if(ignoreTrace == null){
+                        break;
+                    }
+                    return invocation.proceed();
+                }
+            }
             Span span = tracer.buildSpan(id)
                     .withTag(Tags.SPAN_KIND.getKey(), Tags.SPAN_KIND_CLIENT)
                     .start();

@@ -1,4 +1,4 @@
-package tech.mhuang.pacebox.springboot.payment.okhttp;
+package tech.mhuang.pacebox.springboot.core.okhttp;
 
 import okhttp3.MediaType;
 
