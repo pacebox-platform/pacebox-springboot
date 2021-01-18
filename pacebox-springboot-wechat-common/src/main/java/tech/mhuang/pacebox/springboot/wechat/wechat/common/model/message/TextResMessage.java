@@ -36,7 +36,6 @@ public class TextResMessage extends BaseMessage {
         setMsgType(WechatConsts.TEXT);
     }
 
-    //////////////////////////////////json///////////////////////////////
     public TextResMessage(String toUser) {
         super(toUser);
     }

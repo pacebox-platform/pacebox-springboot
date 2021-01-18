@@ -36,5 +36,5 @@ public class AliRefundDTO {
 
     private String proxyIp;
 
-    private int proxyPort;
+    private Integer proxyPort;
 }

@@ -21,7 +21,6 @@ public class ConfigConsts {
     public static final String REDIS = PROP + "redis";
     public static final String SWAGGER = PROP + "swagger";
     public static final String TASK = PROP + "task";
-
     public static final String WECHAT = PROP + "wechat";
     public static final String WECHAT_POOL = WECHAT + ".pool";
     public static final String SMS = PROP + "sms";
@@ -30,6 +29,9 @@ public class ConfigConsts {
     public static final String ENABLE = "enable";
     public static final String TRACE = PROP + "trace";
     public static final String TRACE_SMS = TRACE + ".sms";
+    public static final String TRACE_MYBATIS = TRACE + ".mybatis";
+    public static final String TRACE_REST = TRACE + ".rest";
+    public static final String TRACE_SERVLET = TRACE + ".servlet";
 
     public static final String EXCEPTION = PROP + "exception";
     public static final String VALIDATION = PROP + "validation";

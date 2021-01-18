@@ -60,5 +60,5 @@ public class AliTransDTO {
 
     private String proxyIp;
 
-    private int proxyPort;
+    private Integer proxyPort;
 }

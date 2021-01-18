@@ -5,6 +5,7 @@ import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import tech.mhuang.pacebox.springboot.autoconfiguration.ConfigConsts;
 
 /**
  * mybatis 配置
@@ -14,7 +15,7 @@ import org.springframework.context.annotation.Configuration;
  */
 @Configuration
 @EnableConfigurationProperties(value = TraceMybatisProperties.class)
-@ConditionalOnProperty(prefix = TraceMybatisProperties.PROP, name = "enable", havingValue = "true", matchIfMissing = true)
+@ConditionalOnProperty(prefix = ConfigConsts.TRACE_MYBATIS, name = ConfigConsts.ENABLE, havingValue = ConfigConsts.TRUE, matchIfMissing = true)
 public class TraceMybatisConfiguration {
     public final Tracer tracer;
 

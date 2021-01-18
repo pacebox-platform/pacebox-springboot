@@ -27,7 +27,7 @@ public class InterReactorCorsAutoConfiguration {
 
     @Bean
     @Order(Integer.MIN_VALUE)
-    public CorsWebFilter CorsWebFilter() {
+    public CorsWebFilter corsWebFilter() {
         UrlBasedCorsConfigurationSource urlBasedCorsConfigurationSource = new UrlBasedCorsConfigurationSource();
         CorsConfiguration corsConfiguration = new CorsConfiguration();
         corsConfiguration.setAllowCredentials(properties.isAllowCredentials());

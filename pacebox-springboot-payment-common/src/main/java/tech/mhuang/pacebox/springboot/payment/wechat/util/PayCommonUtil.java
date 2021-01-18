@@ -35,7 +35,7 @@ public class PayCommonUtil {
         }
         sb.append("key=" + apiKey);
         //算出摘要  
-        String mysign = MD5Util.MD5Encode(sb.toString(), characterEncoding).toLowerCase();
+        String mysign = MD5Util.md5Encode(sb.toString(), characterEncoding).toLowerCase();
         String tenpaySign = ((String) packageParams.get("sign")).toLowerCase();
         return tenpaySign.equals(mysign);
     }
@@ -73,19 +73,19 @@ public class PayCommonUtil {
             }
         }
         sb.append("key=" + apiKey);
-        String sign = MD5Util.MD5Encode(sb.toString(), characterEncoding).toUpperCase();
+        String sign = MD5Util.md5Encode(sb.toString(), characterEncoding).toUpperCase();
         return sign;
     }
 
-    public static Map<String, Object> sign(String jsapi_ticket, String url) throws Exception {
+    public static Map<String, Object> sign(String jsapiTicket, String url) throws Exception {
         Map<String, Object> ret = new HashMap<>();
-        String nonce_str = createNoncestr(),
+        String nonceStr = createNoncestr(),
                 timestamp = String.valueOf(Instant.now().getEpochSecond()),
                 string1,
                 signature = "";
         //注意这里参数名必须全部小写，且必须有序
-        string1 = "jsapi_ticket=" + jsapi_ticket +
-                "&noncestr=" + nonce_str +
+        string1 = "jsapi_ticket=" + jsapiTicket +
+                "&noncestr=" + nonceStr +
                 "&timestamp=" + timestamp +
                 "&url=" + url;
         MessageDigest crypt = MessageDigest.getInstance("SHA-1");
@@ -94,8 +94,8 @@ public class PayCommonUtil {
         signature = byteToHex(crypt.digest());
 
         ret.put("url", url);
-        ret.put("jsapi_ticket", jsapi_ticket);
-        ret.put("nonceStr", nonce_str);
+        ret.put("jsapi_ticket", jsapiTicket);
+        ret.put("nonceStr", nonceStr);
         ret.put("timestamp", timestamp);
         ret.put("signature", signature);
 

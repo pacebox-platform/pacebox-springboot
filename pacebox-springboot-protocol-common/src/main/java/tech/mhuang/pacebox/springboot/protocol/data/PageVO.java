@@ -23,7 +23,7 @@ public class PageVO<T> {
      * 总行数
      */
     @ApiModelProperty(value = "总条数")
-    private int totalSize;
+    private Integer totalSize;
 
     /**
      * 业务数据 <LIST>

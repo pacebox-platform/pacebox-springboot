@@ -8,7 +8,7 @@ import tech.mhuang.pacebox.springboot.autoconfiguration.ConfigConsts;
  * cors properties
  *
  * @author mhuang
- * @since 2020.0.0.1
+ * @since 2020.0.0.2
  */
 @Data
 @ConfigurationProperties(prefix = ConfigConsts.CORS)

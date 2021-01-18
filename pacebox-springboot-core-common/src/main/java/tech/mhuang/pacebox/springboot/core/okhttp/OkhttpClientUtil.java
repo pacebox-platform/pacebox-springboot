@@ -47,8 +47,8 @@ public class OkhttpClientUtil {
     /**
      * 根据证书生成okHttpClient
      *
-     * @param certPath 证书地址
-     * @param certPass 证书密匙
+     * @param certPath     证书地址
+     * @param certPass     证书密匙
      * @param trustManager 证书接口
      * @return okhttpClient
      */

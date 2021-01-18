@@ -80,7 +80,7 @@ public class AlipayServer {
         AlipayClient alipayClient = getClient(dto.getMchId(), dto.getRsaPrivateKey(), dto.getRsaPublicKey(),
                 dto.getProxyIp(), dto.getProxyPort());
         AlipayFundTransToaccountTransferRequest request = new AlipayFundTransToaccountTransferRequest();
-        Map<String, String> contentMap = new HashMap<>();
+        Map<String, String> contentMap = new HashMap<>(10);
         contentMap.put("out_biz_no", dto.getTradeNo());
         contentMap.put("payee_type", dto.getPayeeType());
         contentMap.put("payee_account", dto.getPayeeAcoount());

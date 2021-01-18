@@ -17,7 +17,7 @@ import java.util.Arrays;
  * cors import
  *
  * @author mhuang
- * @since 2020.0.0.1
+ * @since 2020.0.0.2
  */
 @Configuration
 @EnableConfigurationProperties(value = CorsProperties.class)
@@ -33,7 +33,7 @@ public class InterCorsAutoConfiguration {
 
     @Bean
     @Order(Integer.MIN_VALUE)
-    public CorsFilter CorsFilter() {
+    public CorsFilter corsFilter() {
         UrlBasedCorsConfigurationSource urlBasedCorsConfigurationSource = new UrlBasedCorsConfigurationSource();
         CorsConfiguration corsConfiguration = new CorsConfiguration();
         corsConfiguration.setAllowCredentials(properties.isAllowCredentials());

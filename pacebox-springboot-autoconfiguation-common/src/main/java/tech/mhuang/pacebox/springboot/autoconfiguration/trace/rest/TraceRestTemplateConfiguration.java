@@ -1,19 +1,17 @@
 package tech.mhuang.pacebox.springboot.autoconfiguration.trace.rest;
 
 import io.opentracing.Tracer;
-import io.opentracing.contrib.spring.web.starter.WebTracingProperties;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.util.StringUtils;
 import org.springframework.web.client.RestTemplate;
+import tech.mhuang.pacebox.springboot.autoconfiguration.ConfigConsts;
 import tech.mhuang.pacebox.springboot.core.rest.MicroRestTemplate;
 import tech.mhuang.pacebox.springboot.core.rest.SingleRestTemplate;
 
 import java.util.Collections;
-import java.util.Optional;
 import java.util.regex.Pattern;
 
 /**
@@ -24,12 +22,13 @@ import java.util.regex.Pattern;
  */
 @Configuration
 @EnableConfigurationProperties(value = TraceRestTemplateProperties.class)
-@ConditionalOnProperty(prefix = TraceRestTemplateProperties.PROP, name = "enable", havingValue = "true", matchIfMissing = true)
+@ConditionalOnProperty(prefix = ConfigConsts.TRACE_REST, name = ConfigConsts.ENABLE, havingValue = ConfigConsts.TRUE, matchIfMissing = true)
 public class TraceRestTemplateConfiguration {
 
     public final Tracer tracer;
     public final TraceRestTemplateProperties properties;
-    public TraceRestTemplateConfiguration(Tracer tracer,TraceRestTemplateProperties properties) {
+
+    public TraceRestTemplateConfiguration(Tracer tracer, TraceRestTemplateProperties properties) {
         this.tracer = tracer;
         this.properties = properties;
     }

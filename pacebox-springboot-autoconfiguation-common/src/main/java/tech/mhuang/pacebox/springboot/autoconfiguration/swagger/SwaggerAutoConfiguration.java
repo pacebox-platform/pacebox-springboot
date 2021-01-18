@@ -5,17 +5,18 @@ import org.springframework.boot.autoconfigure.condition.ConditionalOnWebApplicat
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.http.HttpMethod;
 import springfox.documentation.builders.ApiInfoBuilder;
-import springfox.documentation.builders.ParameterBuilder;
 import springfox.documentation.builders.PathSelectors;
 import springfox.documentation.builders.RequestHandlerSelectors;
-import springfox.documentation.builders.ResponseMessageBuilder;
-import springfox.documentation.schema.ModelRef;
+import springfox.documentation.builders.RequestParameterBuilder;
+import springfox.documentation.builders.ResponseBuilder;
+import springfox.documentation.schema.ScalarType;
 import springfox.documentation.service.ApiInfo;
 import springfox.documentation.service.Contact;
-import springfox.documentation.service.Parameter;
-import springfox.documentation.service.ResponseMessage;
+import springfox.documentation.service.ParameterType;
+import springfox.documentation.service.RequestParameter;
+import springfox.documentation.service.Response;
 import springfox.documentation.spi.DocumentationType;
 import springfox.documentation.spring.web.plugins.Docket;
 import springfox.documentation.swagger2.annotations.EnableSwagger2;
@@ -49,32 +50,33 @@ public class SwaggerAutoConfiguration {
     public Docket docket() {
 
         ApiInfo apiInfo = createApiInfo();
-        List<ResponseMessage> responseMessageList = createRespMsg();
-        List<Parameter> parameterList = createReqParam();
+        List<Response> responseMessageList = createRespMsg();
+        List<RequestParameter> parameterList = createReqParam();
 
         return new Docket(DocumentationType.SWAGGER_2).apiInfo(apiInfo).select()
                 .apis(RequestHandlerSelectors.basePackage(this.properties.getBasePackage()))
                 .paths(PathSelectors.any()).build()
-                .globalResponseMessage(RequestMethod.GET, responseMessageList)
-                .globalResponseMessage(RequestMethod.POST, responseMessageList)
-                .globalResponseMessage(RequestMethod.PUT, responseMessageList)
-                .globalResponseMessage(RequestMethod.DELETE, responseMessageList)
-                .globalOperationParameters(parameterList);
+                .globalResponses(HttpMethod.GET, responseMessageList)
+                .globalResponses(HttpMethod.POST, responseMessageList)
+                .globalResponses(HttpMethod.PUT, responseMessageList)
+                .globalResponses(HttpMethod.DELETE, responseMessageList)
+                .globalRequestParameters(parameterList);
     }
 
-    private List<Parameter> createReqParam() {
+    private List<RequestParameter> createReqParam() {
         if (CollectionUtil.isEmpty(this.properties.getReqParamList())) {
-            this.properties.addReqParam("authorization", "Bearer 开头加上登录的时候令牌,填写时表示带用户凭证进行访问,跟令牌类型配合使用", "string", "header", false);
-            this.properties.addReqParam(Global.AUTH_TYPE, "令牌类型", "string", "header", false);
-            this.properties.addReqParam(Global.LANGUAGE, "语言", "string", "header", false);
-            this.properties.addReqParam(Global.TENANT_ID, "租户id,用于saas平台", "string", "header", false);
-            this.properties.addReqParam(Global.SOURCE, "用户来源", "string", "header", false);
-            this.properties.addReqParam(Global.VERSION, "版本号", "string", "header", false);
+            this.properties.addReqParam("authorization", "Bearer 开头加上登录的时候令牌,填写时表示带用户凭证进行访问,跟令牌类型配合使用", ScalarType.STRING, ParameterType.HEADER, false);
+            this.properties.addReqParam(Global.AUTH_TYPE, "令牌类型", ScalarType.STRING, ParameterType.HEADER, false);
+            this.properties.addReqParam(Global.LANGUAGE, "语言", ScalarType.STRING, ParameterType.HEADER, false);
+            this.properties.addReqParam(Global.TENANT_ID, "租户id,用于saas平台", ScalarType.STRING, ParameterType.HEADER, false);
+            this.properties.addReqParam(Global.SOURCE, "用户来源", ScalarType.STRING, ParameterType.HEADER, false);
+            this.properties.addReqParam(Global.VERSION, "版本号", ScalarType.STRING, ParameterType.HEADER, false);
         }
         return this.properties.getReqParamList().stream().map(request -> {
-            ParameterBuilder builder = new ParameterBuilder();
+            RequestParameterBuilder builder = new RequestParameterBuilder();
             return builder.name(request.getName()).description(request.getDescription())
-                    .modelRef(new ModelRef(request.getRef())).parameterType(request.getType())
+                    .query(q -> q.model(m -> m.scalarModel(request.getScalarType())))
+                    .in(request.getParameterType())
                     .required(request.isRequired()).build();
         }).collect(Collectors.toList());
     }
@@ -84,18 +86,18 @@ public class SwaggerAutoConfiguration {
      *
      * @return
      */
-    private List<ResponseMessage> createRespMsg() {
+    private List<Response> createRespMsg() {
         if (CollectionUtil.isEmpty(this.properties.getGlobalRespMsg())) {
-            this.properties.addResp(200, "请求成功");
-            this.properties.addResp(202, "请求成功,但是有警告相关");
-            this.properties.addResp(401, "用户Token问题");
-            this.properties.addResp(403, "无权限访问");
-            this.properties.addResp(404, "无路径响应");
-            this.properties.addResp(500, "系统内部错误");
+            this.properties.addResp("200", "请求成功");
+            this.properties.addResp("202", "请求成功,但是有警告相关");
+            this.properties.addResp("401", "用户Token问题");
+            this.properties.addResp("403", "无权限访问");
+            this.properties.addResp("404", "无路径响应");
+            this.properties.addResp("500", "系统内部错误");
         }
         return this.properties.getGlobalRespMsg().stream().map(response -> {
-            ResponseMessageBuilder builder = new ResponseMessageBuilder();
-            return builder.code(response.getCode()).message(response.getMsg()).build();
+            ResponseBuilder builder = new ResponseBuilder();
+            return builder.code(response.getCode()).description(response.getMsg()).build();
         }).collect(Collectors.toList());
     }
 

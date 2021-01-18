@@ -59,7 +59,7 @@ public class SmsAutoConfiguration {
             SmsFieldProperties fieldProperties = smsHandlerMap.get(key);
             try {
                 BaseSmsHandler smsHandler = fieldProperties.getDriver().newInstance();
-                smsHandler.setFieldProperties(smsHandlerMap.get(key));
+                smsHandler.setFieldProperties(fieldProperties);
                 smsTemplate.addHandler(key, smsHandler);
             } catch (Exception e) {
                 log.error("获取短信处理类失败", e);

@@ -2,9 +2,7 @@ package tech.mhuang.pacebox.springboot.autoconfiguration.trace.rest;
 
 import lombok.Data;
 import org.springframework.boot.context.properties.ConfigurationProperties;
-
-import java.util.Collections;
-import java.util.List;
+import tech.mhuang.pacebox.springboot.autoconfiguration.ConfigConsts;
 
 /**
  * RestTemplate 配置
@@ -13,9 +11,8 @@ import java.util.List;
  * @since 1.0.0
  */
 @Data
-@ConfigurationProperties(prefix = TraceRestTemplateProperties.PROP)
+@ConfigurationProperties(prefix = ConfigConsts.TRACE_REST)
 public class TraceRestTemplateProperties {
-    public static final String PROP = "pacebox.trace.rest";
     private boolean enable = Boolean.TRUE;
     private String skipPattern;
 }

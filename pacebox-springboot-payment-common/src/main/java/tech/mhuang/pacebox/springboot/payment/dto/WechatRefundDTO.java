@@ -59,7 +59,7 @@ public class WechatRefundDTO {
     /**
      * 代理的端口
      */
-    private int proxyPort;
+    private Integer proxyPort;
 
     /**
      * 证书地址

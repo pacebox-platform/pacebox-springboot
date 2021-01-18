@@ -13,10 +13,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpRequest;
 import org.springframework.http.client.ClientHttpRequestExecution;
 import org.springframework.http.client.ClientHttpResponse;
-import tech.mhuang.pacebox.springboot.autoconfiguration.trace.mybatis.IgnoreTrace;
 
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.util.Collections;
 import java.util.List;
@@ -35,7 +32,7 @@ public class TraceRestTemplateInterceptor extends TracingRestTemplateInterceptor
     private Pattern skipPattern;
     private List<RestTemplateSpanDecorator> spanDecorators;
 
-    public TraceRestTemplateInterceptor(Tracer tracer,Pattern skipPattern) {
+    public TraceRestTemplateInterceptor(Tracer tracer, Pattern skipPattern) {
         this.tracer = tracer;
         this.skipPattern = skipPattern;
         this.spanDecorators = Collections.singletonList(new TraceRestTemplateSpanDecorator());
@@ -55,7 +52,7 @@ public class TraceRestTemplateInterceptor extends TracingRestTemplateInterceptor
     @Override
     public ClientHttpResponse intercept(HttpRequest httpRequest, byte[] body,
                                         ClientHttpRequestExecution execution) throws IOException {
-        if(isTraced(httpRequest)){
+        if (isTraced(httpRequest)) {
             return execution.execute(httpRequest, body);
         }
         ClientHttpResponse httpResponse;

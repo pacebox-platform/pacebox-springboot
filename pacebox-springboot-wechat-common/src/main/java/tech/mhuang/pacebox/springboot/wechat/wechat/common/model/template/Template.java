@@ -78,7 +78,7 @@ public class Template implements Serializable {
     }
 
     private void addDataMap(String type, String value, String color) {
-        Map<String, String> map = new HashMap<>();
+        Map<String, String> map = new HashMap<>(4);
         map.put(VALUE, value);
         map.put(COLOR, color);
         data.put(type, map);

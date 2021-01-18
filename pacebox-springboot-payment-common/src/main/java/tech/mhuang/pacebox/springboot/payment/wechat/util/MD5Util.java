@@ -3,7 +3,7 @@ package tech.mhuang.pacebox.springboot.payment.wechat.util;
 import java.security.MessageDigest;
 
 public class MD5Util {
-    private static String byteArrayToHexString(byte b[]) {
+    private static String byteArrayToHexString(byte[] b) {
         StringBuffer resultSb = new StringBuffer();
         for (int i = 0; i < b.length; i++) {
             resultSb.append(byteToHexString(b[i]));
@@ -21,7 +21,7 @@ public class MD5Util {
         return HEX_DIGITS[d1] + HEX_DIGITS[d2];
     }
 
-    public static String MD5Encode(String origin, String charsetname) {
+    public static String md5Encode(String origin, String charsetname) {
         String resultString = origin;
         try {
             MessageDigest md = MessageDigest.getInstance("MD5");

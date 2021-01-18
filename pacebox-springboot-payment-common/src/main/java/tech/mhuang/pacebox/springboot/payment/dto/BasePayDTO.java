@@ -59,5 +59,5 @@ public class BasePayDTO {
     /**
      * 代理得端口
      */
-    private int proxyPort;
+    private Integer proxyPort;
 }

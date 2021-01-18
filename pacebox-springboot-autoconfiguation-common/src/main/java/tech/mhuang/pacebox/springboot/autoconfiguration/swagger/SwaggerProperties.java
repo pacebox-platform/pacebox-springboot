@@ -4,6 +4,8 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import org.springframework.boot.context.properties.ConfigurationProperties;
+import springfox.documentation.schema.ScalarType;
+import springfox.documentation.service.ParameterType;
 import tech.mhuang.pacebox.springboot.autoconfiguration.ConfigConsts;
 
 import java.util.ArrayList;
@@ -72,12 +74,12 @@ public class SwaggerProperties {
 
     private Contact contact = new Contact();
 
-    public boolean addResp(int code, String message) {
+    public boolean addResp(String code, String message) {
         return globalRespMsg.add(new Response(code, message));
     }
 
-    public boolean addReqParam(String name, String description, String ref, String type, boolean required) {
-        return reqParamList.add(new Request(name, description, ref, type, required));
+    public boolean addReqParam(String name, String description, ScalarType scalarType, ParameterType parameterType, boolean required) {
+        return reqParamList.add(new Request(name, description, scalarType, parameterType, required));
     }
 
     /**
@@ -114,13 +116,13 @@ public class SwaggerProperties {
         String description;
 
         /**
-         * modelRef
+         * scalarType
          */
-        String ref;
+        ScalarType scalarType;
         /**
-         * type
+         * parameterType
          */
-        String type;
+        ParameterType parameterType;
 
         /**
          * required.
@@ -138,7 +140,7 @@ public class SwaggerProperties {
         /**
          * ask code
          */
-        int code;
+        String code;
         /**
          * ask msg
          */

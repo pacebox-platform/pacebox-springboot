@@ -51,7 +51,7 @@ public class IdCardUtil {
         }
         int s = 15;
         if (idcard.length() == s) {
-            return validate15IDCard(idcard);
+            return validate15IdCard(idcard);
         }
         int s1 = 18;
         if (idcard.length() == s1) {
@@ -162,7 +162,7 @@ public class IdCardUtil {
      * @param idcard 身份证
      * @return 是or不是
      */
-    public static boolean validate15IDCard(String idcard) {
+    public static boolean validate15IdCard(String idcard) {
         if (idcard == null) {
             return false;
         }

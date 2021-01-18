@@ -59,12 +59,12 @@ public class TraceMybatisInterceptor implements Interceptor {
             MappedStatement ms = (MappedStatement) objects[0];
             String id = ms.getId();
             int indexOf = id.lastIndexOf(".");
-            Class clazz = Class.forName(id.substring(0,indexOf));
+            Class clazz = Class.forName(id.substring(0, indexOf));
             String methodName = id.substring(indexOf + 1);
-            for(Method method : clazz.getDeclaredMethods()){
-                if(StringUtil.equals(method.getName(),methodName)){
+            for (Method method : clazz.getDeclaredMethods()) {
+                if (StringUtil.equals(method.getName(), methodName)) {
                     IgnoreTrace ignoreTrace = method.getAnnotation(IgnoreTrace.class);
-                    if(ignoreTrace == null){
+                    if (ignoreTrace == null) {
                         break;
                     }
                     return invocation.proceed();
