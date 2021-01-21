@@ -15,6 +15,7 @@ import tech.mhuang.pacebox.springboot.payment.wechat.util.BigDecimalUtil;
 import tech.mhuang.pacebox.springboot.payment.wechat.util.PayCommonUtil;
 import tech.mhuang.pacebox.springboot.payment.wechat.util.WechatConfigUtil;
 import tech.mhuang.pacebox.springboot.payment.wechat.util.XMLUtil;
+import tech.mhuang.pacebox.springboot.protocol.Result;
 
 import java.util.List;
 import java.util.Map;
@@ -94,7 +95,7 @@ public class WechatPayServer {
         // 签名
         packageParams.put("sign", sign);
         String requestXml = PayCommonUtil.getRequestXml(packageParams);
-        OkHttpClient okHttpClient = OkhttpClientUtil.genOkHttpClient(dto.getProxyHost(), dto.getProxyPort(), dto.getCertPath(), dto.getMchId());
+        OkHttpClient okHttpClient = OkhttpClientUtil.genOkHttpClient(dto.getProxyHost(), dto.getProxyPort(), dto.getCertPath(), dto.getMchId()).build();
         Request request = new Request.Builder().url(WechatConfigUtil.REFUND_URL)
                 .post(RequestBody.create(OkHttpDataType.XML_DATA_TYPE, requestXml))
                 .build();
@@ -102,7 +103,7 @@ public class WechatPayServer {
         if (response.isSuccessful()) {
             return XMLUtil.doXmlParse(response.body().string());
         } else {
-            throw new BusinessException(500, response.message());
+            throw new BusinessException(Result.SYS_FAILD, response.message());
         }
     }
 
@@ -166,7 +167,7 @@ public class WechatPayServer {
         log.info("微信支付打印的数据是:{}", packageParams);
         // 签名
         String requestXml = PayCommonUtil.getRequestXml(packageParams);
-        OkHttpClient okHttpClient = OkhttpClientUtil.genOkHttpClient(proxyIp, proxyPort);
+        OkHttpClient okHttpClient = OkhttpClientUtil.genOkHttpClient(proxyIp, proxyPort).build();
         Request request = new Request.Builder().url(WechatConfigUtil.UNIFIED_ORDER_URL)
                 .post(RequestBody.create(OkHttpDataType.XML_DATA_TYPE, requestXml))
                 .build();

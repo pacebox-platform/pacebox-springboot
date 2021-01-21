@@ -7,12 +7,10 @@ import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 import org.springframework.http.HttpRequest;
 import org.springframework.http.client.ClientHttpResponse;
+import tech.mhuang.pacebox.core.exception.ExceptionUtil;
 import tech.mhuang.pacebox.core.io.IOUtil;
 
 import java.io.IOException;
-import java.io.PrintWriter;
-import java.io.StringWriter;
-import java.util.HashMap;
 import java.util.Map;
 
 /**
@@ -50,21 +48,10 @@ public class TraceRestTemplateSpanDecorator implements RestTemplateSpanDecorator
     @Override
     public void onError(HttpRequest httpRequest, Throwable ex, Span span) {
         Tags.ERROR.set(span, Boolean.TRUE);
-        span.log(logsForException(ex));
+        Map<String, String> log = ExceptionUtil.logsForException(ex);
+        log.put("event", Tags.ERROR.getKey());
+        span.log(log);
     }
 
-    private Map<String, String> logsForException(Throwable throwable) {
-        Map<String, String> errorLog = new HashMap<>(3);
-        errorLog.put("event", Tags.ERROR.getKey());
 
-        String message = throwable.getCause() != null ? throwable.getCause().getMessage() : throwable.getMessage();
-        if (message != null) {
-            errorLog.put("message", message);
-        }
-        StringWriter sw = new StringWriter();
-        throwable.printStackTrace(new PrintWriter(sw));
-        errorLog.put("stack", sw.toString());
-
-        return errorLog;
-    }
 }

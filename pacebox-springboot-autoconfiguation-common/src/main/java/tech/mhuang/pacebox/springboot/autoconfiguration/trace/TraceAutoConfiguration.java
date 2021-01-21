@@ -8,6 +8,7 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Import;
 import tech.mhuang.pacebox.springboot.autoconfiguration.ConfigConsts;
 import tech.mhuang.pacebox.springboot.autoconfiguration.trace.mybatis.TraceMybatisConfiguration;
+import tech.mhuang.pacebox.springboot.autoconfiguration.trace.okhttp.TraceOkHttpConfiguration;
 import tech.mhuang.pacebox.springboot.autoconfiguration.trace.rest.TraceRestTemplateConfiguration;
 import tech.mhuang.pacebox.springboot.autoconfiguration.trace.servlet.TraceServletConfiguration;
 import tech.mhuang.pacebox.springboot.autoconfiguration.trace.sms.TraceSmsConfiguration;
@@ -19,11 +20,10 @@ import tech.mhuang.pacebox.springboot.autoconfiguration.trace.sms.TraceSmsConfig
  * @since 1.0.0
  */
 @Configuration
-@Import({TraceMybatisConfiguration.class, TraceRestTemplateConfiguration.class, TraceServletConfiguration.class, TraceSmsConfiguration.class})
+@Import({TraceMybatisConfiguration.class, TraceRestTemplateConfiguration.class, TraceServletConfiguration.class, TraceSmsConfiguration.class, TraceOkHttpConfiguration.class})
 @EnableConfigurationProperties(value = TraceProperties.class)
 @ConditionalOnProperty(prefix = ConfigConsts.TRACE, name = ConfigConsts.ENABLE, havingValue = ConfigConsts.TRUE)
 @AutoConfigureAfter(TracerAutoConfiguration.class)
 public class TraceAutoConfiguration {
-
 
 }
