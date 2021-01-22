@@ -14,5 +14,5 @@ import tech.mhuang.pacebox.springboot.autoconfiguration.ConfigConsts;
 @ConfigurationProperties(prefix = ConfigConsts.TRACE_REST)
 public class TraceRestTemplateProperties {
     private boolean enable = Boolean.TRUE;
-    private String skipPattern;
+    private String skipPattern = "";
 }

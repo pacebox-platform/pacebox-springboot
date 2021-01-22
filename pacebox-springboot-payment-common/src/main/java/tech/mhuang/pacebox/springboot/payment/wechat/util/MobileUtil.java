@@ -16,7 +16,7 @@ public class MobileUtil {
             throws Exception {
         // 解析结果存储在HashMap
         Map<String, String> map = new HashMap<>();
-        try(InputStream inputStream = request.getInputStream()){
+        try (InputStream inputStream = request.getInputStream()) {
             // 读取输入流
             SAXReader reader = new SAXReader();
             Document document = reader.read(inputStream);
