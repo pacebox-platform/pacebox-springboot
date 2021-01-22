@@ -1,4 +1,4 @@
-package tech.mhuang.pacebox.springboot.core.aop;
+package tech.mhuang.pacebox.springboot.core.aop.demo;
 
 import tech.mhuang.pacebox.springboot.core.aop.advice.AfterAdvice;
 

@@ -8,6 +8,7 @@ import org.springframework.aop.framework.AopProxy;
 import org.springframework.aop.framework.AopProxyFactory;
 import org.springframework.aop.framework.DefaultAopProxyFactory;
 import org.springframework.aop.support.DefaultPointcutAdvisor;
+import org.springframework.context.annotation.Bean;
 
 /**
  * 代理对象工厂类
