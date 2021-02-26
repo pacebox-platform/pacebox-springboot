@@ -5,6 +5,7 @@ import io.opentracing.Span;
 import io.opentracing.contrib.web.servlet.filter.ServletFilterSpanDecorator;
 import io.opentracing.tag.Tags;
 import lombok.extern.slf4j.Slf4j;
+import tech.mhuang.pacebox.core.exception.ExceptionUtil;
 import tech.mhuang.pacebox.core.io.IOUtil;
 import tech.mhuang.pacebox.core.util.StringUtil;
 import tech.mhuang.pacebox.springboot.core.servlet.WebRequestStreamHeader;
@@ -98,17 +99,8 @@ public class TraceServletFilterSpanDecorator implements ServletFilterSpanDecorat
     }
 
     private Map<String, String> logsForException(Throwable throwable) {
-        Map<String, String> errorLog = new HashMap<>(3);
+        Map<String, String> errorLog = ExceptionUtil.logsForException(throwable);
         errorLog.put("event", Tags.ERROR.getKey());
-
-        String message = throwable.getCause() != null ? throwable.getCause().getMessage() : throwable.getMessage();
-        if (message != null) {
-            errorLog.put("message", message);
-        }
-        StringWriter sw = new StringWriter();
-        throwable.printStackTrace(new PrintWriter(sw));
-        errorLog.put("stack", sw.toString());
-
         return errorLog;
     }
 }

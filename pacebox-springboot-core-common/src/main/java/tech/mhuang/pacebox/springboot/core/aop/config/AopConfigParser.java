@@ -60,8 +60,8 @@ public class AopConfigParser {
     /**
      * 将aop配置文件解析成map
      * @param configPath    配置文件路径
-     * @return
-     * @throws IOException
+     * @return 配置转map
+     * @throws IOException IOException
      */
     public Map<String, Map<String, String>> parseConfigToMap(String configPath) throws IOException {
         InputStream inputStream = new BufferedInputStream(new FileInputStream(new File(configPath)));
@@ -89,8 +89,8 @@ public class AopConfigParser {
     /**
      * 将aop配置文件解析成对象列表
      * @param configPath    配置文件路径
-     * @return
-     * @throws IOException
+     * @return 代理配置
+     * @throws IOException IOException
      */
     public List<AopConfig> parseConfig(String configPath) throws IOException {
         Map<String, Map<String, String>> map = parseConfigToMap(configPath);
@@ -109,8 +109,8 @@ public class AopConfigParser {
 
     /**
      * 将aop配置文件解析成对象列表
-     * @return
-     * @throws IOException
+     * @return Aop配置
+     * @throws IOException IOException
      */
     public List<AopConfig> parseConfig() throws IOException {
         return parseConfig(this.configPath);
