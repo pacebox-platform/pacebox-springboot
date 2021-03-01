@@ -6,9 +6,8 @@ import io.opentracing.contrib.spring.web.client.WebClientSpanDecorator;
 import io.opentracing.tag.Tags;
 import org.springframework.web.reactive.function.client.ClientRequest;
 import org.springframework.web.reactive.function.client.ClientResponse;
+import tech.mhuang.pacebox.core.exception.ExceptionUtil;
 
-import java.io.PrintWriter;
-import java.io.StringWriter;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -55,16 +54,9 @@ public class TraceWebClientSpanDecorator implements WebClientSpanDecorator {
         span.log(logs);
     }
 
-    static Map<String, Object> errorLogs(final Throwable throwable) {
-        final Map<String, Object> errorLogs = new HashMap<>(2);
+    static Map<String, String> errorLogs(final Throwable throwable) {
+        Map<String, String> errorLogs = ExceptionUtil.logsForException(throwable);
         errorLogs.put("event", Tags.ERROR.getKey());
-        String message = throwable.getCause() != null ? throwable.getCause().getMessage() : throwable.getMessage();
-        if (message != null) {
-            errorLogs.put("error.object", message);
-        }
-        StringWriter sw = new StringWriter();
-        throwable.printStackTrace(new PrintWriter(sw));
-        errorLogs.put("error.detail", sw.toString());
         return errorLogs;
     }
 }

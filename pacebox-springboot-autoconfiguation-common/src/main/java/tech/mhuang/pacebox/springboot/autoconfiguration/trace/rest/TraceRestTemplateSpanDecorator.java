@@ -52,6 +52,4 @@ public class TraceRestTemplateSpanDecorator implements RestTemplateSpanDecorator
         log.put("event", Tags.ERROR.getKey());
         span.log(log);
     }
-
-
 }

@@ -22,6 +22,7 @@ import org.apache.ibatis.session.RowBounds;
 import org.apache.ibatis.type.TypeHandlerRegistry;
 import tech.mhuang.pacebox.core.date.DateTimeUtil;
 import tech.mhuang.pacebox.core.dict.BasicDict;
+import tech.mhuang.pacebox.core.exception.ExceptionUtil;
 import tech.mhuang.pacebox.core.timer.SystemClock;
 import tech.mhuang.pacebox.core.util.CollectionUtil;
 import tech.mhuang.pacebox.core.util.ObjectUtil;
@@ -32,6 +33,7 @@ import java.lang.reflect.Method;
 import java.time.LocalDateTime;
 import java.util.Date;
 import java.util.List;
+import java.util.Map;
 import java.util.Properties;
 import java.util.regex.Matcher;
 
@@ -97,17 +99,9 @@ public class TraceMybatisInterceptor implements Interceptor {
                 return proceed;
             } catch (Exception e) {
                 Tags.ERROR.set(span, Boolean.TRUE);
-                StackTraceElement[] stes = e.getStackTrace();
-                StringBuilder errDetailMsg = new StringBuilder();
-                if (stes != null && stes.length > 0) {
-                    for (StackTraceElement ste : stes) {
-                        errDetailMsg.append(ste.toString());
-                        errDetailMsg.append(System.getProperty("line.separator"));
-                    }
-                }
-                BasicDict basicDict = new BasicDict();
-                basicDict.set("event", Tags.ERROR.getKey()).set("error.object", e).set("error.detail", errDetailMsg);
-                span.log(basicDict);
+                Map<String, String> log = ExceptionUtil.logsForException(e);
+                log.put("event", Tags.ERROR.getKey());
+                span.log(log);
                 throw e;
             } finally {
                 span.finish();

@@ -6,11 +6,13 @@ import io.opentracing.Tracer;
 import io.opentracing.tag.Tags;
 import lombok.extern.slf4j.Slf4j;
 import tech.mhuang.pacebox.core.chain.BaseChain;
-import tech.mhuang.pacebox.core.dict.BasicDict;
+import tech.mhuang.pacebox.core.exception.ExceptionUtil;
 import tech.mhuang.pacebox.core.util.ObjectUtil;
 import tech.mhuang.pacebox.sms.domain.SmsSendRequest;
 import tech.mhuang.pacebox.sms.domain.SmsSendResult;
 import tech.mhuang.pacebox.sms.inteceptor.SmsSendInterceptor;
+
+import java.util.Map;
 
 /**
  * 短信埋点
@@ -44,17 +46,9 @@ public class TraceSmsTemplateInteceptor implements SmsSendInterceptor {
             } else {
                 Tags.ERROR.set(span, true);
                 Throwable e = result.getThrowable();
-                StackTraceElement[] stes = e.getStackTrace();
-                StringBuilder errDetailMsg = new StringBuilder();
-                if (stes != null && stes.length > 0) {
-                    for (StackTraceElement ste : stes) {
-                        errDetailMsg.append(ste.toString());
-                        errDetailMsg.append(System.getProperty("line.separator"));
-                    }
-                }
-                BasicDict basicDict = new BasicDict();
-                basicDict.set("event", Tags.ERROR.getKey()).set("error.object", e).set("error.detail", errDetailMsg);
-                span.log(basicDict);
+                Map<String, String> log = ExceptionUtil.logsForException(e);
+                log.put("event", Tags.ERROR.getKey());
+                span.log(log);
             }
         } finally {
             span.finish();
