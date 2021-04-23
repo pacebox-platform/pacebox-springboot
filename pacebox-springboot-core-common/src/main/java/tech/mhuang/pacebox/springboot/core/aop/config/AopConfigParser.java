@@ -59,24 +59,25 @@ public class AopConfigParser {
 
     /**
      * 将aop配置文件解析成map
-     * @param configPath    配置文件路径
+     *
+     * @param configPath 配置文件路径
      * @return 配置转map
      * @throws IOException IOException
      */
     public Map<String, Map<String, String>> parseConfigToMap(String configPath) throws IOException {
         InputStream inputStream = new BufferedInputStream(new FileInputStream(new File(configPath)));
         properties.load(inputStream);
-        Set<Map.Entry<Object,Object>> configSet = properties.entrySet();
-        Map<String,Map<String,String>> configMap = new HashMap<>();
-        if(!CollectionUtils.isEmpty(configSet)) {
+        Set<Map.Entry<Object, Object>> configSet = properties.entrySet();
+        Map<String, Map<String, String>> configMap = new HashMap<>();
+        if (!CollectionUtils.isEmpty(configSet)) {
             configSet.stream()
-                    .filter(entry->entry.getKey().toString().toLowerCase().startsWith(config_aop))
-                    .forEach(entry->{
+                    .filter(entry -> entry.getKey().toString().toLowerCase().startsWith(config_aop))
+                    .forEach(entry -> {
                         String key = entry.getKey().toString().toLowerCase();
                         String val = entry.getValue().toString();
-                        String[] keys= key.split("\\.");
-                        Map<String,String> config = configMap.get(keys[2]);
-                        if(CollectionUtils.isEmpty(configMap)) {
+                        String[] keys = key.split("\\.");
+                        Map<String, String> config = configMap.get(keys[2]);
+                        if (CollectionUtils.isEmpty(configMap)) {
                             configMap.put(keys[2], new HashMap<>());
                             config = configMap.get(keys[2]);
                         }
@@ -88,15 +89,16 @@ public class AopConfigParser {
 
     /**
      * 将aop配置文件解析成对象列表
-     * @param configPath    配置文件路径
+     *
+     * @param configPath 配置文件路径
      * @return 代理配置
      * @throws IOException IOException
      */
     public List<AopConfig> parseConfig(String configPath) throws IOException {
         Map<String, Map<String, String>> map = parseConfigToMap(configPath);
         List<AopConfig> configList = new ArrayList<>();
-        if(!CollectionUtils.isEmpty(map)) {
-            map.forEach((key,val)->{
+        if (!CollectionUtils.isEmpty(map)) {
+            map.forEach((key, val) -> {
                 AopConfig config = new AopConfig();
                 config.setName(key);
                 config.setAdvice(val.get(config_advice));
@@ -109,6 +111,7 @@ public class AopConfigParser {
 
     /**
      * 将aop配置文件解析成对象列表
+     *
      * @return Aop配置
      * @throws IOException IOException
      */

@@ -8,7 +8,6 @@ import org.springframework.aop.framework.AopProxy;
 import org.springframework.aop.framework.AopProxyFactory;
 import org.springframework.aop.framework.DefaultAopProxyFactory;
 import org.springframework.aop.support.DefaultPointcutAdvisor;
-import org.springframework.context.annotation.Bean;
 
 /**
  * 代理对象工厂类
@@ -37,14 +36,14 @@ public class AopProxyFactoryBean {
         advisedSupport.setTarget(target);
 
         AopProxy aopProxy = aopProxyFactory.createAopProxy(advisedSupport);
-        T proxy = (T)aopProxy.getProxy();
+        T proxy = (T) aopProxy.getProxy();
 
         return proxy;
 
     }
 
     public <T> T getProxy() {
-        return (T)getProxy(this.target, this.advice, this.expression);
+        return (T) getProxy(this.target, this.advice, this.expression);
     }
 
 
