@@ -37,7 +37,7 @@ public class CommonExceptionHandler {
 
     @ResponseBody
     @ExceptionHandler(value = Exception.class)
-    public Result<?> defaultErrorHandler(HttpServletRequest request, Exception e) {
+    public Result defaultErrorHandler(HttpServletRequest request, Exception e) {
 
         logger.error("---Exception Handler---Host {} invokes url {} ERROR: {}",
                 request.getRemoteHost(), request.getRequestURL(), e.getMessage(), e);

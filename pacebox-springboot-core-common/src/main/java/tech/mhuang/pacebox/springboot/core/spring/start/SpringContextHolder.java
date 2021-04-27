@@ -1,9 +1,12 @@
 package tech.mhuang.pacebox.springboot.core.spring.start;
 
+import org.springframework.beans.factory.config.BeanDefinition;
 import org.springframework.beans.factory.support.BeanDefinitionBuilder;
+import org.springframework.beans.factory.support.BeanDefinitionRegistry;
 import org.springframework.beans.factory.support.DefaultListableBeanFactory;
 import org.springframework.context.ApplicationContext;
 import org.springframework.context.ApplicationContextAware;
+import org.springframework.context.ConfigurableApplicationContext;
 import tech.mhuang.pacebox.core.util.CollectionUtil;
 
 import java.util.Map;
@@ -83,7 +86,7 @@ public class SpringContextHolder implements ApplicationContextAware {
      * @return 返回注册的Bean
      */
     public static <T> T registerBean(String beanName, Class<T> clazz) {
-        return registerBean(beanName, clazz, null);
+        return registerBean(beanName, clazz, null,null);
     }
 
     /**
@@ -93,14 +96,30 @@ public class SpringContextHolder implements ApplicationContextAware {
      * @param clazz    注册的Bean class
      * @param <T>      注册的Bean Class类型
      * @param params   注册的Bean 传递的参数
+     * @param args     注册的bean 类参数
      * @return 返回注册的Bean
      */
-    public static <T> T registerBean(String beanName, Class<T> clazz, Map<String, Object> params) {
+    public static <T> T registerBean(String beanName, Class<T> clazz, Map<String, Object> params,Object... args) {
+        if(applicationContext.containsBean(beanName)){
+            Object bean = applicationContext.getBean(beanName);
+            if (bean.getClass().isAssignableFrom(clazz)) {
+                return (T) bean;
+            } else {
+                throw new RuntimeException("BeanName 重复 " + beanName);
+            }
+        }
         BeanDefinitionBuilder beanDefinitionBuilder = BeanDefinitionBuilder.genericBeanDefinition(clazz);
         if (CollectionUtil.isNotEmpty(params)) {
             params.forEach((key, value) -> beanDefinitionBuilder.addPropertyValue(key, value));
         }
-        beanFactory.registerBeanDefinition(beanName, beanDefinitionBuilder.getBeanDefinition());
+        if(CollectionUtil.isNotEmpty(args)){
+            for (Object arg : args) {
+                beanDefinitionBuilder.addConstructorArgValue(arg);
+            }
+        }
+        BeanDefinition beanDefinition = beanDefinitionBuilder.getRawBeanDefinition();
+        BeanDefinitionRegistry beanFactory = (BeanDefinitionRegistry) ((ConfigurableApplicationContext)applicationContext).getBeanFactory();
+        beanFactory.registerBeanDefinition(beanName, beanDefinition);
         return getBean(beanName, clazz);
     }
 
