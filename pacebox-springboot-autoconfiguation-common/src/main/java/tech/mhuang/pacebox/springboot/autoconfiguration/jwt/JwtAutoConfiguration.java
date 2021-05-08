@@ -43,7 +43,7 @@ public class JwtAutoConfiguration {
 
     @Bean
     @ConditionalOnMissingBean
-    public JwtFramework framework(IJwtExternal jwtExternal, SpringContextHolder springContextHolder) {
+    public JwtFramework jwtFramework(IJwtExternal jwtExternal, SpringContextHolder springContextHolder) {
         CheckAssert.check(this.properties, "jwt properties invalid...");
         CheckAssert.check(springContextHolder, "SpringContextHolder不存在、请设置mhuang.holder.enable=true");
         JwtFramework framework = new JwtFramework(this.properties);
