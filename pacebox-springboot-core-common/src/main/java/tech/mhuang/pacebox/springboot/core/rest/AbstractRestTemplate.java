@@ -70,8 +70,8 @@ public abstract class AbstractRestTemplate extends RestTemplate {
                 }
                 if (CollectionUtil.isNotEmpty(tempData)) {
                     tempData.forEach((k, v) -> {
-                        String tempKey = k instanceof String ? (String) k : JSON.toJSONString(k);
-                        String tempValue = v instanceof String ? (String) v : JSON.toJSONString(v);
+                        String tempKey = k instanceof String || k == null ? (String) k : JSON.toJSONString(k);
+                        String tempValue = v instanceof String || k == null ? (String) v : JSON.toJSONString(v);
                         value.add(tempKey, tempValue);
                     });
                 }
