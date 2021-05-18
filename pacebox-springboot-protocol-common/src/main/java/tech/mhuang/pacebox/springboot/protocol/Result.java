@@ -1,5 +1,6 @@
 package tech.mhuang.pacebox.springboot.protocol;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonInclude.Include;
 import io.swagger.annotations.ApiModelProperty;
@@ -68,27 +69,43 @@ public class Result<T> {
         this.data = data;
     }
 
-    public static Result ok() {
+    public static <T> Result<T> ok() {
         return new Result<>(SUCCESS, SUCCESS_MSG);
     }
 
-    public static Result faild() {
+    public static <T> Result<T> faild() {
         return new Result<>(SYS_FAILD, FAILD_MSG);
     }
 
-    public static Result faild(String msg) {
+    public static <T> Result<T> faild(String msg) {
         return new Result<>(SYS_FAILD, msg);
     }
 
-    public static Result ok(Object data) {
+    public static <T> Result<T> ok(T data) {
         return new Result<>(SUCCESS, SUCCESS_MSG, data);
     }
 
-    public static Result tokenExpired() {
-        return new Result<>(TOKEN_EXPIRED, TOKEN_EXPIRED_MSG);
+    public static <T> Result<T> tokenValid() {
+        return new Result<>(TOKEN_EXPIRED, TOKEN_IS_VALID_MSG);
     }
 
-    public static Result tokenValid() {
-        return new Result<>(TOKEN_EXPIRED, TOKEN_IS_VALID_MSG);
+    @JsonIgnore
+    public boolean isOk() {
+        return isOk(SUCCESS);
+    }
+
+    @JsonIgnore
+    public boolean isOk(int successCode) {
+        return code == successCode;
+    }
+
+    @JsonIgnore
+    public boolean isFaild() {
+        return !isOk();
+    }
+
+    @JsonIgnore
+    public boolean isFaild(int successCode) {
+        return !isOk(successCode);
     }
 }

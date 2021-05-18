@@ -1,6 +1,7 @@
 package tech.mhuang.pacebox.springboot.core.rest;
 
 import com.alibaba.fastjson.JSON;
+import lombok.Data;
 import org.springframework.cglib.beans.BeanMap;
 import org.springframework.core.io.ByteArrayResource;
 import org.springframework.http.HttpEntity;
@@ -70,8 +71,8 @@ public abstract class AbstractRestTemplate extends RestTemplate {
                 }
                 if (CollectionUtil.isNotEmpty(tempData)) {
                     tempData.forEach((k, v) -> {
-                        String tempKey = k instanceof String ? (String) k : JSON.toJSONString(k);
-                        String tempValue = v instanceof String ? (String) v : JSON.toJSONString(v);
+                        String tempKey = k instanceof String || ObjectUtil.isEmpty(v) ? (String) k : JSON.toJSONString(k);
+                        String tempValue = v instanceof String || ObjectUtil.isEmpty(v) ? (String) v : JSON.toJSONString(v);
                         value.add(tempKey, tempValue);
                     });
                 }
