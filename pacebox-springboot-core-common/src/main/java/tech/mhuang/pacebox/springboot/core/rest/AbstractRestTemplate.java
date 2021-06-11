@@ -1,7 +1,6 @@
 package tech.mhuang.pacebox.springboot.core.rest;
 
 import com.alibaba.fastjson.JSON;
-import lombok.Data;
 import org.springframework.cglib.beans.BeanMap;
 import org.springframework.core.io.ByteArrayResource;
 import org.springframework.http.HttpEntity;

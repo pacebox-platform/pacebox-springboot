@@ -6,7 +6,7 @@
     <parent>
         <groupId>tech.mhuang.pacebox</groupId>
         <artifactId>pacebox-springboot</artifactId>
-        <version>2020.0.2.3</version>
+        <version>2020.0.3.0</version>
     </parent>
     <artifactId>pacebox-springboot-core-common</artifactId>
     <dependencies>

@@ -5,7 +5,7 @@
 
     <groupId>tech.mhuang.pacebox</groupId>
     <artifactId>pacebox-springboot</artifactId>
-    <version>2020.0.2.3</version>
+    <version>2020.0.3.0</version>
     <packaging>pom</packaging>
     <name>springboot component extension package</name>
     <url>http://gitee.com/pacebox/pacebox-springboot.git</url>
@@ -14,7 +14,7 @@
         <project.build.sourceEncoding>utf-8</project.build.sourceEncoding>
         <project.reporting.outputEncoding>utf-8</project.reporting.outputEncoding>
         <java.version>1.8</java.version>
-        <pacebox.core.version>1.0.13</pacebox.core.version>
+        <pacebox.core.version>1.0.14</pacebox.core.version>
         <pacebox.jwt.version>1.0.4</pacebox.jwt.version>
         <pacebox.kafka.version>1.0.4</pacebox.kafka.version>
         <pacebox.elasticsearch.version>1.0.2</pacebox.elasticsearch.version>
@@ -43,14 +43,14 @@
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>2.4.5</version>
+        <version>2.5.1</version>
     </parent>
     <dependencyManagement>
         <dependencies>
             <dependency>
                 <groupId>org.springframework.cloud</groupId>
                 <artifactId>spring-cloud-dependencies</artifactId>
-                <version>2020.0.2</version>
+                <version>2020.0.3</version>
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
