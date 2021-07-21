@@ -55,6 +55,12 @@ public interface BaseService<T extends Serializable, Id> {
      */
     int updateAll(T t);
 
+    /**
+     * 删除
+     *
+     * @param id 删除的id
+     * @return 删除个数
+     */
     int delete(Id id);
 
     /**
@@ -65,13 +71,42 @@ public interface BaseService<T extends Serializable, Id> {
      */
     int count(T t);
 
+    /**
+     * 分页查询
+     *
+     * @param page 分页条件
+     * @return 结果集
+     */
     List<T> page(Page<T> page);
 
+    /**
+     * 总数查询
+     *
+     * @param page 条件
+     * @return 结果
+     */
     int pageCount(Page<T> page);
 
+    /**
+     * 查询全部
+     *
+     * @return 结果集
+     */
     List<T> queryAll();
 
+    /**
+     * 条件查询
+     *
+     * @param t 条件
+     * @return 结果集
+     */
     List<T> query(T t);
 
+    /**
+     * 保存扩展
+     *
+     * @param into 扩展
+     * @return 保存个数
+     */
     int insertInto(InsertInto<Id> into);
 }

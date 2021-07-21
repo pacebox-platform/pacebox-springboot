@@ -1,5 +1,7 @@
 package tech.mhuang.pacebox.springboot.payment.wechat.util;
 
+import tech.mhuang.pacebox.core.util.CollectionUtil;
+
 import java.security.MessageDigest;
 import java.time.Instant;
 import java.util.Formatter;
@@ -10,6 +12,12 @@ import java.util.Random;
 import java.util.Set;
 import java.util.SortedMap;
 
+/**
+ * 支付通用工具类
+ *
+ * @author mhuang
+ * @since 1.0.0
+ */
 public class PayCommonUtil {
 
     /**
@@ -78,7 +86,7 @@ public class PayCommonUtil {
     }
 
     public static Map<String, Object> sign(String jsapiTicket, String url) throws Exception {
-        Map<String, Object> ret = new HashMap<>();
+        Map<String, Object> ret = CollectionUtil.capacity(HashMap.class, 6);
         String nonceStr = createNoncestr(),
                 timestamp = String.valueOf(Instant.now().getEpochSecond()),
                 string1,

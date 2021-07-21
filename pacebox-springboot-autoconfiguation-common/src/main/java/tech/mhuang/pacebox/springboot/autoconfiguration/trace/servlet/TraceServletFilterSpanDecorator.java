@@ -7,6 +7,7 @@ import io.opentracing.tag.Tags;
 import lombok.extern.slf4j.Slf4j;
 import tech.mhuang.pacebox.core.exception.ExceptionUtil;
 import tech.mhuang.pacebox.core.io.IOUtil;
+import tech.mhuang.pacebox.core.util.CollectionUtil;
 import tech.mhuang.pacebox.core.util.StringUtil;
 import tech.mhuang.pacebox.springboot.core.servlet.WebRequestStreamHeader;
 import tech.mhuang.pacebox.springboot.core.servlet.WebResponseStreamHeader;
@@ -57,8 +58,8 @@ public class TraceServletFilterSpanDecorator implements ServletFilterSpanDecorat
     }
 
     private Map<String, String> getHeadersInfo(HttpServletRequest request) {
-        Map<String, String> map = new HashMap<>();
         Enumeration headerNames = request.getHeaderNames();
+        Map<String, String> map = CollectionUtil.capacity(HashMap.class, 20);
         while (headerNames.hasMoreElements()) {
             String key = (String) headerNames.nextElement();
             String value = request.getHeader(key);

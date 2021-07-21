@@ -91,8 +91,21 @@ public interface IRedisHashCommands {
      */
     boolean hmset(int index, String key, Map<String, Object> params);
 
+    /**
+     * hmset List
+     * @param key key
+     * @param params params
+     * @return boolean
+     */
     boolean hmsetList(String key, Map<String, List<Object>> params);
 
+    /**
+     * hmset List
+     * @param index db
+     * @param key key
+     * @param params params
+     * @return boolean
+     */
     boolean hmsetList(int index, String key, Map<String, List<Object>> params);
 
     /**
@@ -114,6 +127,11 @@ public interface IRedisHashCommands {
      */
     Map<String, String> hgetall(int index, String key);
 
+    /**
+     * hvals
+     * @param key key
+     * @return all value
+     */
     List<String> hvals(String key);
 
     /**
@@ -125,15 +143,54 @@ public interface IRedisHashCommands {
      */
     List<String> hvals(int index, String key);
 
+    /**
+     * hdel
+     * @param index db
+     * @param key key
+     * @param field field
+     * @return count
+     */
     Long hdel(int index, String key, Object field);
 
+    /**
+     * hdel
+     * @param key key
+     * @param field field
+     * @return count
+     */
     Long hdel(String key, Object field);
 
+    /**
+     * hincrby
+     * @param key key
+     * @param field field
+     * @param incroment incroment
+     * @return long
+     */
     Long hincrby(String key, String field, Long incroment);
 
+    /**
+     * hincrby
+     * @param index db
+     * @param key key
+     * @param field field
+     * @param incroment incroment
+     * @return long
+     */
     Long hincrby(int index, String key, String field, Long incroment);
 
+    /**
+     * hkeys
+     * @param key key
+     * @return List
+     */
     List<String> hkeys(String key);
 
+    /**
+     * hkeys
+     * @param index db
+     * @param key key
+     * @return List
+     */
     List<String> hkeys(int index, String key);
 }

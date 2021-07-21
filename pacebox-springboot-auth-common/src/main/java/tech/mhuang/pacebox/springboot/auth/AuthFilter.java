@@ -122,11 +122,14 @@ public class AuthFilter implements Filter {
 
     private void setResponseCors(ServletResponse response, BusinessException e) throws IOException {
         HttpServletResponse errResponse = (HttpServletResponse) response;
-        errResponse.setHeader("Access-Control-Allow-Origin", "*"); //解决跨域访问报错
+        //解决跨域访问报错
+        errResponse.setHeader("Access-Control-Allow-Origin", "*");
         errResponse.setHeader("Access-Control-Allow-Methods", "POST, PUT, GET, OPTIONS, DELETE");
-        errResponse.setHeader("Access-Control-Max-Age", "3600"); //设置过期时间
+        //设置过期时间
+        errResponse.setHeader("Access-Control-Max-Age", "3600");
         errResponse.setHeader("Access-Control-Allow-Headers", "Origin, X-Requested-With, Content-Type, Accept, client_id, uuid, Authorization");
-        errResponse.setHeader("Cache-Control", "no-cache, no-store, must-revalidate"); // 支持HTTP 1.1.
+        // 支持HTTP 1.1.
+        errResponse.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
         errResponse.setHeader("Pragma", "no-cache");
         errResponse.setContentType("application/json;charset=utf-8");
         Result<?> result = DataUtil.copyTo(e, Result.class);

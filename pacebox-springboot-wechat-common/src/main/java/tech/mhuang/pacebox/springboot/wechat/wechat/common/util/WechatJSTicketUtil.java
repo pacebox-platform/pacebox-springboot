@@ -2,6 +2,7 @@ package tech.mhuang.pacebox.springboot.wechat.wechat.common.util;
 
 
 import tech.mhuang.pacebox.core.timer.SystemClock;
+import tech.mhuang.pacebox.core.util.CollectionUtil;
 import tech.mhuang.pacebox.core.util.CryptoUtil;
 
 import java.io.UnsupportedEncodingException;
@@ -20,7 +21,7 @@ import java.util.UUID;
 public class WechatJSTicketUtil {
 
     public static Map<String, String> sign(String jsapiTicket, String url) {
-        Map<String, String> ret = new HashMap<>();
+        Map<String, String> ret = CollectionUtil.capacity(HashMap.class, 6);
         String nonceStr = createNonceStr(),
                 timestamp = createTimestamp(),
                 string1,

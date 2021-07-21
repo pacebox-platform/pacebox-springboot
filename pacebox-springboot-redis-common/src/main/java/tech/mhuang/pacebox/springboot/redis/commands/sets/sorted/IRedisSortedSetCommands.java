@@ -20,6 +20,13 @@ public interface IRedisSortedSetCommands {
      */
     boolean zadd(String key, double score, Object value);
 
+    /**
+     * 添加
+     *
+     * @param key  key
+     * @param list 数据集
+     * @return 结果数
+     */
     Long zadd(String key, List<RedisSortedSetDTO> list);
 
 
@@ -36,6 +43,15 @@ public interface IRedisSortedSetCommands {
      */
     boolean zadd(int index, String key, double score, Object value);
 
+    /**
+     * zIncrBy
+     *
+     * @param index  index
+     * @param key    key
+     * @param score  score
+     * @param member member
+     * @return double
+     */
     double zIncrBy(int index, String key, double score, Object member);
 
     /**
@@ -51,6 +67,13 @@ public interface IRedisSortedSetCommands {
      */
     <T> List<T> zRevRange(int index, String key, long start, long end, Class<T> clz);
 
+    /**
+     * zadd
+     * @param index index
+     * @param key key
+     * @param list list
+     * @return count
+     */
     Long zadd(int index, String key, List<RedisSortedSetDTO> list);
 
 }

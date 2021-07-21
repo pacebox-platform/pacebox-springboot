@@ -11,6 +11,7 @@ import com.google.zxing.WriterException;
 import com.google.zxing.common.BitMatrix;
 import com.google.zxing.common.HybridBinarizer;
 import com.google.zxing.qrcode.decoder.ErrorCorrectionLevel;
+import tech.mhuang.pacebox.core.util.CollectionUtil;
 import tech.mhuang.pacebox.core.util.StringUtil;
 
 import javax.imageio.ImageIO;
@@ -299,8 +300,9 @@ public class QRCodeUtil {
             return;
         }
         MultiFormatWriter multiFormatWriter = new MultiFormatWriter();
-        Map hints = new HashMap();
-        hints.put(EncodeHintType.CHARACTER_SET, "UTF-8"); //设置字符集编码类型
+        Map hints = CollectionUtil.capacity(HashMap.class, 2);
+        //设置字符集编码类型
+        hints.put(EncodeHintType.CHARACTER_SET, "UTF-8");
         BitMatrix bitMatrix = null;
         try {
             bitMatrix = multiFormatWriter.encode(content, BarcodeFormat.QR_CODE, 300, 300, hints);

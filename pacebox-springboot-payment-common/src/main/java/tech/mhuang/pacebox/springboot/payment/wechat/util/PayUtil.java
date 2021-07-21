@@ -3,6 +3,7 @@ package tech.mhuang.pacebox.springboot.payment.wechat.util;
 import org.dom4j.Document;
 import org.dom4j.DocumentHelper;
 import org.dom4j.Element;
+import tech.mhuang.pacebox.core.util.CollectionUtil;
 import tech.mhuang.pacebox.core.util.StringUtil;
 
 import javax.servlet.http.HttpServletRequest;
@@ -10,6 +11,12 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * 支付工具类
+ *
+ * @author mhuang
+ * @since 1.0.0
+ */
 public class PayUtil {
 
     public static String requestUrl(HttpServletRequest request) {
@@ -21,28 +28,24 @@ public class PayUtil {
     }
 
     public static Map<String, String> parseXml(String request) {
-        Map<String, String> map = new HashMap<>();
+        Map<String, String> map = null;
         try {
             // 读取输入流
             Document document = DocumentHelper.parseText(request);
-            parse(map, document);
+
+            // 得到xml根元素
+            Element root = document.getRootElement();
+
+            // 得到根元素的所有子节点
+            List<Element> elementList = root.elements();
+            map = CollectionUtil.capacity(HashMap.class, elementList.size());
+            // 遍历所有子节点
+            for (Element e : elementList) {
+                map.put(e.getName(), e.getText());
+            }
         } catch (Exception e) {
             e.printStackTrace();
         }
         return map;
-    }
-
-    private static void parse(Map<String, String> map, Document document) {
-        // 得到xml根元素
-        Element root = document.getRootElement();
-
-        // 得到根元素的所有子节点
-        @SuppressWarnings("unchecked")
-        List<Element> elementList = root.elements();
-
-        // 遍历所有子节点
-        for (Element e : elementList) {
-            map.put(e.getName(), e.getText());
-        }
     }
 }

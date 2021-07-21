@@ -14,6 +14,7 @@ import com.thoughtworks.xstream.io.xml.PrettyPrintWriter;
 import com.thoughtworks.xstream.io.xml.XppDriver;
 import lombok.Getter;
 import lombok.Setter;
+import tech.mhuang.pacebox.core.util.CollectionUtil;
 import tech.mhuang.pacebox.core.util.StringUtil;
 import tech.mhuang.pacebox.springboot.wechat.wechat.common.consts.WechatConsts;
 import tech.mhuang.pacebox.springboot.wechat.wechat.common.model.message.OtherResMessage;
@@ -179,7 +180,7 @@ public class MessageUtil<T> {
 
         @Override
         public Object unmarshal(HierarchicalStreamReader reader, UnmarshallingContext context) {
-            Map<String, String> map = new HashMap<>();
+            Map<String, String> map = CollectionUtil.capacity(HashMap.class, 10);
             while (reader.hasMoreChildren()) {
                 reader.moveDown();
                 map.put(reader.getNodeName(), reader.getValue());

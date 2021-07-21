@@ -2,6 +2,12 @@ package tech.mhuang.pacebox.springboot.payment.wechat.util;
 
 import java.security.MessageDigest;
 
+/**
+ * MD5工具类
+ *
+ * @author mhuang
+ * @since 1.0.0
+ */
 public class MD5Util {
     private static String byteArrayToHexString(byte[] b) {
         StringBuffer resultSb = new StringBuffer();

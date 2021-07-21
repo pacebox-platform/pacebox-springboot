@@ -13,6 +13,12 @@ import tech.mhuang.pacebox.springboot.autoconfiguration.ConfigConsts;
 
 import java.util.Arrays;
 
+/**
+ * reactor cors 配置
+ *
+ * @author mhuang
+ * @since 1.0.0
+ */
 @Configuration
 @EnableConfigurationProperties(value = CorsProperties.class)
 @ConditionalOnWebApplication(type = ConditionalOnWebApplication.Type.REACTIVE)

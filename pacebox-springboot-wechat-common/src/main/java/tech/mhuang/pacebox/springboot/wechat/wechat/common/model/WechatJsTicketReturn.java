@@ -7,6 +7,12 @@ import tech.mhuang.pacebox.springboot.wechat.wechat.common.consts.WechatConsts;
 
 import java.io.Serializable;
 
+/**
+ * jsticket应答
+ *
+ * @author mhuang
+ * @since 1.0.0
+ */
 @Data
 public class WechatJsTicketReturn implements Serializable {
 

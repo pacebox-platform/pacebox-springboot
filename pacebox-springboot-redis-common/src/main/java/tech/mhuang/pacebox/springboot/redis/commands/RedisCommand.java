@@ -11,6 +11,12 @@ import org.springframework.data.redis.core.RedisTemplate;
  */
 public interface RedisCommand<T> {
 
+    /**
+     * 模板扩展调用
+     *
+     * @param template 模板
+     * @return 结果
+     */
     T executeCommand(RedisTemplate<?, ?> template);
 
 }

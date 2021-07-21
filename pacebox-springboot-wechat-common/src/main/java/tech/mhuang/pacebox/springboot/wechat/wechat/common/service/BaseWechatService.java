@@ -47,17 +47,21 @@ public abstract class BaseWechatService extends BaseWechatEventService {
                 appId = map.get("ToUserName"),
                 eventKey = map.get("EventKey");
         switch (eventType) {
-            case "subscribe"://订阅
+            //订阅
+            case "subscribe":
                 if (StringUtil.isEmpty(eventKey)) {
                     return subscribe(openId, appId);
                 } else {
                     return subscribe(openId, appId, eventKey);
                 }
-            case "unsubscribe"://取消订阅
+            //取消订阅
+            case "unsubscribe":
                 return unSubscribe(openId, appId);
-            case "CLICK"://点击菜单拉取消息时的事件推送
+            //点击菜单拉取消息时的事件推送
+            case "CLICK":
                 return click(openId, appId, eventKey);
-            case "VIEW"://用户点击view页面
+            //用户点击view页面
+            case "VIEW":
                 return view(openId, appId, eventKey);
             case "SCAN":
                 return scan(openId, appId, eventKey);

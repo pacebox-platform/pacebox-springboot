@@ -7,6 +7,12 @@ import tech.mhuang.pacebox.springboot.wechat.wechat.common.consts.WechatConsts;
 
 import java.io.Serializable;
 
+/**
+ * 微信Token应答
+ *
+ * @author mhuang
+ * @since 1.0.0
+ */
 @Data
 public class WechatTokenReturn implements Serializable {
 

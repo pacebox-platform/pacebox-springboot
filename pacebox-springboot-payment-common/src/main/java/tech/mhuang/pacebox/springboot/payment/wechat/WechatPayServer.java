@@ -40,6 +40,7 @@ public class WechatPayServer {
     private final static String JSAPI_MODE = "JSAPI";
     private final static List<String> SUPPORT_MODE_LIST = Stream.of(APP_MODE, JSAPI_MODE).collect(Collectors.toList());
 
+    private final static String OK = "OK";
     /**
      * 微信支付
      *
@@ -172,7 +173,7 @@ public class WechatPayServer {
                 .post(RequestBody.create(OkHttpDataType.XML_DATA_TYPE, requestXml))
                 .build();
         Response response = okHttpClient.newCall(request).execute();
-        if (response.isSuccessful() || StringUtil.equals(response.message(), "OK")) {
+        if (response.isSuccessful() || StringUtil.equals(response.message(), OK)) {
             return XMLUtil.doXmlParse(response.body().string());
         } else {
             throw new BusinessException(500, response.message());

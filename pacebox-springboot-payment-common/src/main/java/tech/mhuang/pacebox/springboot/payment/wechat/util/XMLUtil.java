@@ -4,6 +4,7 @@ import org.jdom2.Document;
 import org.jdom2.Element;
 import org.jdom2.JDOMException;
 import org.jdom2.input.SAXBuilder;
+import tech.mhuang.pacebox.core.util.CollectionUtil;
 
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
@@ -28,13 +29,12 @@ public class XMLUtil {
             return null;
         }
 
-        Map m = new HashMap();
-
         InputStream in = new ByteArrayInputStream(strxml.getBytes("UTF-8"));
         SAXBuilder builder = new SAXBuilder();
         Document doc = builder.build(in);
         Element root = doc.getRootElement();
         List list = root.getChildren();
+        Map m = CollectionUtil.capacity(HashMap.class, list.size());
         Iterator it = list.iterator();
         while (it.hasNext()) {
             Element e = (Element) it.next();

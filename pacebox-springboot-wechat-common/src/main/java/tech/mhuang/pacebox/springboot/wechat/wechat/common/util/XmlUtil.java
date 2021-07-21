@@ -2,6 +2,7 @@ package tech.mhuang.pacebox.springboot.wechat.wechat.common.util;
 
 import org.dom4j.Document;
 import org.dom4j.Element;
+import tech.mhuang.pacebox.core.util.CollectionUtil;
 import tech.mhuang.pacebox.core.util.StringUtil;
 
 import java.util.ArrayList;
@@ -16,13 +17,15 @@ import java.util.Map;
 public class XmlUtil {
 
     public static Map<String, Object> dom2Map(Document doc) {
-        Map<String, Object> map = new HashMap<>();
+
         if (doc == null) {
-            return map;
+            return CollectionUtil.capacity(HashMap.class, 4);
         }
 
         Element root = doc.getRootElement();
-        for (Iterator iterator = root.elementIterator(); iterator.hasNext(); ) {
+        Iterator iterator = root.elementIterator();
+        Map<String, Object> map = CollectionUtil.capacity(HashMap.class, 20);
+        while (iterator.hasNext()) {
             Element e = (Element) iterator.next();
             List list = e.elements();
             if (list.size() > 0) {
@@ -37,12 +40,12 @@ public class XmlUtil {
 
 
     public static Map dom2Map(Element e) {
-        Map map = new HashMap();
         List list = e.elements();
+        Map map = CollectionUtil.capacity(HashMap.class, list.size());
         if (list.size() > 0) {
             for (int i = 0; i < list.size(); i++) {
                 Element iter = (Element) list.get(i);
-                List mapList = new ArrayList();
+                List mapList;
 
                 if (iter.elements().size() > 0) {
                     Map m = dom2Map(iter);

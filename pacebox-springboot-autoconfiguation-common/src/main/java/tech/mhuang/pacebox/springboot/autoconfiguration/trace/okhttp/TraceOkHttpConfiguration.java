@@ -12,6 +12,12 @@ import tech.mhuang.pacebox.springboot.core.okhttp.OkhttpClientUtil;
 
 import java.util.regex.Pattern;
 
+/**
+ * okhttp埋点配置
+ *
+ * @author mhuang
+ * @since 1.0.0
+ */
 @Configuration
 @EnableConfigurationProperties(value = TraceOkHttpProperties.class)
 @ConditionalOnProperty(prefix = ConfigConsts.TRACE_OKHTTP, name = ConfigConsts.ENABLE, havingValue = ConfigConsts.TRUE, matchIfMissing = true)
@@ -27,7 +33,7 @@ public class TraceOkHttpConfiguration {
 
     @Primary
     @Bean
-    public OkHttpClient.Builder OkHttpClientBuilder() {
+    public OkHttpClient.Builder okHttpClientBuilder() {
         return OkhttpClientUtil.genOkHttpClient(properties.getType(), properties.getProxyHost(), properties.getProxyPort(),
                 properties.getCertPath(), properties.getCertPass(), properties.getTrustManager(),
                 new TraceOkHttpInterceptor(tracer, Pattern.compile(properties.getSkipPattern())));
