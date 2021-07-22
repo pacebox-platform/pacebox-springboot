@@ -23,7 +23,7 @@ import java.util.Objects;
  * @author mhuang
  * @since 1.0.0
  */
-public class DataUtil {
+public class DataUtil extends BeanUtils{
 
     private static final Logger logger = LoggerFactory.getLogger(DataUtil.class);
 
@@ -56,7 +56,7 @@ public class DataUtil {
         source.stream().forEach(o -> {
             try {
                 E e = destinationClass.newInstance();
-                BeanUtils.copyProperties(o, e, ignore);
+                copyProperties(o, e, ignore);
                 res.add(e);
             } catch (Exception e) {
                 logger.error("copy数据异常失败", e);
@@ -90,7 +90,7 @@ public class DataUtil {
     public static <E> E copyTo(Object source, Class<E> destinationClass, String... ignore) {
         try {
             E e = destinationClass.newInstance();
-            BeanUtils.copyProperties(source, e, ignore);
+            copyProperties(source, e, ignore);
             return e;
         } catch (Exception e) {
             logger.error("copy数据异常失败", e);
@@ -115,7 +115,7 @@ public class DataUtil {
     public static <E> E getValueByModelKey(Object model, String key, Class<E> valueClass) throws InvocationTargetException, IllegalAccessException {
         Object result = null;
         Class source = model.getClass();
-        PropertyDescriptor sourceKeyPd = BeanUtils.getPropertyDescriptor(source, key);
+        PropertyDescriptor sourceKeyPd = getPropertyDescriptor(source, key);
         if (sourceKeyPd != null) {
             Method readMethod = sourceKeyPd.getReadMethod();
             if (readMethod != null) {
@@ -142,7 +142,7 @@ public class DataUtil {
      * @throws IllegalAccessException    参数异常
      */
     public static void setValueByModel(Object model, String key, Object value) throws InvocationTargetException, IllegalAccessException {
-        PropertyDescriptor sourceKeyPd = BeanUtils.getPropertyDescriptor(model.getClass(), key);
+        PropertyDescriptor sourceKeyPd = getPropertyDescriptor(model.getClass(), key);
         if (sourceKeyPd != null) {
             Method writeMethod = sourceKeyPd.getWriteMethod();
             if (writeMethod != null) {
@@ -188,7 +188,7 @@ public class DataUtil {
             }
 
             Class target = e.getClass();
-            PropertyDescriptor[] targetPds = BeanUtils.getPropertyDescriptors(target);
+            PropertyDescriptor[] targetPds = getPropertyDescriptors(target);
             for (PropertyDescriptor targetPd : targetPds) {
                 Method writeMethod = targetPd.getWriteMethod();
                 if (writeMethod != null) {
@@ -206,7 +206,7 @@ public class DataUtil {
                                 String setMethod = writeMethod.getName();
                                 setMethod = key.toString().charAt(0) + setMethod.substring(4);
                                 if (Objects.equals(key, setMethod)) {
-                                    PropertyDescriptor sourcePd = BeanUtils.getPropertyDescriptor(source, fieldValue);
+                                    PropertyDescriptor sourcePd = getPropertyDescriptor(source, fieldValue);
                                     if (sourcePd != null) {
                                         Method readValueMethod = sourcePd.getReadMethod();
                                         if (readMethod != null && ClassUtils.isAssignable(writeMethod.getParameterTypes()[0], readValueMethod.getReturnType())) {
@@ -246,7 +246,7 @@ public class DataUtil {
      */
     public static void copyTo(Object source, Object target) {
         try {
-            BeanUtils.copyProperties(source, target);
+            copyProperties(source, target);
         } catch (Exception e) {
             logger.error("copy数据异常失败", e);
         }

@@ -23,5 +23,9 @@
             <groupId>com.fasterxml.jackson.core</groupId>
             <artifactId>jackson-annotations</artifactId>
         </dependency>
+        <dependency>
+            <groupId>tech.mhuang.pacebox</groupId>
+            <artifactId>pacebox-core</artifactId>
+        </dependency>
     </dependencies>
 </project>

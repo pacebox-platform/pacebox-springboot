@@ -14,7 +14,7 @@
         <project.build.sourceEncoding>utf-8</project.build.sourceEncoding>
         <project.reporting.outputEncoding>utf-8</project.reporting.outputEncoding>
         <java.version>1.8</java.version>
-        <pacebox.core.version>1.0.16</pacebox.core.version>
+        <pacebox.core.version>1.1.0</pacebox.core.version>
         <pacebox.jwt.version>1.0.4</pacebox.jwt.version>
         <pacebox.kafka.version>1.0.4</pacebox.kafka.version>
         <pacebox.elasticsearch.version>1.0.2</pacebox.elasticsearch.version>
