@@ -5,16 +5,18 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.FatalBeanException;
 import org.springframework.util.ClassUtils;
+import tech.mhuang.pacebox.core.sugar.Attempt;
 import tech.mhuang.pacebox.core.util.CollectionUtil;
+import tech.mhuang.pacebox.core.util.ObjectUtil;
 
 import java.beans.PropertyDescriptor;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
-import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
+import java.util.stream.Collectors;
 
 /**
  * 数据处理工具类.
@@ -23,7 +25,7 @@ import java.util.Objects;
  * @author mhuang
  * @since 1.0.0
  */
-public class DataUtil extends BeanUtils{
+public class DataUtil extends BeanUtils {
 
     private static final Logger logger = LoggerFactory.getLogger(DataUtil.class);
 
@@ -52,18 +54,10 @@ public class DataUtil extends BeanUtils{
         if (CollectionUtil.isEmpty(source)) {
             return Collections.emptyList();
         }
-        List<E> res = new ArrayList<>(source.size());
-        source.stream().forEach(o -> {
-            try {
-                E e = destinationClass.newInstance();
-                copyProperties(o, e, ignore);
-                res.add(e);
-            } catch (Exception e) {
-                logger.error("copy数据异常失败", e);
-            }
-        });
-
-        return res;
+        return source.parallelStream()
+                .filter(ObjectUtil::isNotEmpty)
+                .map(o -> copyTo(o, destinationClass, ignore))
+                .collect(Collectors.toList());
     }
 
     /**
@@ -88,14 +82,26 @@ public class DataUtil extends BeanUtils{
      * @return E 返回copy存在的类对象
      */
     public static <E> E copyTo(Object source, Class<E> destinationClass, String... ignore) {
-        try {
-            E e = destinationClass.newInstance();
-            copyProperties(source, e, ignore);
-            return e;
-        } catch (Exception e) {
-            logger.error("copy数据异常失败", e);
-        }
-        return null;
+        //受检异常调整处理方式。去除try catch
+        return Attempt.supply(() -> copyToTarget(source, destinationClass, ignore)).get();
+    }
+
+    /**
+     * 拷贝
+     *
+     * @param source           原对象的类
+     * @param destinationClass copy后存放的对象
+     * @param ignore           copy中忽略的字段
+     * @param <E>              copy后存放的对象类型
+     * @return 存放对象
+     * @throws InstantiationException 异常
+     * @throws IllegalAccessException 异常
+     * @since 1.1.1
+     */
+    private static <E> E copyToTarget(Object source, Class<E> destinationClass, String... ignore) throws InstantiationException, IllegalAccessException {
+        E e = destinationClass.newInstance();
+        copyProperties(source, e, ignore);
+        return e;
     }
 
     /**

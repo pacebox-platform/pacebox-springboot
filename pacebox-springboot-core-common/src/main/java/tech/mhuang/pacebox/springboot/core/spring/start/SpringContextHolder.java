@@ -86,7 +86,7 @@ public class SpringContextHolder implements ApplicationContextAware {
      * @return 返回注册的Bean
      */
     public static <T> T registerBean(String beanName, Class<T> clazz) {
-        return registerBean(beanName, clazz, null, null);
+        return registerBean(beanName, clazz, null, new Object[0]);
     }
 
     /**
