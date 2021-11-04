@@ -5,7 +5,7 @@
 
     <groupId>tech.mhuang.pacebox</groupId>
     <artifactId>pacebox-springboot</artifactId>
-    <version>2020.0.4.0</version>
+    <version>2020.0.4.1</version>
     <packaging>pom</packaging>
     <name>springboot component extension package</name>
     <url>http://gitee.com/pacebox/pacebox-springboot.git</url>
@@ -25,7 +25,7 @@
         <alipay.sdk.java.version>4.11.21.ALL</alipay.sdk.java.version>
         <zxing.core.version>3.4.1</zxing.core.version>
         <fastjson.version>1.2.75</fastjson.version>
-        <xstream.version>1.4.15</xstream.version>
+        <xstream.version>1.4.18</xstream.version>
         <resthigh.client.version>7.10.2</resthigh.client.version>
         <!--短信-->
         <pacebox.sms.version>1.0.2</pacebox.sms.version>
