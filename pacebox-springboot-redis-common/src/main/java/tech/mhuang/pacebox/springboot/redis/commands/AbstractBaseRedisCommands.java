@@ -476,7 +476,7 @@ public abstract class AbstractBaseRedisCommands implements IRedisExtCommands {
             connection.select(index);
             RedisSerializer<String> serializer = baseTempalte.getStringSerializer();
             Set<T> set = new HashSet<>();
-            try (Cursor<byte[]> cursor = connection.scan(new ScanOptions.ScanOptionsBuilder()
+            try (Cursor<byte[]> cursor = connection.scan(ScanOptions.scanOptions()
                     .match(pattern)
                     .count(count).build())) {
                 while (cursor.hasNext()) {

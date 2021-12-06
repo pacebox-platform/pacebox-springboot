@@ -45,10 +45,11 @@ public abstract class AbstractRestTemplate extends RestTemplate {
      * 服务调用
      *
      * @param model 传递的参数
+     * @param <T>   返回类型
      * @return ResponseEntity
      */
-    public ResponseEntity request(RequestModel model) {
-        ResponseEntity response = null;
+    public <T> ResponseEntity<T> request(RequestModel<T> model) {
+        ResponseEntity<T> response = null;
         HttpMethod method = model.getMethod();
         String url = model.getUrl();
         String sufUrl = model.getSufUrl();
@@ -77,7 +78,7 @@ public abstract class AbstractRestTemplate extends RestTemplate {
                 }
             }
             url = UriComponentsBuilder.fromHttpUrl(url).queryParams(value).build().toUriString();
-            HttpEntity entity = new HttpEntity(headers);
+            HttpEntity<T> entity = new HttpEntity<>(headers);
             response = exchange(url, method, entity, model.getTypeReference());
         } else if (method == HttpMethod.PUT || method == HttpMethod.POST) {
             headers.setContentType(model.getMediaType());

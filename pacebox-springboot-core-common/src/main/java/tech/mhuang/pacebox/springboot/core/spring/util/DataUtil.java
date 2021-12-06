@@ -3,6 +3,8 @@ package tech.mhuang.pacebox.springboot.core.spring.util;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.BeanUtils;
+import org.springframework.beans.BeanWrapper;
+import org.springframework.beans.BeanWrapperImpl;
 import org.springframework.beans.FatalBeanException;
 import org.springframework.util.ClassUtils;
 import tech.mhuang.pacebox.core.sugar.Attempt;
@@ -14,8 +16,10 @@ import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
 import java.util.Collections;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Objects;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 /**
@@ -256,5 +260,41 @@ public class DataUtil extends BeanUtils {
         } catch (Exception e) {
             logger.error("copy数据异常失败", e);
         }
+    }
+
+    public static void copyTo(Object source, Object target, String... ignore) {
+        try {
+            copyProperties(source, target, ignore);
+        } catch (Exception e) {
+            logger.error("copy数据异常失败", e);
+        }
+    }
+
+    public static void copyTo(Object source, Object target, Class<?> editable) {
+        try {
+            copyProperties(source, target, editable);
+        } catch (Exception e) {
+            logger.error("copy数据异常失败", e);
+        }
+    }
+
+    /**
+     * 获取空值 用于过滤调用DataUtil。copy
+     *
+     * @param source 对象
+     * @return null字段
+     */
+    public static Set<String> getNullPropertyNames(Object source) {
+        final BeanWrapper src = new BeanWrapperImpl(source);
+        java.beans.PropertyDescriptor[] pds = src.getPropertyDescriptors();
+        Set<String> emptyNames = new HashSet();
+        for (java.beans.PropertyDescriptor pd : pds) {
+            //check if value of this property is null then add it to the collection
+            Object srcValue = src.getPropertyValue(pd.getName());
+            if (srcValue == null) {//特定字符写在此处过滤，收集不需要copy的字段列表。此处过滤null为例
+                emptyNames.add(pd.getName());
+            }
+        }
+        return emptyNames;
     }
 }
