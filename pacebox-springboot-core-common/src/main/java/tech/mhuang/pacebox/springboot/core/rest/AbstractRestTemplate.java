@@ -78,7 +78,7 @@ public abstract class AbstractRestTemplate extends RestTemplate {
                 }
             }
             url = UriComponentsBuilder.fromHttpUrl(url).queryParams(value).build().toUriString();
-            HttpEntity<T> entity = new HttpEntity<>(headers);
+            HttpEntity entity = new HttpEntity(headers);
             response = exchange(url, method, entity, model.getTypeReference());
         } else if (method == HttpMethod.PUT || method == HttpMethod.POST) {
             headers.setContentType(model.getMediaType());
