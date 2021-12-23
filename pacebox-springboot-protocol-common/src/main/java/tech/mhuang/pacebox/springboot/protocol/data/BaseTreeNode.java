@@ -30,4 +30,7 @@ public class BaseTreeNode<T extends BaseTreeNode> {
 
     @ApiModelProperty(value = "子节点列表")
     private List<T> children;
+
+    @ApiModelProperty(value = "排序值")
+    private Integer sorted;
 }

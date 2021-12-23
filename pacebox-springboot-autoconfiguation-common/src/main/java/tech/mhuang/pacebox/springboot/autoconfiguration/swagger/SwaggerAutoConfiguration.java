@@ -6,6 +6,7 @@ import org.springframework.boot.context.properties.EnableConfigurationProperties
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
+import springfox.documentation.RequestHandler;
 import springfox.documentation.builders.ApiInfoBuilder;
 import springfox.documentation.builders.PathSelectors;
 import springfox.documentation.builders.RequestHandlerSelectors;
@@ -21,10 +22,14 @@ import springfox.documentation.spi.DocumentationType;
 import springfox.documentation.spring.web.plugins.Docket;
 import springfox.documentation.swagger2.annotations.EnableSwagger2;
 import tech.mhuang.pacebox.core.util.CollectionUtil;
+import tech.mhuang.pacebox.core.util.ObjectUtil;
+import tech.mhuang.pacebox.core.util.StringUtil;
 import tech.mhuang.pacebox.springboot.autoconfiguration.ConfigConsts;
 import tech.mhuang.pacebox.springboot.core.constans.Global;
 
+import java.util.Arrays;
 import java.util.List;
+import java.util.function.Predicate;
 import java.util.stream.Collectors;
 
 /**
@@ -46,15 +51,25 @@ public class SwaggerAutoConfiguration {
         this.properties = properties;
     }
 
+
     @Bean
     public Docket docket() {
 
         ApiInfo apiInfo = createApiInfo();
         List<Response> responseMessageList = createRespMsg();
         List<RequestParameter> parameterList = createReqParam();
+        String [] packages = StringUtil.split(this.properties.getBasePackage(),",");
 
+        Predicate<RequestHandler> predicatePackage = null;
+        for(String basePackage : packages){
+            if(ObjectUtil.isEmpty(predicatePackage)){
+                predicatePackage = RequestHandlerSelectors.basePackage(basePackage);
+                continue;
+            }
+            predicatePackage = predicatePackage.or(RequestHandlerSelectors.basePackage(basePackage));
+        }
         return new Docket(DocumentationType.SWAGGER_2).apiInfo(apiInfo).select()
-                .apis(RequestHandlerSelectors.basePackage(this.properties.getBasePackage()))
+                .apis(predicatePackage)
                 .paths(PathSelectors.any()).build()
                 .globalResponses(HttpMethod.GET, responseMessageList)
                 .globalResponses(HttpMethod.POST, responseMessageList)
