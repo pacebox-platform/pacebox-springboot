@@ -155,7 +155,7 @@ public class SingleDymanicTask implements ISingleDymanicTask {
             interJob.setCron(cron);
             interJobMap.put(jobName, interJob);
             result = true;
-            logger.info("task update cron success,cron:{}", cron);
+            logger.debug("task update cron success,cron:{}", cron);
         }
         logger.debug("执行修改任务时间,定时任务:{}，表达式时间是:{}成功", jobName, cron);
         return result;
@@ -171,7 +171,7 @@ public class SingleDymanicTask implements ISingleDymanicTask {
             interJob.setPeriod(period);
             interJobMap.put(jobName, interJob);
             result = true;
-            logger.info("task update secord success,secord:{}", period);
+            logger.debug("task update secord success,secord:{}", period);
         }
         logger.debug("执行修改任务时间,定时任务:{}，表达式时间是:{}成功", jobName, period);
         return result;

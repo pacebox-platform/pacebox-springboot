@@ -40,9 +40,9 @@ public class ShareThread extends BaseThread {
              *  锁定分享时候的用户id和uuid
              */
             synchronized (new Object[]{usrId, uuid}) {
-                logger.info("run wechatService share");
+                logger.debug("run wechatService share");
                 weChatService.share(usrId, status, type, shareName, uuid);
-                logger.info("stop wechatService share");
+                logger.debug("stop wechatService share");
             }
         } catch (Exception e) {
             logger.error("share Exception", e);

@@ -76,7 +76,7 @@ public class AuthAutoConfiguration {
 
         @Override
         protected void configure(HttpSecurity http) throws Exception {
-            log.info("loading WebSecurityConfig config");
+            log.debug("loading WebSecurityConfig config");
             List<String> includeUrls = properties.getSecurityIncludeUrl();
             http.headers().frameOptions().disable().and().authorizeRequests().
                     antMatchers(includeUrls.toArray(new String[includeUrls.size()])).hasRole(ADMIN)
@@ -84,7 +84,7 @@ public class AuthAutoConfiguration {
                     .cors().and()
                     .httpBasic().and()
                     .csrf().disable();
-            log.info("load WebSecurityConfig config success");
+            log.debug("load WebSecurityConfig config success");
         }
     }
 }

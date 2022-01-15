@@ -39,9 +39,9 @@ public class OpAuthInterceptor implements HandlerInterceptor {
     @Override
     public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) {
         if (!(handler instanceof ResourceHttpRequestHandler)) {
-            log.info("拦截的URL:{},拦截类型:{}", request.getRequestURL().toString(), request.getMethod());
             try {
                 if (checkUrl) {
+                    log.debug("拦截的URL:{},拦截类型:{}", request.getRequestURL().toString(), request.getMethod());
                     boolean flag = this.checkUrlIsNotLogin(getUri(request));
                     if (!flag) {
                         String headJson = request.getHeader(Global.GLOBAL_HEADER);

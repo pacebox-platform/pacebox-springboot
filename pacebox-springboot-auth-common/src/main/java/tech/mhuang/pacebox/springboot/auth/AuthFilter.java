@@ -59,7 +59,7 @@ public class AuthFilter implements Filter {
             try {
                 WebServletRequest request = (WebServletRequest) req;
                 ServletResponse httpResponse = response;
-                logger.info("请求的URL:{},请求类型:{}", request.getRequestURL().toString(), request.getMethod());
+                logger.debug("请求的URL:{},请求类型:{}", request.getRequestURL().toString(), request.getMethod());
                 GlobalHeader globalHeader = new GlobalHeader();
                 globalHeader.setIp(IpUtil.getIp(request));
                 globalHeader.setSource(request.getHeader(Global.SOURCE));

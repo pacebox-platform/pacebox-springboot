@@ -165,7 +165,7 @@ public class WechatPayServer {
         //密匙
         packageParams.put("sign", sign);
 
-        log.info("微信支付打印的数据是:{}", packageParams);
+        log.debug("微信支付打印的数据是:{}", packageParams);
         // 签名
         String requestXml = PayCommonUtil.getRequestXml(packageParams);
         OkHttpClient okHttpClient = OkhttpClientUtil.genOkHttpClient(proxyIp, proxyPort).build();
