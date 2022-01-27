@@ -28,6 +28,11 @@ public class SwaggerProperties {
     private boolean enable;
 
     /**
+     * group name
+     */
+    private String groupName;
+
+    /**
      * import packages use swagger
      */
     private String basePackage;

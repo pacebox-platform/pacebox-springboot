@@ -71,6 +71,7 @@ public class SwaggerAutoConfiguration {
         return new Docket(DocumentationType.SWAGGER_2).apiInfo(apiInfo).select()
                 .apis(predicatePackage)
                 .paths(PathSelectors.any()).build()
+                .groupName(this.properties.getGroupName())
                 .globalResponses(HttpMethod.GET, responseMessageList)
                 .globalResponses(HttpMethod.POST, responseMessageList)
                 .globalResponses(HttpMethod.PUT, responseMessageList)
