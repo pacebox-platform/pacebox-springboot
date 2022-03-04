@@ -5,7 +5,7 @@
     <parent>
         <groupId>tech.mhuang.pacebox</groupId>
         <artifactId>pacebox-springboot</artifactId>
-        <version>2021.0.0.3</version>
+        <version>2021.0.1.0</version>
     </parent>
     <modelVersion>4.0.0</modelVersion>
     <artifactId>pacebox-springboot-autoconfiguation-common</artifactId>
@@ -13,6 +13,7 @@
         <dependency>
             <groupId>org.springframework.cloud</groupId>
             <artifactId>spring-cloud-commons</artifactId>
+            <version>3.1.0</version>
         </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>
@@ -53,6 +54,7 @@
         <dependency>
             <groupId>org.aspectj</groupId>
             <artifactId>aspectjweaver</artifactId>
+            <version>1.9.8</version>
             <scope>provided</scope>
         </dependency>
         <dependency>
@@ -63,6 +65,7 @@
         <dependency>
             <groupId>org.springframework.cloud</groupId>
             <artifactId>spring-cloud-starter-gateway</artifactId>
+            <version>3.1.0</version>
             <scope>provided</scope>
         </dependency>
         <dependency>
@@ -96,12 +99,13 @@
         <dependency>
             <groupId>io.opentracing.contrib</groupId>
             <artifactId>opentracing-spring-jaeger-web-starter</artifactId>
-            <version>3.1.1</version>
+            <version>3.3.1</version>
             <scope>provided</scope>
         </dependency>
         <dependency>
             <groupId>org.mybatis.spring.boot</groupId>
             <artifactId>mybatis-spring-boot-starter</artifactId>
+            <version>2.2.2</version>
             <scope>provided</scope>
         </dependency>
         <dependency>
@@ -117,6 +121,18 @@
         <dependency>
             <groupId>com.github.penggle</groupId>
             <artifactId>kaptcha</artifactId>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>io.github.openfeign</groupId>
+            <artifactId>feign-core</artifactId>
+            <version>11.8</version>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.cloud</groupId>
+            <artifactId>spring-cloud-openfeign-core</artifactId>
+            <version>3.1.0</version>
             <scope>provided</scope>
         </dependency>
 

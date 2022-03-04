@@ -29,6 +29,7 @@ import javax.servlet.ServletResponse;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
+import java.util.Enumeration;
 import java.util.Map;
 
 /**
@@ -53,8 +54,7 @@ public class AuthFilter implements Filter {
     }
 
     @Override
-    public void doFilter(ServletRequest req, ServletResponse response, FilterChain chain)
-            throws IOException, ServletException {
+    public void doFilter(ServletRequest req, ServletResponse response, FilterChain chain) throws IOException, ServletException {
         if (req instanceof HttpServletRequest) {
             try {
                 WebServletRequest request = (WebServletRequest) req;
@@ -66,6 +66,13 @@ public class AuthFilter implements Filter {
                 globalHeader.setVersion(request.getHeader(Global.VERSION));
                 globalHeader.setTenantId(request.getHeader(Global.TENANT_ID));
                 globalHeader.setLang(request.getHeader(Global.LANGUAGE));
+                Enumeration<String> headerNames = request.getHeaderNames();
+                while (headerNames.hasMoreElements()) {
+                    String headerName = headerNames.nextElement();
+                    if (!Global.IGNORE_HEADER.contains(headerName)) {
+                        globalHeader.getExtraMap().put(headerName, request.getHeader(headerName).replaceAll("\"","'"));
+                    }
+                }
                 JwtFramework jwtFramework = SpringContextHolder.getBean(JwtFramework.class);
                 String authType = request.getHeader(Global.AUTH_TYPE);
                 String auth = null, headerName = null;

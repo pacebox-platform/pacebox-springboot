@@ -33,6 +33,7 @@ public class ConfigConsts {
     public static final String TRACE_REST = TRACE + ".rest";
     public static final String TRACE_SERVLET = TRACE + ".servlet";
     public static final String TRACE_OKHTTP = TRACE + ".okhttp";
+    public static final String TRACE_OPENFEIGN = TRACE + ".openfeign";
 
     public static final String EXCEPTION = PROP + "exception";
     public static final String VALIDATION = PROP + "validation";

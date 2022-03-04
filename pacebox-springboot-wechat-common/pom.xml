@@ -6,7 +6,7 @@
     <parent>
         <groupId>tech.mhuang.pacebox</groupId>
         <artifactId>pacebox-springboot</artifactId>
-        <version>2021.0.0.3</version>
+        <version>2021.0.1.0</version>
     </parent>
     <artifactId>pacebox-springboot-wechat-common</artifactId>
     <dependencies>
@@ -21,6 +21,7 @@
         <dependency>
             <groupId>com.thoughtworks.xstream</groupId>
             <artifactId>xstream</artifactId>
+            <version>1.4.19</version>
         </dependency>
         <dependency>
             <groupId>org.dom4j</groupId>
@@ -42,6 +43,7 @@
         <dependency>
             <groupId>org.slf4j</groupId>
             <artifactId>slf4j-api</artifactId>
+            <version>1.7.35</version>
         </dependency>
         <dependency>
             <groupId>tech.mhuang.pacebox</groupId>

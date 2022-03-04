@@ -27,6 +27,7 @@ import tech.mhuang.pacebox.core.timer.SystemClock;
 import tech.mhuang.pacebox.core.util.CollectionUtil;
 import tech.mhuang.pacebox.core.util.ObjectUtil;
 import tech.mhuang.pacebox.core.util.StringUtil;
+import tech.mhuang.pacebox.springboot.autoconfiguration.trace.annoation.IgnoreTrace;
 
 import javax.sql.DataSource;
 import java.lang.reflect.Method;

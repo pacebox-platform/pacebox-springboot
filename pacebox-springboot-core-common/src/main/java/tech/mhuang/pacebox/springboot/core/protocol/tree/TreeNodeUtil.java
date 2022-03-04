@@ -4,6 +4,7 @@ import tech.mhuang.pacebox.core.util.CollectionUtil;
 import tech.mhuang.pacebox.core.util.StringUtil;
 import tech.mhuang.pacebox.springboot.protocol.data.BaseTreeNode;
 
+import java.util.Comparator;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -21,7 +22,7 @@ public class TreeNodeUtil {
      * @param nodeList 列表数据
      * @return 树状图数据
      */
-    public static List<BaseTreeNode> assembleTree(List<BaseTreeNode> nodeList) {
+    public static <T extends BaseTreeNode> List<T> assembleTree(List<T> nodeList) {
         return assembleTree(null, nodeList);
 
     }
@@ -33,17 +34,19 @@ public class TreeNodeUtil {
      * @param nodeList 树列表
      * @return 树状图数据
      */
-    public static List<BaseTreeNode> assembleTree(String id, List<BaseTreeNode> nodeList) {
+    public static <T extends BaseTreeNode> List<T> assembleTree(String id, List<T> nodeList) {
         if (CollectionUtil.isEmpty(nodeList)) {
             return null;
         }
-        return nodeList.stream()
+        List<T> childrenList =  nodeList.stream()
                 //过滤掉id是父级
                 .filter(node -> StringUtil.equals(id, node.getParentId()))
                 //然后获取对应的节点数据
                 .map(node -> assembleTreeChildren(node, nodeList))
                 //封装应答
                 .collect(Collectors.toList());
+        childrenList.sort(Comparator.comparing(BaseTreeNode::getSorted));
+        return childrenList;
     }
 
     /**
@@ -53,16 +56,17 @@ public class TreeNodeUtil {
      * @param nodeList 树列表
      * @return 树状图数据
      */
-    public static BaseTreeNode assembleTreeChildren(BaseTreeNode node, final List<BaseTreeNode> nodeList) {
+    public static <T extends BaseTreeNode> T assembleTreeChildren(T node, final List<T> nodeList) {
         if (CollectionUtil.isEmpty(nodeList)) {
             return node;
         }
-        List<BaseTreeNode> childrenList = nodeList.stream()
+        List<T> childrenList = nodeList.stream()
                 //找到符合他的下级节点
                 .filter(children -> StringUtil.equals(node.getId(), children.getParentId()))
                 //在循环遍历下级的children
                 .map(children -> assembleTreeChildren(children, nodeList))
                 .collect(Collectors.toList());
+        childrenList.sort(Comparator.comparing(BaseTreeNode::getSorted));
         //放入到children中
         node.setChildren(childrenList);
         return node;

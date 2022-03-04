@@ -1,4 +1,4 @@
-package tech.mhuang.pacebox.springboot.autoconfiguration.trace.mybatis;
+package tech.mhuang.pacebox.springboot.autoconfiguration.trace.annoation;
 
 import java.lang.annotation.Documented;
 import java.lang.annotation.ElementType;

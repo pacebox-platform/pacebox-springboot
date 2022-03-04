@@ -46,6 +46,17 @@ public class SpringContextHolder implements ApplicationContextAware {
     }
 
     /**
+     * name是否包含bean
+     *
+     * @param name name
+     * @return boolean
+     * @since 2021.0.0.4
+     */
+    public static boolean containsBean(String name) {
+        return applicationContext.containsBean(name);
+    }
+
+    /**
      * 通过名字获取上下文中的bean
      *
      * @param name bean方法名

@@ -76,7 +76,7 @@ public class TraceRestTemplateInterceptor extends TracingRestTemplateInterceptor
             }
         }
 
-        try (Scope scope = tracer.activateSpan(span)) {
+        try (Scope ignored = tracer.activateSpan(span)) {
             httpResponse = execution.execute(httpRequest, body);
             for (RestTemplateSpanDecorator spanDecorator : spanDecorators) {
                 try {

@@ -1,5 +1,10 @@
 package tech.mhuang.pacebox.springboot.core.constans;
 
+import java.util.List;
+import java.util.Set;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
+
 /**
  * 全局常量
  *
@@ -18,6 +23,10 @@ public class Global {
     public static final String USER_ID = "userId";
     public static final String COMPANY_ID = "companyId";
 
+    public static final Set<String> IGNORE_HEADER = Stream.of(
+            SOURCE,VERSION,TENANT_ID,LANGUAGE,
+            TYPE,AUTH_TYPE,GLOBAL_HEADER,USER_ID,COMPANY_ID
+    ).collect(Collectors.toSet());
     /**
      * 1分钟
      */
