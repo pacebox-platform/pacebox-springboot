@@ -8,9 +8,9 @@ import java.util.Formatter;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Map;
-import java.util.Random;
 import java.util.Set;
 import java.util.SortedMap;
+import java.util.concurrent.ThreadLocalRandom;
 
 /**
  * 支付通用工具类
@@ -49,12 +49,12 @@ public class PayCommonUtil {
     }
 
     private final static String CHARS = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+    private final static ThreadLocalRandom LOCAL_RANDOM = ThreadLocalRandom.current();
 
     public static String createNoncestr() {
         StringBuilder res = new StringBuilder();
         for (int i = 0; i < 16; i++) {
-            Random rd = new Random();
-            res.append(CHARS.charAt(rd.nextInt(CHARS.length() - 1)));
+            res.append(CHARS.charAt(LOCAL_RANDOM.nextInt(CHARS.length() - 1)));
         }
         return res.toString();
     }
@@ -87,15 +87,9 @@ public class PayCommonUtil {
 
     public static Map<String, Object> sign(String jsapiTicket, String url) throws Exception {
         Map<String, Object> ret = CollectionUtil.capacity(HashMap.class, 6);
-        String nonceStr = createNoncestr(),
-                timestamp = String.valueOf(Instant.now().getEpochSecond()),
-                string1,
-                signature = "";
+        String nonceStr = createNoncestr(), timestamp = String.valueOf(Instant.now().getEpochSecond()), string1, signature = "";
         //注意这里参数名必须全部小写，且必须有序
-        string1 = "jsapi_ticket=" + jsapiTicket +
-                "&noncestr=" + nonceStr +
-                "&timestamp=" + timestamp +
-                "&url=" + url;
+        string1 = "jsapi_ticket=" + jsapiTicket + "&noncestr=" + nonceStr + "&timestamp=" + timestamp + "&url=" + url;
         MessageDigest crypt = MessageDigest.getInstance("SHA-1");
         crypt.reset();
         crypt.update(string1.getBytes("UTF-8"));
@@ -155,7 +149,7 @@ public class PayCommonUtil {
     public static int buildRandom(int length) {
 
         int num = 1;
-        double random = Math.random();
+        double random = LOCAL_RANDOM.nextDouble();
         if (random < 0.1) {
             random = random + 0.1;
         }

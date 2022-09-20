@@ -55,7 +55,7 @@ public class XmlUtil {
                             mapList = (List) obj;
                             mapList.add(m);
                         } else {
-                            mapList = new ArrayList();
+                            mapList = new ArrayList<>();
                             mapList.add(obj);
                             mapList.add(m);
                         }

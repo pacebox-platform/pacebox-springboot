@@ -1,6 +1,6 @@
 package tech.mhuang.pacebox.springboot.core.rest;
 
-import com.alibaba.fastjson.JSON;
+import com.alibaba.fastjson2.JSON;
 import org.springframework.cglib.beans.BeanMap;
 import org.springframework.core.io.ByteArrayResource;
 import org.springframework.http.HttpEntity;
@@ -21,6 +21,7 @@ import tech.mhuang.pacebox.springboot.core.entity.RequestModel;
 
 import java.io.File;
 import java.io.IOException;
+import java.util.HashMap;
 import java.util.Map;
 
 /**
@@ -63,26 +64,26 @@ public abstract class AbstractRestTemplate extends RestTemplate {
         if (method.equals(HttpMethod.GET) || method.equals(HttpMethod.DELETE)) {
             MultiValueMap<String, String> value = new LinkedMultiValueMap<>();
             if (ObjectUtil.isNotEmpty(params)) {
-                Map tempData;
+                Map<String,Object> tempData;
                 if (params instanceof Map) {
-                    tempData = (Map) params;
+                    tempData = (Map<String, Object>) params;
                 } else {
                     tempData = BeanMap.create(params);
                 }
                 if (CollectionUtil.isNotEmpty(tempData)) {
                     tempData.forEach((k, v) -> {
-                        String tempKey = k instanceof String || ObjectUtil.isEmpty(k) ? (String) k : JSON.toJSONString(k);
+                        String tempKey = k;
                         String tempValue = v instanceof String || ObjectUtil.isEmpty(v) ? (String) v : JSON.toJSONString(v);
                         value.add(tempKey, tempValue);
                     });
                 }
             }
             url = UriComponentsBuilder.fromHttpUrl(url).queryParams(value).build().toUriString();
-            HttpEntity entity = new HttpEntity(headers);
+            HttpEntity<T> entity = new HttpEntity<>(headers);
             response = exchange(url, method, entity, model.getTypeReference());
         } else if (method == HttpMethod.PUT || method == HttpMethod.POST) {
             headers.setContentType(model.getMediaType());
-            HttpEntity request = new HttpEntity(params, headers);
+            HttpEntity request = new HttpEntity<>(params, headers);
             response = exchange(url, method, request, model.getTypeReference());
         }
         return response;
@@ -104,4 +105,5 @@ public abstract class AbstractRestTemplate extends RestTemplate {
             }
         };
     }
+
 }

@@ -1,6 +1,6 @@
 package tech.mhuang.pacebox.springboot.autoconfiguration.trace.okhttp;
 
-import com.alibaba.fastjson.JSON;
+import com.alibaba.fastjson2.JSON;
 import io.opentracing.Span;
 import io.opentracing.Tracer;
 import io.opentracing.tag.Tags;

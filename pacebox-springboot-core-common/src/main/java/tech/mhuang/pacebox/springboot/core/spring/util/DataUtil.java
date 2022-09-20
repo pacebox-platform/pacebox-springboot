@@ -291,7 +291,8 @@ public class DataUtil extends BeanUtils {
         for (java.beans.PropertyDescriptor pd : pds) {
             //check if value of this property is null then add it to the collection
             Object srcValue = src.getPropertyValue(pd.getName());
-            if (srcValue == null) {//特定字符写在此处过滤，收集不需要copy的字段列表。此处过滤null为例
+            if (srcValue == null) {
+                //特定字符写在此处过滤，收集不需要copy的字段列表。此处过滤null为例
                 emptyNames.add(pd.getName());
             }
         }

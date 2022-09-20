@@ -1,6 +1,6 @@
 package tech.mhuang.pacebox.springboot.autoconfiguration.trace.servlet;
 
-import com.alibaba.fastjson.JSON;
+import com.alibaba.fastjson2.JSON;
 import io.opentracing.Span;
 import io.opentracing.contrib.web.servlet.filter.ServletFilterSpanDecorator;
 import io.opentracing.tag.Tags;

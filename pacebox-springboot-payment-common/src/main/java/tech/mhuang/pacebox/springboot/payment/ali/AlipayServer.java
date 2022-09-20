@@ -1,6 +1,7 @@
 package tech.mhuang.pacebox.springboot.payment.ali;
 
-import com.alibaba.fastjson.JSONObject;
+import com.alibaba.fastjson2.JSON;
+import com.alibaba.fastjson2.JSONObject;
 import com.alipay.api.AlipayApiException;
 import com.alipay.api.AlipayClient;
 import com.alipay.api.DefaultAlipayClient;
@@ -94,7 +95,7 @@ public class AlipayServer {
         if (StringUtil.isNotBlank(dto.getRemark())) {
             contentMap.put("remark", dto.getRemark());
         }
-        request.setBizContent(JSONObject.toJSONString(contentMap));
+        request.setBizContent(JSON.toJSONString(contentMap));
         return alipayClient.execute(request);
     }
 

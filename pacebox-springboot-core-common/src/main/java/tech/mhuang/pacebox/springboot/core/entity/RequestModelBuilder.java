@@ -79,5 +79,10 @@ public abstract class RequestModelBuilder<T> implements BaseBuilder<RequestModel
         throw new RuntimeException("already request builder");
     }
 
+    /**
+     * 构建处理代码
+     *
+     * @return 构建对象
+     */
     protected abstract RequestModel<T> doBuild();
 }

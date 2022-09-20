@@ -1,6 +1,6 @@
 package tech.mhuang.pacebox.springboot.autoconfiguration.trace.mybatis;
 
-import com.alibaba.fastjson.JSON;
+import com.alibaba.fastjson2.JSON;
 import com.zaxxer.hikari.HikariDataSource;
 import io.opentracing.Span;
 import io.opentracing.Tracer;

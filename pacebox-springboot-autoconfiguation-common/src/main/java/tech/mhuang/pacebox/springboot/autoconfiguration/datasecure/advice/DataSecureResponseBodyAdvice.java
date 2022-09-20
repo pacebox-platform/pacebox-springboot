@@ -1,6 +1,6 @@
 package tech.mhuang.pacebox.springboot.autoconfiguration.datasecure.advice;
 
-import com.alibaba.fastjson.JSON;
+import com.alibaba.fastjson2.JSON;
 import org.springframework.core.MethodParameter;
 import org.springframework.http.MediaType;
 import org.springframework.http.server.ServerHttpRequest;

@@ -1,6 +1,7 @@
 package tech.mhuang.pacebox.springboot.redis.commands;
 
-import com.alibaba.fastjson.JSON;
+import com.alibaba.fastjson2.JSON;
+import com.alibaba.fastjson2.JSONArray;
 import org.springframework.data.redis.core.RedisTemplate;
 import tech.mhuang.pacebox.core.util.CollectionUtil;
 import tech.mhuang.pacebox.core.util.StringUtil;
@@ -78,9 +79,7 @@ public class RedisExtCommands extends AbstractBaseRedisCommands {
     public <T> Map<String, T> hgetAll(int index, String key, Class<T> clazz) {
         Map<String, String> map = hgetall(index, key);
         Map<String, T> result = new HashMap<>(map.size());
-        map.forEach((mapKey, mapValue) -> {
-            result.put(mapKey, JSON.parseObject(mapValue, clazz));
-        });
+        map.forEach((mapKey, mapValue) -> result.put(mapKey, JSON.parseObject(mapValue, clazz)));
         return result;
     }
 
@@ -106,9 +105,7 @@ public class RedisExtCommands extends AbstractBaseRedisCommands {
     public <T> Map<String, T> hgetAll(String key, Class<T> clazz) {
         Map<String, String> map = hgetall(key);
         Map<String, T> result = new HashMap<>(map.size());
-        map.forEach((mapKey, mapValue) -> {
-            result.put(mapKey, JSON.parseObject(mapValue, clazz));
-        });
+        map.forEach((mapKey, mapValue) -> result.put(mapKey, JSON.parseObject(mapValue, clazz)));
         return result;
     }
 
@@ -117,7 +114,8 @@ public class RedisExtCommands extends AbstractBaseRedisCommands {
         Map<String, String> map = hgetall(key);
         Map<String, List<T>> result = new HashMap<>(map.size());
         map.forEach((mapKey, mapValue) -> {
-            result.put(mapKey, JSON.parseArray(mapValue, clazz));
+            JSONArray jsonArray = JSON.parseArray(mapValue);
+            result.put(mapKey, jsonArray.toJavaList(clazz));
         });
         return result;
     }
@@ -127,7 +125,8 @@ public class RedisExtCommands extends AbstractBaseRedisCommands {
         Map<String, String> map = hgetall(index, key);
         Map<String, List<T>> result = new HashMap<>(map.size());
         map.forEach((mapKey, mapValue) -> {
-            result.put(mapKey, JSON.parseArray(mapValue, clazz));
+            JSONArray jsonArray = JSON.parseArray(mapValue);
+            result.put(mapKey, jsonArray.toJavaList(clazz));
         });
         return result;
     }

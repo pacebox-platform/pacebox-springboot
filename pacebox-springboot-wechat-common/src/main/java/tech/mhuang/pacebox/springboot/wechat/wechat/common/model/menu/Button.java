@@ -1,6 +1,6 @@
 package tech.mhuang.pacebox.springboot.wechat.wechat.common.model.menu;
 
-import com.alibaba.fastjson.annotation.JSONField;
+import com.alibaba.fastjson2.annotation.JSONField;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.Data;
 import tech.mhuang.pacebox.core.util.CollectionUtil;

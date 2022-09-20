@@ -1,7 +1,6 @@
 package tech.mhuang.pacebox.springboot.redis.commands;
 
-import com.alibaba.fastjson.JSON;
-import com.alibaba.fastjson.serializer.SerializerFeature;
+import com.alibaba.fastjson2.JSON;
 import lombok.Setter;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.redis.connection.RedisConnection;
@@ -107,7 +106,7 @@ public abstract class AbstractBaseRedisCommands implements IRedisExtCommands {
 
 
     private String toString(Object value){
-        return JSON.toJSONString(value, SerializerFeature.DisableCircularReferenceDetect);
+        return JSON.toJSONString(value);
     }
     /**
      * 添加

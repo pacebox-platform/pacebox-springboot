@@ -1,11 +1,26 @@
 package tech.mhuang.pacebox.springboot.autoconfiguration.swagger;
 
+import org.springframework.boot.actuate.autoconfigure.endpoint.web.CorsEndpointProperties;
+import org.springframework.boot.actuate.autoconfigure.endpoint.web.WebEndpointProperties;
+import org.springframework.boot.actuate.autoconfigure.web.server.ManagementPortType;
+import org.springframework.boot.actuate.endpoint.ExposableEndpoint;
+import org.springframework.boot.actuate.endpoint.web.EndpointLinksResolver;
+import org.springframework.boot.actuate.endpoint.web.EndpointMapping;
+import org.springframework.boot.actuate.endpoint.web.EndpointMediaTypes;
+import org.springframework.boot.actuate.endpoint.web.ExposableWebEndpoint;
+import org.springframework.boot.actuate.endpoint.web.WebEndpointsSupplier;
+import org.springframework.boot.actuate.endpoint.web.annotation.ControllerEndpointsSupplier;
+import org.springframework.boot.actuate.endpoint.web.annotation.ServletEndpointsSupplier;
+import org.springframework.boot.actuate.endpoint.web.servlet.WebMvcEndpointHandlerMapping;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnWebApplication;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.core.env.Environment;
 import org.springframework.http.HttpMethod;
+import org.springframework.util.StringUtils;
 import springfox.documentation.RequestHandler;
 import springfox.documentation.builders.ApiInfoBuilder;
 import springfox.documentation.builders.PathSelectors;
@@ -27,7 +42,8 @@ import tech.mhuang.pacebox.core.util.StringUtil;
 import tech.mhuang.pacebox.springboot.autoconfiguration.ConfigConsts;
 import tech.mhuang.pacebox.springboot.core.constans.Global;
 
-import java.util.Arrays;
+import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
 import java.util.function.Predicate;
 import java.util.stream.Collectors;
@@ -51,32 +67,54 @@ public class SwaggerAutoConfiguration {
         this.properties = properties;
     }
 
+    /**
+     * fix 解决swagger在springboot2.6.1新版无法识别的问题
+     *
+     * @param controllerEndpointsSupplier 控制
+     * @param corsProperties              cors
+     * @param environment                 环境
+     * @param endpointMediaTypes          媒体类型
+     * @param servletEndpointsSupplier    servlet支持
+     * @param webEndpointProperties       web配置
+     * @param webEndpointsSupplier        web支持
+     * @return webMvcEndpointHandlerMapping
+     * @since 2021.0.4.0
+     */
+    @ConditionalOnClass(WebMvcEndpointHandlerMapping.class)
+    @Bean
+    public WebMvcEndpointHandlerMapping webEndpointServletHandlerMapping(WebEndpointsSupplier webEndpointsSupplier, ServletEndpointsSupplier servletEndpointsSupplier, ControllerEndpointsSupplier controllerEndpointsSupplier, EndpointMediaTypes endpointMediaTypes, CorsEndpointProperties corsProperties, WebEndpointProperties webEndpointProperties, Environment environment) {
+        List<ExposableEndpoint<?>> allEndpoints = new ArrayList();
+        Collection<ExposableWebEndpoint> webEndpoints = webEndpointsSupplier.getEndpoints();
+        allEndpoints.addAll(webEndpoints);
+        allEndpoints.addAll(servletEndpointsSupplier.getEndpoints());
+        allEndpoints.addAll(controllerEndpointsSupplier.getEndpoints());
+        String basePath = webEndpointProperties.getBasePath();
+        EndpointMapping endpointMapping = new EndpointMapping(basePath);
+        boolean shouldRegisterLinksMapping = this.shouldRegisterLinksMapping(webEndpointProperties, environment, basePath);
+        return new WebMvcEndpointHandlerMapping(endpointMapping, webEndpoints, endpointMediaTypes, corsProperties.toCorsConfiguration(), new EndpointLinksResolver(allEndpoints, basePath), shouldRegisterLinksMapping, null);
+    }
+
+
+    private boolean shouldRegisterLinksMapping(WebEndpointProperties webEndpointProperties, Environment environment, String basePath) {
+        return webEndpointProperties.getDiscovery().isEnabled() && (StringUtils.hasText(basePath) || ManagementPortType.get(environment).equals(ManagementPortType.DIFFERENT));
+    }
 
     @Bean
     public Docket docket() {
-
         ApiInfo apiInfo = createApiInfo();
         List<Response> responseMessageList = createRespMsg();
         List<RequestParameter> parameterList = createReqParam();
-        String [] packages = StringUtil.split(this.properties.getBasePackage(),",");
+        String[] packages = StringUtil.split(this.properties.getBasePackage(), ",");
 
         Predicate<RequestHandler> predicatePackage = null;
-        for(String basePackage : packages){
-            if(ObjectUtil.isEmpty(predicatePackage)){
+        for (String basePackage : packages) {
+            if (ObjectUtil.isEmpty(predicatePackage)) {
                 predicatePackage = RequestHandlerSelectors.basePackage(basePackage);
                 continue;
             }
             predicatePackage = predicatePackage.or(RequestHandlerSelectors.basePackage(basePackage));
         }
-        return new Docket(DocumentationType.SWAGGER_2).apiInfo(apiInfo).select()
-                .apis(predicatePackage)
-                .paths(PathSelectors.any()).build()
-                .groupName(this.properties.getGroupName())
-                .globalResponses(HttpMethod.GET, responseMessageList)
-                .globalResponses(HttpMethod.POST, responseMessageList)
-                .globalResponses(HttpMethod.PUT, responseMessageList)
-                .globalResponses(HttpMethod.DELETE, responseMessageList)
-                .globalRequestParameters(parameterList);
+        return new Docket(DocumentationType.SWAGGER_2).apiInfo(apiInfo).select().apis(predicatePackage).paths(PathSelectors.any()).build().groupName(this.properties.getGroupName()).globalResponses(HttpMethod.GET, responseMessageList).globalResponses(HttpMethod.POST, responseMessageList).globalResponses(HttpMethod.PUT, responseMessageList).globalResponses(HttpMethod.DELETE, responseMessageList).globalRequestParameters(parameterList);
     }
 
     private List<RequestParameter> createReqParam() {
@@ -90,10 +128,7 @@ public class SwaggerAutoConfiguration {
         }
         return this.properties.getReqParamList().stream().map(request -> {
             RequestParameterBuilder builder = new RequestParameterBuilder();
-            return builder.name(request.getName()).description(request.getDescription())
-                    .query(q -> q.model(m -> m.scalarModel(request.getScalarType())))
-                    .in(request.getParameterType())
-                    .required(request.isRequired()).build();
+            return builder.name(request.getName()).description(request.getDescription()).query(q -> q.model(m -> m.scalarModel(request.getScalarType()))).in(request.getParameterType()).required(request.isRequired()).build();
         }).collect(Collectors.toList());
     }
 
@@ -123,14 +158,6 @@ public class SwaggerAutoConfiguration {
      * @return
      */
     private ApiInfo createApiInfo() {
-        return new ApiInfoBuilder().title(this.properties.getTitle())
-                .description(this.properties.getDescription())
-                .version(this.properties.getVersion())
-                .license(this.properties.getLicense())
-                .licenseUrl(this.properties.getLicenseUrl())
-                .termsOfServiceUrl(this.properties.getTermsOfServiceUrl())
-                .contact(new Contact(this.properties.getContact().getName(),
-                        this.properties.getContact().getUrl(),
-                        this.properties.getContact().getEmail())).build();
+        return new ApiInfoBuilder().title(this.properties.getTitle()).description(this.properties.getDescription()).version(this.properties.getVersion()).license(this.properties.getLicense()).licenseUrl(this.properties.getLicenseUrl()).termsOfServiceUrl(this.properties.getTermsOfServiceUrl()).contact(new Contact(this.properties.getContact().getName(), this.properties.getContact().getUrl(), this.properties.getContact().getEmail())).build();
     }
 }

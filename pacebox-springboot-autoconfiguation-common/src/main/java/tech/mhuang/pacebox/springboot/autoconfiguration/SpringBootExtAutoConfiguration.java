@@ -21,6 +21,7 @@ import tech.mhuang.pacebox.springboot.autoconfiguration.jwt.JwtAutoConfiguration
 import tech.mhuang.pacebox.springboot.autoconfiguration.kafka.KafkaAutoConfiguration;
 import tech.mhuang.pacebox.springboot.autoconfiguration.kaptcha.KaptchaAutoConfiguration;
 import tech.mhuang.pacebox.springboot.autoconfiguration.oss.OssAutoConfiguration;
+import tech.mhuang.pacebox.springboot.autoconfiguration.permission.PermissionAutoConfiguration;
 import tech.mhuang.pacebox.springboot.autoconfiguration.redis.RedisExtAutoConfiguration;
 import tech.mhuang.pacebox.springboot.autoconfiguration.rest.RestAutoConfiguration;
 import tech.mhuang.pacebox.springboot.autoconfiguration.sms.SmsAutoConfiguration;
@@ -52,6 +53,7 @@ import tech.mhuang.pacebox.springboot.core.spring.start.SpringContextHolder;
         SmsAutoConfiguration.class, OssAutoConfiguration.class,
         KaptchaAutoConfiguration.class, ValidationAutoConfiguration.class,
         ExceptionAutoConfiguration.class, WechatAutoConfiguration.class,
+        PermissionAutoConfiguration.class,
 })
 @EnableConfigurationProperties(value = SpringBootExtProperties.class)
 @ConditionalOnProperty(prefix = ConfigConsts.SPRINGBOOT, name = ConfigConsts.ENABLE, havingValue = ConfigConsts.TRUE)
@@ -82,7 +84,7 @@ public class SpringBootExtAutoConfiguration {
      */
     @Bean
     @ConditionalOnMissingBean
-    public SpringContextHolder contextHolder() {
+    public SpringContextHolder springContextHolder() {
         return new SpringContextHolder();
     }
 

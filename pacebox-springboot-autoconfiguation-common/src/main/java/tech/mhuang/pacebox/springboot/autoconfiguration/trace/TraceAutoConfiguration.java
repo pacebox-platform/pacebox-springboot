@@ -23,7 +23,6 @@ import tech.mhuang.pacebox.springboot.autoconfiguration.trace.sms.TraceSmsConfig
 @Import({TraceMybatisConfiguration.class, TraceRestTemplateConfiguration.class, TraceServletConfiguration.class, TraceSmsConfiguration.class, TraceOkHttpConfiguration.class})
 @EnableConfigurationProperties(value = TraceProperties.class)
 @ConditionalOnProperty(prefix = ConfigConsts.TRACE, name = ConfigConsts.ENABLE, havingValue = ConfigConsts.TRUE)
-@AutoConfigureAfter(TracerAutoConfiguration.class)
 public class TraceAutoConfiguration {
 
 }

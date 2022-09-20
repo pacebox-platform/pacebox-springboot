@@ -98,7 +98,7 @@ public class WechatPayServer {
         String requestXml = PayCommonUtil.getRequestXml(packageParams);
         OkHttpClient okHttpClient = OkhttpClientUtil.genOkHttpClient(dto.getProxyHost(), dto.getProxyPort(), dto.getCertPath(), dto.getMchId()).build();
         Request request = new Request.Builder().url(WechatConfigUtil.REFUND_URL)
-                .post(RequestBody.create(OkHttpDataType.XML_DATA_TYPE, requestXml))
+                .post(RequestBody.create(requestXml,OkHttpDataType.XML_DATA_TYPE))
                 .build();
         Response response = okHttpClient.newCall(request).execute();
         if (response.isSuccessful()) {
@@ -169,8 +169,9 @@ public class WechatPayServer {
         // 签名
         String requestXml = PayCommonUtil.getRequestXml(packageParams);
         OkHttpClient okHttpClient = OkhttpClientUtil.genOkHttpClient(proxyIp, proxyPort).build();
+
         Request request = new Request.Builder().url(WechatConfigUtil.UNIFIED_ORDER_URL)
-                .post(RequestBody.create(OkHttpDataType.XML_DATA_TYPE, requestXml))
+                .post(RequestBody.create(requestXml,OkHttpDataType.XML_DATA_TYPE))
                 .build();
         Response response = okHttpClient.newCall(request).execute();
         if (response.isSuccessful() || StringUtil.equals(response.message(), OK)) {

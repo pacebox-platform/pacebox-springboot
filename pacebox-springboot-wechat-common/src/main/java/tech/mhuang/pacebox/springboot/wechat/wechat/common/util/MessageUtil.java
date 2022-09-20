@@ -1,8 +1,7 @@
 package tech.mhuang.pacebox.springboot.wechat.wechat.common.util;
 
-import com.alibaba.fastjson.serializer.JSONSerializer;
-import com.alibaba.fastjson.serializer.NameFilter;
-import com.alibaba.fastjson.serializer.SerializeWriter;
+import com.alibaba.fastjson2.JSON;
+import com.alibaba.fastjson2.JSONObject;
 import com.thoughtworks.xstream.XStream;
 import com.thoughtworks.xstream.converters.Converter;
 import com.thoughtworks.xstream.converters.MarshallingContext;
@@ -41,22 +40,18 @@ public class MessageUtil<T> {
      * @return json字符串
      */
     public String fromObjectToJson(T obj) {
-        SerializeWriter sw = new SerializeWriter();
-        JSONSerializer serializer = new JSONSerializer(sw);
+        JSONObject jsonObject = JSON.parseObject(JSON.toJSONString(obj));
 
-        //名字重定义
-        NameFilter nameFilter = (source, name, value) -> {
+        jsonObject.nameFilter((source, name, value) -> {
             String msgType = "";
             if (StringUtil.equals(name, WechatConsts.MSGTYPE)) {
-                msgType = value.toString();
+
             } else if (StringUtil.equals(name, WechatConsts.OTHERMESSAGE)) {
                 name = msgType;
             }
             return name;
-        };
-        serializer.getNameFilters().add(nameFilter);
-        serializer.write(obj);
-        return sw.toString();
+        });
+        return jsonObject.toJSONString();
     }
 
     /**
