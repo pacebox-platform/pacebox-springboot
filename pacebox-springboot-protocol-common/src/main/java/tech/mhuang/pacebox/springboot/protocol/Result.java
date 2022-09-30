@@ -71,6 +71,17 @@ public class Result<T> {
         this.data = data;
     }
 
+    /**
+     * 状态应答
+     * @param code 状态码
+     * @param message 消息
+     * @return 结果集
+     * @since 2021.0.4.1
+     */
+    public static Result status(int code, String message) {
+        return new Result(code, message);
+    }
+
     public static <T> Result<T> ok() {
         return new Result<>(SUCCESS, SUCCESS_MSG);
     }

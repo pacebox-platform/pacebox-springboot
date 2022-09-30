@@ -25,6 +25,9 @@ public class PageVO<T> {
     @ApiModelProperty(value = "总条数")
     private Integer totalSize;
 
+    @ApiModelProperty(value = "最后id数（用于大数据进行分页查询时）")
+    private String lastId;
+
     /**
      * 业务数据 <LIST>
      */

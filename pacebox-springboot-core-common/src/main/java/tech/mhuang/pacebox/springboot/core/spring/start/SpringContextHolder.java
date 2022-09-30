@@ -1,5 +1,6 @@
 package tech.mhuang.pacebox.springboot.core.spring.start;
 
+import org.springframework.beans.factory.BeanFactory;
 import org.springframework.beans.factory.config.BeanDefinition;
 import org.springframework.beans.factory.support.BeanDefinitionBuilder;
 import org.springframework.beans.factory.support.BeanDefinitionRegistry;
@@ -7,6 +8,7 @@ import org.springframework.beans.factory.support.DefaultListableBeanFactory;
 import org.springframework.context.ApplicationContext;
 import org.springframework.context.ApplicationContextAware;
 import org.springframework.context.ConfigurableApplicationContext;
+import org.springframework.core.env.Environment;
 import tech.mhuang.pacebox.core.util.CollectionUtil;
 
 import java.util.Map;
@@ -30,6 +32,16 @@ public class SpringContextHolder implements ApplicationContextAware {
      */
     public static ApplicationContext getApplicationContext() {
         return applicationContext;
+    }
+
+    /**
+     * 获取bean工厂接口
+     *
+     * @return bean工厂接口
+     * @since 2021.0.4.1
+     */
+    public static BeanFactory getBeanFactory() {
+        return beanFactory;
     }
 
     /**
@@ -156,4 +168,54 @@ public class SpringContextHolder implements ApplicationContextAware {
     public static <T> Map<String, T> getBeansOfType(Class<T> type) {
         return applicationContext.getBeansOfType(type);
     }
+
+    /**
+     * 获取属性
+     *
+     * @param key 属性key
+     * @return 属性值
+     * @since 2021.0.4.1
+     */
+    public static String getProperty(String key) {
+        return getProperty(key, String.class);
+    }
+
+    /**
+     * 获取属性
+     *
+     * @param key          属性的key
+     * @param defaultValue 没有属性的时候默认值
+     * @return 结果
+     * @since 2021.0.4.1
+     */
+    public static String getProperty(String key, String defaultValue) {
+        return getProperty(key, String.class, defaultValue);
+    }
+
+    /**
+     * 获取属性
+     *
+     * @param key   属性key
+     * @param clazz 属性得到的对象
+     * @param <T>   属性类型
+     * @return 属性
+     * @since 2021.0.4.1
+     */
+    public static <T> T getProperty(String key, Class<T> clazz) {
+        return getProperty(key, clazz, null);
+    }
+
+    /**
+     * 获取属性
+     *
+     * @param key          属性key
+     * @param clazz        属性得到的对象
+     * @param defaultValue 属性默认值
+     * @param <T>          属性类型
+     * @return 属性
+     */
+    public static <T> T getProperty(String key, Class<T> clazz, T defaultValue) {
+        return getBean(Environment.class).getProperty(key, clazz, defaultValue);
+    }
+
 }

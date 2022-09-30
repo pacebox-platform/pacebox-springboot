@@ -17,4 +17,7 @@ public class PageDTO {
 
     @ApiModelProperty(value = "开始页数,默认从第一页开始")
     Integer start = 1;
+
+    @ApiModelProperty(value = "最后id数")
+    private String lastId;
 }

@@ -78,7 +78,7 @@ public class SwaggerAutoConfiguration {
      * @param webEndpointProperties       web配置
      * @param webEndpointsSupplier        web支持
      * @return webMvcEndpointHandlerMapping
-     * @since 2021.0.4.0
+     * @since 2021.0.4.1
      */
     @ConditionalOnClass(WebMvcEndpointHandlerMapping.class)
     @Bean

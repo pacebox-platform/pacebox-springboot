@@ -8,7 +8,7 @@ import java.time.LocalDateTime;
  * p6spy日志打印
  *
  * @author mhuang
- * @since 2021.0.4.0
+ * @since 2021.0.4.1
  */
 public class P6SpyLogger implements MessageFormattingStrategy {
     @Override

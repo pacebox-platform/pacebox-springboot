@@ -18,7 +18,7 @@ import java.lang.reflect.Method;
  * 权限拦截
  *
  * @author mhuang
- * @since 2021.0.4.0
+ * @since 2021.0.4.1
  */
 public class PermissionInteceptor implements MethodInterceptor {
 
