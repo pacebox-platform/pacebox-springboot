@@ -66,4 +66,9 @@ public class GlobalHeader {
      * 版本号
      */
     private String version;
+
+    /**
+     * 状态
+     */
+    private String stated;
 }

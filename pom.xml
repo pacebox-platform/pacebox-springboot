@@ -26,17 +26,23 @@
         <alipay.sdk.java.version>4.33.26.ALL</alipay.sdk.java.version>
         <zxing.core.version>3.5.0</zxing.core.version>
         <fastjson.version>2.0.13</fastjson.version>
+        <!-- sms begin -->
+        <pacebox.sms.version>1.0.6</pacebox.sms.version>
+        <pacebox.sms.aliyun.version>1.0.0</pacebox.sms.aliyun.version>
+        <pacebox.sms.jd.version>1.0.0</pacebox.sms.jd.version>
+        <pacebox.sms.yunpian.version>1.0.0</pacebox.sms.yunpian.version>
+        <pacebox.sms.qiniu.version>1.0.0</pacebox.sms.qiniu.version>
+        <pacebox.sms.bdyun.version>1.0.0</pacebox.sms.bdyun.version>
+        <pacebox.sms.tencent.version>1.0.0</pacebox.sms.tencent.version>
+        <!-- sms end -->
+        <!-- oss begin -->
+        <pacebox.oss.version>1.0.5</pacebox.oss.version>
+        <pacebox.oss.aliyun.version>1.0.0</pacebox.oss.aliyun.version>
+        <pacebox.oss.bdyun.version>1.0.0</pacebox.oss.bdyun.version>
+        <pacebox.oss.ftp.version>1.0.0</pacebox.oss.ftp.version>
+        <pacebox.oss.tencent.version>1.0.0</pacebox.oss.tencent.version>
+        <!-- oss end -->
         <xstream.version>1.4.19</xstream.version>
-        <!--短信-->
-        <pacebox.sms.version>1.0.5</pacebox.sms.version>
-        <aliyun.sdk.core.version>4.6.1</aliyun.sdk.core.version>
-        <tencent.sdk.core.version>3.1.572</tencent.sdk.core.version>
-        <!--百度短信和bos-->
-        <bce.sdk.core.version>0.10.224</bce.sdk.core.version>
-        <!--oss-->
-        <pacebox.oss.version>1.0.4</pacebox.oss.version>
-        <aliyun.oss.version>3.15.1</aliyun.oss.version>
-        <tencent.oss.version>5.6.103</tencent.oss.version>
         <!--kaptcha -->
         <kaptcha.version>2.3.2</kaptcha.version>
         <springfox.version>3.0.0</springfox.version>
@@ -139,41 +145,72 @@
                 <artifactId>dom4j</artifactId>
                 <version>${dom4j.version}</version>
             </dependency>
+
+            <!-- oss begin -->
             <dependency>
                 <groupId>tech.mhuang.pacebox</groupId>
                 <artifactId>pacebox-oss</artifactId>
                 <version>${pacebox.oss.version}</version>
             </dependency>
             <dependency>
-                <groupId>com.aliyun.oss</groupId>
-                <artifactId>aliyun-sdk-oss</artifactId>
-                <version>${aliyun.oss.version}</version>
+                <groupId>tech.mhuang.pacebox</groupId>
+                <artifactId>pacebox-oss-tencent</artifactId>
+                <version>${pacebox.oss.tencent.version}</version>
             </dependency>
             <dependency>
-                <groupId>com.qcloud</groupId>
-                <artifactId>cos_api</artifactId>
-                <version>${tencent.oss.version}</version>
+                <groupId>tech.mhuang.pacebox</groupId>
+                <artifactId>pacebox-oss-bdyun</artifactId>
+                <version>${pacebox.oss.bdyun.version}</version>
             </dependency>
+            <dependency>
+                <groupId>tech.mhuang.pacebox</groupId>
+                <artifactId>pacebox-oss-aliyun</artifactId>
+                <version>${pacebox.oss.aliyun.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>tech.mhuang.pacebox</groupId>
+                <artifactId>pacebox-oss-ftp</artifactId>
+                <version>${pacebox.oss.ftp.version}</version>
+            </dependency>
+            <!-- oss end -->
+
+            <!-- sms begin import -->
             <dependency>
                 <groupId>tech.mhuang.pacebox</groupId>
                 <artifactId>pacebox-sms</artifactId>
                 <version>${pacebox.sms.version}</version>
             </dependency>
             <dependency>
-                <groupId>com.aliyun</groupId>
-                <artifactId>aliyun-java-sdk-core</artifactId>
-                <version>${aliyun.sdk.core.version}</version>
+                <groupId>tech.mhuang.pacebox</groupId>
+                <artifactId>pacebox-sms-aliyun</artifactId>
+                <version>${pacebox.sms.aliyun.version}</version>
             </dependency>
             <dependency>
-                <groupId>com.tencentcloudapi</groupId>
-                <artifactId>tencentcloud-sdk-java</artifactId>
-                <version>${tencent.sdk.core.version}</version>
+                <groupId>tech.mhuang.pacebox</groupId>
+                <artifactId>pacebox-sms-jd</artifactId>
+                <version>${pacebox.sms.jd.version}</version>
             </dependency>
             <dependency>
-                <groupId>com.baidubce</groupId>
-                <artifactId>bce-java-sdk</artifactId>
-                <version>${bce.sdk.core.version}</version>
+                <groupId>tech.mhuang.pacebox</groupId>
+                <artifactId>pacebox-sms-bdyun</artifactId>
+                <version>${pacebox.sms.bdyun.version}</version>
             </dependency>
+            <dependency>
+                <groupId>tech.mhuang.pacebox</groupId>
+                <artifactId>pacebox-sms-tencent</artifactId>
+                <version>${pacebox.sms.tencent.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>tech.mhuang.pacebox</groupId>
+                <artifactId>pacebox-sms-qiniu</artifactId>
+                <version>${pacebox.sms.qiniu.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>tech.mhuang.pacebox</groupId>
+                <artifactId>pacebox-sms-yunpian</artifactId>
+                <version>${pacebox.sms.yunpian.version}</version>
+            </dependency>
+            <!-- sms end import -->
             <dependency>
                 <groupId>com.github.penggle</groupId>
                 <artifactId>kaptcha</artifactId>
