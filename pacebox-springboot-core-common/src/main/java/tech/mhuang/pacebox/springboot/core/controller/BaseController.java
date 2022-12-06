@@ -37,7 +37,7 @@ public abstract class BaseController {
      * @param data 数据
      * @param <T>  数据类型
      * @return result结果集
-     * @since 2021.0.4.1
+     * @since 2021.0.5.0
      */
     public <T> Result<T> success(T data) {
         return Result.ok(data);
@@ -48,7 +48,7 @@ public abstract class BaseController {
      *
      * @param message 错误消息
      * @return 错误结果集
-     * @since 2021.0.4.1
+     * @since 2021.0.5.0
      */
     public Result faild(String message) {
         return status(Result.SYS_FAILD, message);
@@ -60,7 +60,7 @@ public abstract class BaseController {
      *
      * @param code    错误码
      * @param message 错误结果集
-     * @return 2021.0.4.1
+     * @return 2021.0.5.0
      */
     public Result faild(int code, String message) {
         return status(code, message);
@@ -72,7 +72,7 @@ public abstract class BaseController {
      * @param code 状态码
      * @param msg  消息
      * @return 结果集
-     * @since 2021.0.4.1
+     * @since 2021.0.5.0
      */
     public Result status(int code, String msg) {
         return Result.status(code, msg);
@@ -84,7 +84,7 @@ public abstract class BaseController {
      * @param file 文件
      * @return 结果集
      * @throws IOException 异常
-     * @since 2021.0.4.1
+     * @since 2021.0.5.0
      */
     public ResponseEntity<byte[]> download(File file) throws IOException {
         return download(file, file.getName());
@@ -97,7 +97,7 @@ public abstract class BaseController {
      * @param fileName     文件名
      * @return 结果集
      * @throws UnsupportedEncodingException 异常
-     * @since 2021.0.4.1
+     * @since 2021.0.5.0
      */
     public ResponseEntity<byte[]> download(ByteArrayOutputStream outputStream, String fileName) throws UnsupportedEncodingException {
         return download(outputStream.toByteArray(), fileName);
@@ -110,7 +110,7 @@ public abstract class BaseController {
      * @param fileName 文件名
      * @return 结果
      * @throws IOException 异常
-     * @since 2021.0.4.1
+     * @since 2021.0.5.0
      */
     public ResponseEntity<byte[]> download(File file, String fileName) throws IOException {
         return download(FileUtil.readFileToByteArray(file), fileName);
@@ -123,7 +123,7 @@ public abstract class BaseController {
      * @param fileName 文件名
      * @return 结果
      * @throws UnsupportedEncodingException 异常
-     * @since 2021.0.4.1
+     * @since 2021.0.5.0
      */
     public ResponseEntity<byte[]> download(byte[] bytes, String fileName) throws UnsupportedEncodingException {
         HttpHeaders headers = new HttpHeaders();

@@ -76,7 +76,7 @@ public class Result<T> {
      * @param code 状态码
      * @param message 消息
      * @return 结果集
-     * @since 2021.0.4.1
+     * @since 2021.0.5.0
      */
     public static Result status(int code, String message) {
         return new Result(code, message);

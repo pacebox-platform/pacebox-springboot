@@ -38,7 +38,7 @@ public class SpringContextHolder implements ApplicationContextAware {
      * 获取bean工厂接口
      *
      * @return bean工厂接口
-     * @since 2021.0.4.1
+     * @since 2021.0.5.0
      */
     public static BeanFactory getBeanFactory() {
         return beanFactory;
@@ -174,7 +174,7 @@ public class SpringContextHolder implements ApplicationContextAware {
      *
      * @param key 属性key
      * @return 属性值
-     * @since 2021.0.4.1
+     * @since 2021.0.5.0
      */
     public static String getProperty(String key) {
         return getProperty(key, String.class);
@@ -186,7 +186,7 @@ public class SpringContextHolder implements ApplicationContextAware {
      * @param key          属性的key
      * @param defaultValue 没有属性的时候默认值
      * @return 结果
-     * @since 2021.0.4.1
+     * @since 2021.0.5.0
      */
     public static String getProperty(String key, String defaultValue) {
         return getProperty(key, String.class, defaultValue);
@@ -199,7 +199,7 @@ public class SpringContextHolder implements ApplicationContextAware {
      * @param clazz 属性得到的对象
      * @param <T>   属性类型
      * @return 属性
-     * @since 2021.0.4.1
+     * @since 2021.0.5.0
      */
     public static <T> T getProperty(String key, Class<T> clazz) {
         return getProperty(key, clazz, null);

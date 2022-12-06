@@ -1,8 +1,12 @@
 package tech.mhuang.pacebox.springboot.autoconfiguration;
 
+import io.undertow.Undertow;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnBean;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
+import org.springframework.boot.web.embedded.undertow.UndertowServletWebServerFactory;
 import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -30,6 +34,7 @@ import tech.mhuang.pacebox.springboot.autoconfiguration.swagger.SwaggerAutoConfi
 import tech.mhuang.pacebox.springboot.autoconfiguration.task.TaskAutoConfiguration;
 import tech.mhuang.pacebox.springboot.autoconfiguration.trace.TraceAutoConfiguration;
 import tech.mhuang.pacebox.springboot.autoconfiguration.validate.ValidationAutoConfiguration;
+import tech.mhuang.pacebox.springboot.autoconfiguration.web.UndertowServerFactoryCustomizer;
 import tech.mhuang.pacebox.springboot.autoconfiguration.wechat.WechatAutoConfiguration;
 import tech.mhuang.pacebox.springboot.core.servlet.RequestFilter;
 import tech.mhuang.pacebox.springboot.core.spring.start.SpringContextHolder;
@@ -98,5 +103,20 @@ public class SpringBootExtAutoConfiguration {
     @ConditionalOnMissingBean
     public BaseIdeable<String> snowflake() {
         return new SnowflakeIdeable();
+    }
+
+
+    /**
+     * undertow警告去除
+     *
+     * @since 2021.0.5.0
+     */
+    @ConditionalOnBean(UndertowServletWebServerFactory.class)
+    public static final class WebMvcConfig {
+        @Bean
+        @ConditionalOnClass(Undertow.class)
+        public UndertowServerFactoryCustomizer getUndertowServerFactoryCustomizer() {
+            return new UndertowServerFactoryCustomizer();
+        }
     }
 }

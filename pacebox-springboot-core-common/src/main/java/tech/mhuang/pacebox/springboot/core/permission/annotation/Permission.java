@@ -14,7 +14,7 @@ import static java.lang.annotation.RetentionPolicy.RUNTIME;
  * 权限用户
  *
  * @author mhuang
- * @since 2021.0.4.1
+ * @since 2021.0.5.0
  */
 @Documented
 @Retention(RUNTIME)

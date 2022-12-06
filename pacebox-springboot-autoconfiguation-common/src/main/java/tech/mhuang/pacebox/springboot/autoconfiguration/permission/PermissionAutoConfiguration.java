@@ -23,7 +23,7 @@ import tech.mhuang.pacebox.springboot.core.spring.start.SpringContextHolder;
  * springboot 权限通用工具
  *
  * @author mhuang
- * @since 2021.0.4.1
+ * @since 2021.0.5.0
  */
 @Configuration
 @ConditionalOnClass(IPermissionManager.class)

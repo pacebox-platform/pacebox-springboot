@@ -9,7 +9,7 @@ import tech.mhuang.pacebox.springboot.core.permission.extra.IPermissionManager;
  * SpringBoot 权限属性
  *
  * @author mhuang
- * @since 2021.0.4.1
+ * @since 2021.0.5.0
  */
 @Data
 @ConfigurationProperties(prefix = ConfigConsts.PERMISSION)

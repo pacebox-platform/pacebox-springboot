@@ -14,7 +14,7 @@ import java.util.Properties;
  * yaml 读取工厂
  *
  * @author mhuang
- * @since 2021.0.4.1
+ * @since 2021.0.5.0
  */
 public class YamlPropertySourceFactory implements PropertySourceFactory {
 
