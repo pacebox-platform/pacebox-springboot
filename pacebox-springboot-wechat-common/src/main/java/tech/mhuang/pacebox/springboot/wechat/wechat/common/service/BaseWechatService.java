@@ -82,6 +82,7 @@ public abstract class BaseWechatService extends BaseWechatEventService {
             case WechatConsts.TEXT -> textMsg(openId, appId, map.get("Content"));
             case WechatConsts.IMAGE -> imageMsg(openId, appId);
             case VOICE_MSG, VIDEO_MSG, SHORT_VIDEO_MSG, LOCATION_MSG, LINK_MSG -> null;
+            default -> null;
         };
     }
 }
