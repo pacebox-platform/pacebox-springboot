@@ -19,6 +19,7 @@ import tech.mhuang.pacebox.springboot.core.spring.util.DataUtil;
 import tech.mhuang.pacebox.springboot.protocol.Result;
 
 import java.lang.reflect.Field;
+import java.util.Objects;
 
 /**
  * 返回数据加密
@@ -29,7 +30,7 @@ import java.lang.reflect.Field;
 @ControllerAdvice
 public class DataSecureResponseBodyAdvice implements ResponseBodyAdvice {
 
-    private DataSecureProperties secretProperties;
+    private final DataSecureProperties secretProperties;
 
     public DataSecureResponseBodyAdvice(DataSecureProperties properties) {
         this.secretProperties = properties;
@@ -37,7 +38,7 @@ public class DataSecureResponseBodyAdvice implements ResponseBodyAdvice {
 
     @Override
     public boolean supports(MethodParameter methodParameter, Class aClass) {
-        return methodParameter.getMethod().isAnnotationPresent(EncryptMapping.class) ||
+        return Objects.requireNonNull(methodParameter.getMethod()).isAnnotationPresent(EncryptMapping.class) ||
                 methodParameter.getContainingClass().isAnnotationPresent(EncryptMapping.class);
     }
 
@@ -46,7 +47,7 @@ public class DataSecureResponseBodyAdvice implements ResponseBodyAdvice {
         if (ObjectUtil.isEmpty(o)) {
             return null;
         }
-        EncryptMapping encryptMapping = methodParameter.getMethod().getAnnotation(EncryptMapping.class);
+        EncryptMapping encryptMapping = Objects.requireNonNull(methodParameter.getMethod()).getAnnotation(EncryptMapping.class);
         if (ObjectUtil.isEmpty(encryptMapping)) {
             encryptMapping = methodParameter.getContainingClass().getAnnotation(EncryptMapping.class);
         }
@@ -63,7 +64,7 @@ public class DataSecureResponseBodyAdvice implements ResponseBodyAdvice {
         }
         if (encryptMapping.type() == EncryptType.ALL) {
             try {
-                httpBody = dataSecureInfo.getEncryptDataInterface().newInstance().encrypt(JSON.toJSONString(o), dataSecureInfo.getPublicKey());
+                httpBody = dataSecureInfo.getEncryptDataInterface().getDeclaredConstructor().newInstance().encrypt(JSON.toJSONString(o), dataSecureInfo.getPublicKey());
             } catch (Exception e) {
                 throw new BusinessException(Result.SYS_FAILD, "加密处理异常", e);
             }
@@ -93,7 +94,7 @@ public class DataSecureResponseBodyAdvice implements ResponseBodyAdvice {
             try {
                 Object proceeFieldValue = DataUtil.getValueByModelKey(o, field.getName(), field.getType());
                 if (dataSecureField.encode() && ObjectUtil.isNotEmpty(proceeFieldValue)) {
-                    DataUtil.setValueByModel(o, field.getName(), dataSecureField.Clazz().newInstance().encrypt(
+                    DataUtil.setValueByModel(o, field.getName(), dataSecureField.Clazz().getDeclaredConstructor().newInstance().encrypt(
                             proceeFieldValue instanceof String ? (String) proceeFieldValue : JSON.toJSONString(proceeFieldValue),
                             dataSecureInfo.getPublicKey()
                     ));

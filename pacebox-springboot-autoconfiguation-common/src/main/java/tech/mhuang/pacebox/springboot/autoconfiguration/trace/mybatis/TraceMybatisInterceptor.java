@@ -49,7 +49,7 @@ import java.util.regex.Matcher;
         @Signature(type = Executor.class, method = "query", args = {MappedStatement.class, Object.class, RowBounds.class, ResultHandler.class})})
 public class TraceMybatisInterceptor implements Interceptor {
 
-    private Tracer tracer;
+    private final Tracer tracer;
 
     public TraceMybatisInterceptor(Tracer tracer) {
         this.tracer = tracer;
@@ -80,17 +80,13 @@ public class TraceMybatisInterceptor implements Interceptor {
                 BoundSql boundSql = ms.getBoundSql(objects[1]);
                 DataSource dataSource = ms.getConfiguration().getEnvironment().getDataSource();
                 Tags.DB_TYPE.set(span, "sql");
-                if (dataSource instanceof HikariDataSource) {
-                    HikariDataSource hikariDataSource = (HikariDataSource) dataSource;
+                if (dataSource instanceof HikariDataSource hikariDataSource) {
                     Tags.DB_INSTANCE.set(span, hikariDataSource.getJdbcUrl());
                     Tags.DB_USER.set(span, hikariDataSource.getUsername());
                 }
                 BasicDict sqlDict = showSql(ms.getConfiguration(), boundSql);
                 Tags.DB_STATEMENT.set(span, sqlDict.get("sql", String.class));
                 span.setTag("db.params", JSON.toJSONString(sqlDict.get("params")));
-                /**
-                 * 输出日志
-                 */
                 long start = SystemClock.now();
                 Object proceed = invocation.proceed();
                 long end = SystemClock.now();
@@ -115,9 +111,9 @@ public class TraceMybatisInterceptor implements Interceptor {
     private static String getParameterValue(Object obj) {
         String value;
         if (obj instanceof String) {
-            value = new StringBuilder().append("'").append(obj.toString()).append("'").toString();
+            value = "'" + obj + "'";
         } else if (obj instanceof Date) {
-            value = new StringBuilder().append("'").append(DateTimeUtil.fromDateTime(LocalDateTime.now())).append("'").toString();
+            value = "'" + DateTimeUtil.fromDateTime(LocalDateTime.now()) + "'";
         } else {
             if (obj != null) {
                 value = obj.toString();

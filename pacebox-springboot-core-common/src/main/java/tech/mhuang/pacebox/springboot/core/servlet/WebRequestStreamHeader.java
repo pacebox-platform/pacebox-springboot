@@ -2,15 +2,15 @@ package tech.mhuang.pacebox.springboot.core.servlet;
 
 import tech.mhuang.pacebox.core.io.IOUtil;
 
-import javax.servlet.ServletException;
-import javax.servlet.ServletInputStream;
-import javax.servlet.http.Cookie;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletRequestWrapper;
-import javax.servlet.http.HttpServletResponse;
-import javax.servlet.http.HttpSession;
-import javax.servlet.http.HttpUpgradeHandler;
-import javax.servlet.http.Part;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.ServletInputStream;
+import jakarta.servlet.http.Cookie;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletRequestWrapper;
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
+import jakarta.servlet.http.HttpUpgradeHandler;
+import jakarta.servlet.http.Part;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -31,9 +31,9 @@ import java.util.Set;
  */
 public class WebRequestStreamHeader extends HttpServletRequestWrapper implements WebServletRequest {
 
-    private byte[] body;
+    private final byte[] body;
     private final Map<String, String> customHeaders;
-    private HttpServletRequest request;
+    private final HttpServletRequest request;
 
     public WebRequestStreamHeader(HttpServletRequest request) throws IOException {
         super(request);

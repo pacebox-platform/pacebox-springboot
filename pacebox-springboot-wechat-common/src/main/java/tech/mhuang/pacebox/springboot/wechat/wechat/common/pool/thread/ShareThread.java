@@ -15,13 +15,13 @@ import tech.mhuang.pacebox.springboot.wechat.wechat.common.pool.service.ExecuteS
 @Deprecated
 public class ShareThread extends BaseThread {
 
-    public Logger logger = LoggerFactory.getLogger(getClass());
+    public final Logger logger = LoggerFactory.getLogger(getClass());
 
-    private String usrId;
-    private String status;
-    private String type;
-    private String shareName;
-    private String uuid;
+    private final String usrId;
+    private final String status;
+    private final String type;
+    private final String shareName;
+    private final String uuid;
 
     public ShareThread(String usrId, String status, String type, String shareName, String uuid, ExecuteService weChatService) {
         super(weChatService);
@@ -36,9 +36,6 @@ public class ShareThread extends BaseThread {
     @Override
     public void run() {
         try {
-            /**
-             *  锁定分享时候的用户id和uuid
-             */
             synchronized (new Object[]{usrId, uuid}) {
                 logger.debug("run wechatService share");
                 weChatService.share(usrId, status, type, shareName, uuid);

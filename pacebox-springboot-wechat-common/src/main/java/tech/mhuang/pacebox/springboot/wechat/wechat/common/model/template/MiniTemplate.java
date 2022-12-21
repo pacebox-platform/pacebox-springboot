@@ -3,6 +3,7 @@ package tech.mhuang.pacebox.springboot.wechat.wechat.common.model.template;
 import com.alibaba.fastjson2.annotation.JSONField;
 import lombok.Data;
 
+import java.io.Serial;
 import java.io.Serializable;
 import java.util.HashMap;
 import java.util.Map;
@@ -16,6 +17,7 @@ import java.util.Map;
 @Data
 public class MiniTemplate implements Serializable {
 
+    @Serial
     private static final long serialVersionUID = 1L;
 
     /**

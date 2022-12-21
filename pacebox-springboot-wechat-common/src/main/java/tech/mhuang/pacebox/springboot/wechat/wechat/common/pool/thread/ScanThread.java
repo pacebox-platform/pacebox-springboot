@@ -14,7 +14,7 @@ public class ScanThread extends BaseThread {
     /**
      * 关注带事件
      */
-    private String eventKey;
+    private final String eventKey;
 
     public ScanThread(String openId, String eventKey, ExecuteService weChatService) {
         super(openId, weChatService);
@@ -23,9 +23,6 @@ public class ScanThread extends BaseThread {
 
     @Override
     public void run() {
-        /**
-         * 关注后开启线程来处理关注数据
-         */
         synchronized (openId) {
             weChatService.scan(openId, eventKey);
         }

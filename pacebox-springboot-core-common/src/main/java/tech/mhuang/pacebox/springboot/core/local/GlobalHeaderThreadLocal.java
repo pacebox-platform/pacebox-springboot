@@ -13,7 +13,7 @@ import tech.mhuang.pacebox.springboot.protocol.Result;
  */
 public class GlobalHeaderThreadLocal {
 
-    private static ThreadLocal<GlobalHeader> globalUser = ThreadLocal.withInitial(() -> null);
+    private static final ThreadLocal<GlobalHeader> globalUser = ThreadLocal.withInitial(() -> null);
 
     public static GlobalHeader get() {
         return globalUser.get();

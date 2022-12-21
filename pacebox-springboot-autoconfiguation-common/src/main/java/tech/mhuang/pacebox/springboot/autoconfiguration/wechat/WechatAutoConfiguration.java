@@ -34,7 +34,7 @@ public class WechatAutoConfiguration {
     public ExecutorEventWechat executorEventWechat() {
         ExecutorEventWechat executorEventWechat = new ExecutorEventWechat();
         wechatThreadPool.initialize();
-        executorEventWechat.setEService(wechatThreadPool);
+        executorEventWechat.setEventService(wechatThreadPool);
         return executorEventWechat;
     }
 }

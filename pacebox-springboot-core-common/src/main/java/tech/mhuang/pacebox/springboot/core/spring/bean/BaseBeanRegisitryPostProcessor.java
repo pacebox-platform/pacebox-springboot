@@ -19,8 +19,8 @@ import org.springframework.context.annotation.ScopeMetadataResolver;
  */
 public abstract class BaseBeanRegisitryPostProcessor {
 
-    private ScopeMetadataResolver scopeMetadataResolver = new AnnotationScopeMetadataResolver();
-    private BeanNameGenerator beanNameGenerator = new AnnotationBeanNameGenerator();
+    private final ScopeMetadataResolver scopeMetadataResolver = new AnnotationScopeMetadataResolver();
+    private final BeanNameGenerator beanNameGenerator = new AnnotationBeanNameGenerator();
 
     /**
      * 注册bean

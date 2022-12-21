@@ -7,9 +7,9 @@ import tech.mhuang.pacebox.core.convert.Converter;
 import tech.mhuang.pacebox.core.exception.BusinessException;
 import tech.mhuang.pacebox.springboot.protocol.Result;
 
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
-import javax.servlet.http.HttpSession;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
 import java.io.IOException;
 
 /**

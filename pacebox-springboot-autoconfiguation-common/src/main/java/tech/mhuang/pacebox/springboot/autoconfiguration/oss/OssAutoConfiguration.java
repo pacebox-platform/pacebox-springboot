@@ -60,7 +60,7 @@ public class OssAutoConfiguration {
         for (String key : keys) {
             OssFieldProperties fieldProperties = handlerMap.get(key);
             try {
-                BaseOssHandler handler = fieldProperties.getDriver().newInstance();
+                BaseOssHandler handler = fieldProperties.getDriver().getDeclaredConstructor().newInstance();
                 handler.setProperties(handlerMap.get(key));
                 ossTemplate.addHandler(key, handler);
             } catch (Exception e) {

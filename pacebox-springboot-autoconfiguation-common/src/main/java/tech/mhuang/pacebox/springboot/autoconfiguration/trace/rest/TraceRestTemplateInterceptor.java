@@ -28,9 +28,9 @@ import java.util.regex.Pattern;
 @Slf4j
 public class TraceRestTemplateInterceptor extends TracingRestTemplateInterceptor {
 
-    private Tracer tracer;
-    private Pattern skipPattern;
-    private List<RestTemplateSpanDecorator> spanDecorators;
+    private final Tracer tracer;
+    private final Pattern skipPattern;
+    private final List<RestTemplateSpanDecorator> spanDecorators;
 
     public TraceRestTemplateInterceptor(Tracer tracer, Pattern skipPattern) {
         this.tracer = tracer;

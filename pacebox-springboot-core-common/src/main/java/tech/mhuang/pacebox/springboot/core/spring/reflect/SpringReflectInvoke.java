@@ -15,7 +15,7 @@ import java.lang.reflect.Method;
 public class SpringReflectInvoke implements BaseReflectInvoke {
     @Override
     public <T> T getMethodToValue(Class<?> clazz, String methodName, Object... params) throws NoSuchMethodException, SecurityException, IllegalAccessException, IllegalArgumentException, InvocationTargetException {
-        Method method = clazz.getClass().getMethod(methodName);
+        Method method = clazz.getMethod(methodName);
         return (T) method.invoke(clazz);
     }
 

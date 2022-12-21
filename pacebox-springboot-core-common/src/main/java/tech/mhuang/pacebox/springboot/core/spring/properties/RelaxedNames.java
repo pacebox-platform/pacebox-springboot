@@ -40,7 +40,7 @@ public final class RelaxedNames implements Iterable<String> {
 
     private final String name;
 
-    private final Set<String> values = new LinkedHashSet<String>();
+    private final Set<String> values = new LinkedHashSet<>();
 
     /**
      * Create a new {@link RelaxedNames} instance.
@@ -168,7 +168,7 @@ public final class RelaxedNames implements Iterable<String> {
             @Override
             public String apply(String value) {
                 Matcher matcher = CAMEL_CASE_PATTERN.matcher(value);
-                StringBuffer result = new StringBuffer();
+                StringBuilder result = new StringBuilder();
                 while (matcher.find()) {
                     matcher.appendReplacement(result, matcher.group(1) + '_'
                             + StringUtils.uncapitalize(matcher.group(2)));
@@ -186,7 +186,7 @@ public final class RelaxedNames implements Iterable<String> {
             @Override
             public String apply(String value) {
                 Matcher matcher = CAMEL_CASE_PATTERN.matcher(value);
-                StringBuffer result = new StringBuffer();
+                StringBuilder result = new StringBuilder();
                 while (matcher.find()) {
                     matcher.appendReplacement(result, matcher.group(1) + '-'
                             + StringUtils.uncapitalize(matcher.group(2)));
@@ -253,7 +253,7 @@ public final class RelaxedNames implements Iterable<String> {
      * @return the relaxed names
      */
     public static RelaxedNames forCamelCase(String name) {
-        StringBuffer result = new StringBuffer();
+        StringBuilder result = new StringBuilder();
         for (char c : name.toCharArray()) {
             result.append(Character.isUpperCase(c) && result.length() > 0
                     && result.charAt(result.length() - 1) != '-'

@@ -1,6 +1,7 @@
 package tech.mhuang.pacebox.springboot.core.servlet;
 
-import javax.servlet.http.HttpServletRequest;
+
+import jakarta.servlet.http.HttpServletRequest;
 
 /**
  * 扩展添加header接口

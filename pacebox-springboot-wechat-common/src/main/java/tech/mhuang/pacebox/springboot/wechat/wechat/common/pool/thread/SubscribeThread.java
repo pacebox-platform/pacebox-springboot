@@ -15,7 +15,7 @@ public class SubscribeThread extends BaseThread {
     /**
      * 0代表关注 1代表取消关注
      */
-    private String status;
+    private final String status;
     /**
      * 关注带事件
      */
@@ -34,9 +34,6 @@ public class SubscribeThread extends BaseThread {
 
     @Override
     public void run() {
-        /**
-         * 关注后开启线程来处理关注数据
-         */
         synchronized (openId) {
             if (StringUtil.isEmpty(eventKey)) {
                 weChatService.subscribe(openId, status);

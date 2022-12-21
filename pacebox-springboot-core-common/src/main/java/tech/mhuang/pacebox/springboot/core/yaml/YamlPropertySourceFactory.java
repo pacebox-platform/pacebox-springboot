@@ -22,6 +22,7 @@ public class YamlPropertySourceFactory implements PropertySourceFactory {
     public PropertySource<?> createPropertySource(String name, EncodedResource resource) throws IOException {
         Properties propertiesFromYaml = loadYamlIntoProperties(resource);
         String sourceName = name != null ? name : resource.getResource().getFilename();
+        assert sourceName != null;
         return new PropertiesPropertySource(sourceName, propertiesFromYaml);
     }
 

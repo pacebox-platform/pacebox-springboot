@@ -2,13 +2,17 @@ package tech.mhuang.pacebox.springboot.core.spring.start;
 
 import org.springframework.beans.factory.BeanFactory;
 import org.springframework.beans.factory.config.BeanDefinition;
+import org.springframework.beans.factory.config.ConfigurableListableBeanFactory;
 import org.springframework.beans.factory.support.BeanDefinitionBuilder;
 import org.springframework.beans.factory.support.BeanDefinitionRegistry;
 import org.springframework.beans.factory.support.DefaultListableBeanFactory;
+import org.springframework.beans.factory.support.DefaultSingletonBeanRegistry;
 import org.springframework.context.ApplicationContext;
 import org.springframework.context.ApplicationContextAware;
+import org.springframework.context.ApplicationEvent;
 import org.springframework.context.ConfigurableApplicationContext;
 import org.springframework.core.env.Environment;
+import tech.mhuang.pacebox.core.exception.BusinessException;
 import tech.mhuang.pacebox.core.util.CollectionUtil;
 
 import java.util.Map;
@@ -109,7 +113,7 @@ public class SpringContextHolder implements ApplicationContextAware {
      * @return 返回注册的Bean
      */
     public static <T> T registerBean(String beanName, Class<T> clazz) {
-        return registerBean(beanName, clazz, null, new Object[0]);
+        return registerBean(beanName, clazz, null);
     }
 
     /**
@@ -133,7 +137,7 @@ public class SpringContextHolder implements ApplicationContextAware {
         }
         BeanDefinitionBuilder beanDefinitionBuilder = BeanDefinitionBuilder.genericBeanDefinition(clazz);
         if (CollectionUtil.isNotEmpty(params)) {
-            params.forEach((key, value) -> beanDefinitionBuilder.addPropertyValue(key, value));
+            params.forEach(beanDefinitionBuilder::addPropertyValue);
         }
         if (CollectionUtil.isNotEmpty(args)) {
             for (Object arg : args) {
@@ -218,4 +222,48 @@ public class SpringContextHolder implements ApplicationContextAware {
         return getBean(Environment.class).getProperty(key, clazz, defaultValue);
     }
 
+    /**
+     * 获取应用名称
+     *
+     * @return 应用名称
+     * @since 2021.0.5.1
+     */
+    public static String getApplicationName() {
+        return applicationContext.getApplicationName();
+    }
+
+    /**
+     * 移除bean
+     *
+     * @param beanName bean名称
+     * @since 2021.0.5.1
+     */
+    public static void unregisterBean(String beanName) {
+        final ConfigurableListableBeanFactory factory = (DefaultListableBeanFactory) getBeanFactory();
+        if (factory instanceof DefaultSingletonBeanRegistry registry) {
+            registry.destroySingleton(beanName);
+        } else {
+            throw new BusinessException("Can not unregister bean, the factory is not a DefaultSingletonBeanRegistry!");
+        }
+    }
+
+    /**
+     * 发布事件
+     *
+     * @param event 事件
+     * @since 2021.0.5.1
+     */
+    public static void publishEvent(ApplicationEvent event) {
+        applicationContext.publishEvent(event);
+    }
+
+    /**
+     * 发布事件
+     *
+     * @param event 事件
+     * @since 2021.0.5.1
+     */
+    public static void publishEvent(Object event) {
+        applicationContext.publishEvent(event);
+    }
 }

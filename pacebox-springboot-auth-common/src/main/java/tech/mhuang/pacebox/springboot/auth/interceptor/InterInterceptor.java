@@ -31,10 +31,10 @@ public class InterInterceptor implements WebMvcConfigurer {
         opAuthInterceptor.setCheckUrl(bean.isCheckUrl());
         InterceptorRegistration interceptorRegistration = registry.addInterceptor(opAuthInterceptor);
         if (CollectionUtil.isNotEmpty(excludeUrls)) {
-            interceptorRegistration.excludePathPatterns(excludeUrls.toArray(new String[excludeUrls.size()]));
+            interceptorRegistration.excludePathPatterns(excludeUrls.toArray(new String[0]));
         }
         if (CollectionUtil.isNotEmpty(includeUrls)) {
-            interceptorRegistration.addPathPatterns(includeUrls.toArray(new String[includeUrls.size()]));
+            interceptorRegistration.addPathPatterns(includeUrls.toArray(new String[0]));
         }
     }
 }

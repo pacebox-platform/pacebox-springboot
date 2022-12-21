@@ -58,7 +58,7 @@ public class SmsAutoConfiguration {
         for (String key : keys) {
             SmsFieldProperties fieldProperties = smsHandlerMap.get(key);
             try {
-                BaseSmsHandler smsHandler = fieldProperties.getDriver().newInstance();
+                BaseSmsHandler smsHandler = fieldProperties.getDriver().getDeclaredConstructor().newInstance();
                 smsHandler.setFieldProperties(fieldProperties);
                 smsTemplate.addHandler(key, smsHandler);
             } catch (Exception e) {

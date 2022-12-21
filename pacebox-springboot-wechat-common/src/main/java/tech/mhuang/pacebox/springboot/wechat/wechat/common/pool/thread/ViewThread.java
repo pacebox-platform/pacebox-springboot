@@ -12,7 +12,7 @@ import tech.mhuang.pacebox.springboot.wechat.wechat.common.pool.service.ExecuteS
 @Deprecated
 public class ViewThread extends BaseThread {
 
-    private String fileName;
+    private final String fileName;
 
     public ViewThread(String openId, String fileName, ExecuteService weChatService) {
         super(openId, weChatService);

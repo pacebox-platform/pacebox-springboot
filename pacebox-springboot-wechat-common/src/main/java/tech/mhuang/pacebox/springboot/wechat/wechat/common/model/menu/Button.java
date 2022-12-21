@@ -7,6 +7,7 @@ import tech.mhuang.pacebox.core.util.CollectionUtil;
 import tech.mhuang.pacebox.core.util.StringUtil;
 import tech.mhuang.pacebox.springboot.wechat.wechat.common.consts.WechatConsts;
 
+import java.io.Serial;
 import java.io.Serializable;
 import java.util.LinkedList;
 import java.util.List;
@@ -21,6 +22,7 @@ import java.util.List;
 @Data
 public class Button implements Serializable {
 
+    @Serial
     private static final long serialVersionUID = 1L;
 
     private String name;
@@ -58,21 +60,12 @@ public class Button implements Serializable {
     }
 
     public Button(String type, String name, String key, String appId, String pagePath) {
-        /**
-         * 链接地址
-         */
         if (StringUtil.equals(WechatConsts.VIEW, type)) {
             setUrl(key);
-            /**
-             * 视频语音
-             */
         } else if (StringUtil.equals(WechatConsts.VIEW_LIMITED, type) ||
                 StringUtil.equals(WechatConsts.MEDIA_ID, type)) {
             setMediaId(key);
 
-            /**
-             * 小程序
-             */
         } else if (StringUtil.equals(WechatConsts.MINIPROGRAM, type)) {
             setUrl(key);
             setAppid(appId);

@@ -6,6 +6,7 @@ import com.thoughtworks.xstream.annotations.XStreamAlias;
 import lombok.Data;
 import tech.mhuang.pacebox.springboot.wechat.wechat.common.consts.WechatConsts;
 
+import java.io.Serial;
 import java.io.Serializable;
 
 /**
@@ -17,6 +18,7 @@ import java.io.Serializable;
 @Data
 public class Return implements Serializable {
 
+    @Serial
     private static final long serialVersionUID = 1L;
 
     @JSONField(name = WechatConsts.RETURN_CODE)

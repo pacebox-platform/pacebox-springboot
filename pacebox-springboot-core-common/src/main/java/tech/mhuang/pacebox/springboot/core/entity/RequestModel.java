@@ -71,7 +71,7 @@ public class RequestModel<T> {
             typeReference = ParameterizedTypeReference.forType(type);
         }
         if (ObjectUtil.isEmpty(typeReference)) {
-            typeReference = new ParameterizedTypeReference<T>() {
+            typeReference = new ParameterizedTypeReference<>() {
             };
         }
     }

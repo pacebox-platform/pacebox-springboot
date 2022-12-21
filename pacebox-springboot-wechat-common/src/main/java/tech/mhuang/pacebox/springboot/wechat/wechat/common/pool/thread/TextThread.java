@@ -10,7 +10,7 @@ import tech.mhuang.pacebox.springboot.wechat.wechat.common.pool.service.ExecuteS
  */
 public class TextThread extends BaseThread {
 
-    private String content;
+    private final String content;
 
     public TextThread(String openId, String content, ExecuteService weChatService) {
         super(openId, weChatService);

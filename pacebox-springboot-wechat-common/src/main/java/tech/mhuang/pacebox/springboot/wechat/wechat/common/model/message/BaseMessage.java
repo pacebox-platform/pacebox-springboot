@@ -5,6 +5,7 @@ import lombok.Data;
 import tech.mhuang.pacebox.core.timer.SystemClock;
 import tech.mhuang.pacebox.springboot.wechat.wechat.common.consts.WechatConsts;
 
+import java.io.Serial;
 import java.io.Serializable;
 
 /**
@@ -16,6 +17,7 @@ import java.io.Serializable;
 @Data
 public abstract class BaseMessage implements Serializable {
 
+    @Serial
     private static final long serialVersionUID = 1L;
 
     @JSONField(name = WechatConsts.TOUSER)

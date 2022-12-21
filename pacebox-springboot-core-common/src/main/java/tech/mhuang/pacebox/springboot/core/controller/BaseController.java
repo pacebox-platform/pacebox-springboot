@@ -11,6 +11,7 @@ import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.IOException;
 import java.io.UnsupportedEncodingException;
+import java.nio.charset.StandardCharsets;
 
 /**
  * 通用控制层
@@ -28,7 +29,7 @@ public abstract class BaseController {
      */
     public String redirect(String url) {
         //节省开支
-        return new StringBuilder(url.length() + 10).append("redirect").append(url).toString();
+        return "redirect" + url;
     }
 
     /**
@@ -127,7 +128,7 @@ public abstract class BaseController {
      */
     public ResponseEntity<byte[]> download(byte[] bytes, String fileName) throws UnsupportedEncodingException {
         HttpHeaders headers = new HttpHeaders();
-        headers.setContentDispositionFormData("attachment", new String(fileName.getBytes(), "iso-8859-1"));
+        headers.setContentDispositionFormData("attachment", new String(fileName.getBytes(), StandardCharsets.ISO_8859_1));
         headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
         return new ResponseEntity(bytes, headers, HttpStatus.CREATED);
 

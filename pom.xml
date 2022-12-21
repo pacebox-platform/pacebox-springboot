@@ -5,7 +5,7 @@
 
     <groupId>tech.mhuang.pacebox</groupId>
     <artifactId>pacebox-springboot</artifactId>
-    <version>2021.0.5.0</version>
+    <version>2022.0.0.0</version>
     <packaging>pom</packaging>
     <name>springboot component extension package</name>
     <url>http://gitee.com/pacebox/pacebox-springboot.git</url>
@@ -13,39 +13,38 @@
     <properties>
         <project.build.sourceEncoding>utf-8</project.build.sourceEncoding>
         <project.reporting.outputEncoding>utf-8</project.reporting.outputEncoding>
-        <java.version>1.8</java.version>
-        <pacebox.core.version>1.1.7</pacebox.core.version>
-        <pacebox.jwt.version>1.0.6</pacebox.jwt.version>
-        <pacebox.kafka.version>1.0.7</pacebox.kafka.version>
-        <pacebox.elasticsearch.version>1.0.5</pacebox.elasticsearch.version>
-        <knife4j.version>3.0.3</knife4j.version>
+        <java.version>17</java.version>
+        <pacebox.core.version>1.1.7-jdk17</pacebox.core.version>
+        <pacebox.jwt.version>1.0.6-jdk17</pacebox.jwt.version>
+        <pacebox.kafka.version>1.0.7-jdk17</pacebox.kafka.version>
+        <pacebox.elasticsearch.version>1.0.5-jdk17</pacebox.elasticsearch.version>
+        <knife4j.version>4.0.0</knife4j.version>
         <!-- Fix for CVE-2021-33813 -->
         <jdom.version>2.0.6.1</jdom.version>
         <dom4j.version>2.1.3</dom4j.version>
         <mybatis.spring.boot.starter.version>2.2.2</mybatis.spring.boot.starter.version>
         <alipay.sdk.java.version>4.33.26.ALL</alipay.sdk.java.version>
         <zxing.core.version>3.5.1</zxing.core.version>
-        <fastjson.version>2.0.19</fastjson.version>
+        <fastjson.version>2.0.21</fastjson.version>
         <!-- sms begin -->
-        <pacebox.sms.version>1.0.6</pacebox.sms.version>
-        <pacebox.sms.aliyun.version>1.0.0</pacebox.sms.aliyun.version>
-        <pacebox.sms.jd.version>1.0.0</pacebox.sms.jd.version>
-        <pacebox.sms.yunpian.version>1.0.0</pacebox.sms.yunpian.version>
-        <pacebox.sms.qiniu.version>1.0.0</pacebox.sms.qiniu.version>
-        <pacebox.sms.bdyun.version>1.0.0</pacebox.sms.bdyun.version>
-        <pacebox.sms.tencent.version>1.0.0</pacebox.sms.tencent.version>
+        <pacebox.sms.version>1.0.6-jdk17</pacebox.sms.version>
+        <pacebox.sms.aliyun.version>1.0.0-jdk17</pacebox.sms.aliyun.version>
+        <pacebox.sms.jd.version>1.0.0-jdk17</pacebox.sms.jd.version>
+        <pacebox.sms.yunpian.version>1.0.0-jdk17</pacebox.sms.yunpian.version>
+        <pacebox.sms.qiniu.version>1.0.0-jdk17</pacebox.sms.qiniu.version>
+        <pacebox.sms.bdyun.version>1.0.0-jdk17</pacebox.sms.bdyun.version>
+        <pacebox.sms.tencent.version>1.0.0-jdk17</pacebox.sms.tencent.version>
         <!-- sms end -->
         <!-- oss begin -->
-        <pacebox.oss.version>1.0.5</pacebox.oss.version>
-        <pacebox.oss.aliyun.version>1.0.0</pacebox.oss.aliyun.version>
-        <pacebox.oss.bdyun.version>1.0.0</pacebox.oss.bdyun.version>
-        <pacebox.oss.ftp.version>1.0.0</pacebox.oss.ftp.version>
-        <pacebox.oss.tencent.version>1.0.0</pacebox.oss.tencent.version>
+        <pacebox.oss.version>1.0.5-jdk17</pacebox.oss.version>
+        <pacebox.oss.aliyun.version>1.0.0-jdk17</pacebox.oss.aliyun.version>
+        <pacebox.oss.bdyun.version>1.0.0-jdk17</pacebox.oss.bdyun.version>
+        <pacebox.oss.ftp.version>1.0.0-jdk17</pacebox.oss.ftp.version>
+        <pacebox.oss.tencent.version>1.0.0-jdk17</pacebox.oss.tencent.version>
         <!-- oss end -->
         <xstream.version>1.4.19</xstream.version>
         <!--kaptcha -->
         <kaptcha.version>2.3.2</kaptcha.version>
-        <springfox.version>3.0.0</springfox.version>
         <jakarta.json.version>2.1.1</jakarta.json.version>
         <elasticsearch.version>8.4.1</elasticsearch.version>
         <p6spy.version>3.9.1</p6spy.version>
@@ -53,7 +52,7 @@
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>2.7.6</version>
+        <version>3.0.0</version>
     </parent>
     <dependencyManagement>
         <dependencies>
@@ -68,11 +67,6 @@
                 <version>${elasticsearch.version}</version>
             </dependency>
             <dependency>
-                <groupId>io.springfox</groupId>
-                <artifactId>springfox-boot-starter</artifactId>
-                <version>${springfox.version}</version>
-            </dependency>
-            <dependency>
                 <groupId>p6spy</groupId>
                 <artifactId>p6spy</artifactId>
                 <version>${p6spy.version}</version>
@@ -80,7 +74,7 @@
             <dependency>
                 <groupId>org.springframework.cloud</groupId>
                 <artifactId>spring-cloud-dependencies</artifactId>
-                <version>2021.0.5</version>
+                <version>2022.0.0</version>
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
@@ -126,7 +120,7 @@
             </dependency>
             <dependency>
                 <groupId>com.github.xiaoymin</groupId>
-                <artifactId>knife4j-spring-boot-starter</artifactId>
+                <artifactId>knife4j-openapi3-jakarta-spring-boot-starter</artifactId>
                 <version>${knife4j.version}</version>
             </dependency>
             <dependency>

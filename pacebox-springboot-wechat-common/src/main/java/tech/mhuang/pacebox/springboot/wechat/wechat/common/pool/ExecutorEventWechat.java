@@ -1,7 +1,5 @@
 package tech.mhuang.pacebox.springboot.wechat.wechat.common.pool;
 
-import lombok.Getter;
-import lombok.Setter;
 import tech.mhuang.pacebox.core.pool.BaseExecutor;
 import tech.mhuang.pacebox.core.reflect.DefaultReflectInvoke;
 import tech.mhuang.pacebox.springboot.core.spring.reflect.SpringReflectInvoke;
@@ -19,20 +17,26 @@ import java.lang.reflect.InvocationTargetException;
  */
 public class ExecutorEventWechat {
 
-    @Setter
-    @Getter
-    private BaseExecutor eService;
+    public BaseExecutor getEventService() {
+        return eventService;
+    }
+
+    public void setEventService(BaseExecutor eventService) {
+        this.eventService = eventService;
+    }
+
+    private BaseExecutor eventService;
 
     public void subscribe(String openId, String status, ExecuteService weChatService) {
-        eService.execute(new SubscribeThread(openId, status, weChatService));
+        eventService.execute(new SubscribeThread(openId, status, weChatService));
     }
 
     public void subscribeEventOther(String openId, String status, String eventKey, ExecuteService weChatService) {
-        eService.execute(new SubscribeThread(openId, status, eventKey, weChatService));
+        eventService.execute(new SubscribeThread(openId, status, eventKey, weChatService));
     }
 
     public void textMsg(String openId, String content, ExecuteService weChatService) {
-        eService.execute(new TextThread(openId, content, weChatService));
+        eventService.execute(new TextThread(openId, content, weChatService));
     }
 
 
@@ -44,7 +48,7 @@ public class ExecutorEventWechat {
      * @param method 调用的方法
      */
     public void other(final Object clazz, final String method) {
-        eService.execute(() -> localCall(clazz, method));
+        eventService.execute(() -> localCall(clazz, method));
     }
 
     /**
@@ -56,7 +60,7 @@ public class ExecutorEventWechat {
      * @param param  传输的值
      */
     public void other(final Object clazz, final String method, final Object param) {
-        eService.execute(() -> localCall(clazz, method, param));
+        eventService.execute(() -> localCall(clazz, method, param));
     }
 
     private void localCall(Object clazz, String method, Object... param) {
@@ -86,6 +90,6 @@ public class ExecutorEventWechat {
      * @param params 传输的值
      */
     public void other(final Object clazz, final String method, final Object... params) {
-        eService.execute(() -> localCall(clazz, method, params));
+        eventService.execute(() -> localCall(clazz, method, params));
     }
 }

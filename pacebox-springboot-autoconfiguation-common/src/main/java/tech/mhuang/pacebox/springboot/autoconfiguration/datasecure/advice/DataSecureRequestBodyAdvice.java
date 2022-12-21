@@ -26,6 +26,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.lang.reflect.Field;
 import java.lang.reflect.Type;
+import java.util.Objects;
 
 
 /**
@@ -37,7 +38,7 @@ import java.lang.reflect.Type;
 @ControllerAdvice
 public class DataSecureRequestBodyAdvice extends RequestBodyAdviceAdapter {
 
-    private DataSecureProperties secretProperties;
+    private final DataSecureProperties secretProperties;
 
     public DataSecureRequestBodyAdvice(DataSecureProperties properties) {
         this.secretProperties = properties;
@@ -45,13 +46,13 @@ public class DataSecureRequestBodyAdvice extends RequestBodyAdviceAdapter {
 
     @Override
     public boolean supports(MethodParameter methodParameter, Type type, Class<? extends HttpMessageConverter<?>> aClass) {
-        return methodParameter.getMethod().isAnnotationPresent(DecryptMapping.class) ||
+        return Objects.requireNonNull(methodParameter.getMethod()).isAnnotationPresent(DecryptMapping.class) ||
                 methodParameter.getContainingClass().isAnnotationPresent(DecryptMapping.class);
     }
 
     @Override
     public HttpInputMessage beforeBodyRead(HttpInputMessage httpInputMessage, MethodParameter methodParameter, Type type, Class<? extends HttpMessageConverter<?>> aClass) throws IOException {
-        DecryptMapping decryptMapping = methodParameter.getMethod().getAnnotation(DecryptMapping.class);
+        DecryptMapping decryptMapping = Objects.requireNonNull(methodParameter.getMethod()).getAnnotation(DecryptMapping.class);
         if (ObjectUtil.isEmpty(decryptMapping)) {
             decryptMapping = methodParameter.getContainingClass().getAnnotation(DecryptMapping.class);
         }
@@ -83,7 +84,7 @@ public class DataSecureRequestBodyAdvice extends RequestBodyAdviceAdapter {
                     try {
                         Object proceeFieldValue = DataUtil.getValueByModelKey(entity, field.getName(), field.getType());
                         if (dataSecureField.decode() && ObjectUtil.isNotEmpty(proceeFieldValue)) {
-                            DataUtil.setValueByModel(entity, field.getName(), dataSecureField.Clazz().newInstance().decrypt(
+                            DataUtil.setValueByModel(entity, field.getName(), dataSecureField.Clazz().getDeclaredConstructor().newInstance().decrypt(
                                     proceeFieldValue instanceof String ? (String) proceeFieldValue : JSON.toJSONString(proceeFieldValue),
                                     dataSecureInfo.getPrivateKey()
                             ));
@@ -101,7 +102,7 @@ public class DataSecureRequestBodyAdvice extends RequestBodyAdviceAdapter {
     private String decryptBody(HttpInputMessage httpInputMessage, DataSecureInfo dataSecureInfo) throws IOException {
         String encryptBody = toString(httpInputMessage, dataSecureInfo);
         try {
-            return dataSecureInfo.getEncryptDataInterface().newInstance().decrypt(encryptBody, dataSecureInfo.getPrivateKey());
+            return dataSecureInfo.getEncryptDataInterface().getDeclaredConstructor().newInstance().decrypt(encryptBody, dataSecureInfo.getPrivateKey());
         } catch (Exception e) {
             throw new BusinessException(Result.SYS_FAILD, "数据解密异常", e);
         }
@@ -110,7 +111,7 @@ public class DataSecureRequestBodyAdvice extends RequestBodyAdviceAdapter {
     private String toString(HttpInputMessage httpInputMessage, DataSecureInfo dataSecureInfo) throws IOException {
         InputStream encryptStream = httpInputMessage.getBody();
         try {
-            return IOUtil.toString(encryptStream, dataSecureInfo.getEncryptDataInterface().newInstance().getDecryptCoding().toString());
+            return IOUtil.toString(encryptStream, dataSecureInfo.getEncryptDataInterface().getDeclaredConstructor().newInstance().getDecryptCoding().toString());
         } catch (Exception e) {
             throw new BusinessException(Result.SYS_FAILD, "数据解密异常", e);
         }
@@ -118,6 +119,7 @@ public class DataSecureRequestBodyAdvice extends RequestBodyAdviceAdapter {
 
     @Data
     @AllArgsConstructor
+    static
     class DataSecureHttpMessage implements HttpInputMessage {
         private InputStream body;
         private HttpHeaders httpHeaders;

@@ -5,6 +5,7 @@ import lombok.Getter;
 import lombok.Setter;
 import tech.mhuang.pacebox.springboot.wechat.wechat.common.consts.WechatConsts;
 
+import java.io.Serial;
 import java.io.Serializable;
 import java.util.HashMap;
 import java.util.Map;
@@ -37,11 +38,9 @@ public class QRCodeTicket implements Serializable {
             return QR_LIMIT_STR_SCENE.name();
         }
 
-        ;
     }
 
-    ;
-
+    @Serial
     private static final long serialVersionUID = 1L;
 
     /**
@@ -84,7 +83,7 @@ public class QRCodeTicket implements Serializable {
         getActionInfo().put(WechatConsts.SCENE, scene);
     }
 
-    class Scene {
+    static class Scene {
 
         /**
          * 临时/永久二维码采用（数字）

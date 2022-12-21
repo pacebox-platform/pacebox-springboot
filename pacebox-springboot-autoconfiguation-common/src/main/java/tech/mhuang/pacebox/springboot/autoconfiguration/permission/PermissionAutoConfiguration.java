@@ -3,14 +3,12 @@ package tech.mhuang.pacebox.springboot.autoconfiguration.permission;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.aop.aspectj.AspectJExpressionPointcutAdvisor;
 import org.springframework.boot.autoconfigure.AutoConfigureAfter;
-import org.springframework.boot.autoconfigure.condition.ConditionalOnBean;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.core.annotation.Order;
 import tech.mhuang.pacebox.core.check.CheckAssert;
 import tech.mhuang.pacebox.core.exception.BusinessException;
 import tech.mhuang.pacebox.springboot.autoconfiguration.ConfigConsts;
@@ -46,7 +44,7 @@ public class PermissionAutoConfiguration {
         IPermissionManager permissionManager = null;
         if (permissionProperties.getPermissionClass() != null) {
             try {
-                permissionManager = permissionProperties.getPermissionClass().newInstance();
+                permissionManager = permissionProperties.getPermissionClass().getDeclaredConstructor().newInstance();
             } catch (Exception e) {
                 throw new BusinessException(-1, "系统初始化失败,配置的类无法实例化");
             }

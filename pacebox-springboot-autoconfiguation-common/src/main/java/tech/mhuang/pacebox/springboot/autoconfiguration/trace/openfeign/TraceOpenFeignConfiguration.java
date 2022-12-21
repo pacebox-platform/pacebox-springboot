@@ -2,7 +2,6 @@ package tech.mhuang.pacebox.springboot.autoconfiguration.trace.openfeign;
 
 import feign.Client;
 import io.opentracing.Tracer;
-import org.springframework.beans.factory.BeanFactory;
 import org.springframework.boot.autoconfigure.AutoConfigureBefore;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
@@ -33,11 +32,6 @@ public class TraceOpenFeignConfiguration {
     public TraceOpenFeignConfiguration(Tracer tracer, TraceOpenFeignProperties properties) {
         this.tracer = tracer;
         this.properties = properties;
-    }
-
-    @Bean
-    public TraceFeignContextBeanPostProcessor feignContextBeanPostProcessor() {
-        return new TraceFeignContextBeanPostProcessor();
     }
 
     @Bean

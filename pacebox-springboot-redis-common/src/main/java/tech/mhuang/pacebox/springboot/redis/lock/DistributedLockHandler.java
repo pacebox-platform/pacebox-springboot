@@ -9,6 +9,7 @@ import org.springframework.data.redis.core.ValueOperations;
 import org.springframework.data.redis.serializer.RedisSerializer;
 import tech.mhuang.pacebox.core.util.StringUtil;
 
+import java.util.Objects;
 import java.util.concurrent.TimeUnit;
 
 /**
@@ -110,7 +111,7 @@ public class DistributedLockHandler {
                 return false;
             }
             do {
-                if (!template.hasKey(lock.getName())) {
+                if (Boolean.FALSE.equals(template.hasKey(lock.getName()))) {
                     ValueOperations<String, String> ops = template.opsForValue();
                     ops.set(lock.getName(), lock.getValue(), lockExpireTime, TimeUnit.MILLISECONDS);
                     return true;
@@ -121,7 +122,7 @@ public class DistributedLockHandler {
                 }
                 Thread.sleep(tryInterval);
             }
-            while (template.hasKey(lock.getName()));
+            while (Boolean.TRUE.equals(template.hasKey(lock.getName())));
         } catch (InterruptedException e) {
             log.error(e.getMessage(), e);
             return false;
@@ -140,7 +141,7 @@ public class DistributedLockHandler {
         if (StringUtil.isNotEmpty(lock.getName())) {
             template.execute((RedisConnection connection) -> {
                 RedisSerializer<String> serializer = template.getStringSerializer();
-                return connection.eval(serializer.serialize(script), ReturnType.BOOLEAN, 1, serializer.serialize(lock.getName()), serializer.serialize(lock.getValue()));
+                return connection.scriptingCommands().eval(Objects.requireNonNull(serializer.serialize(script)), ReturnType.BOOLEAN, 1, serializer.serialize(lock.getName()), serializer.serialize(lock.getValue()));
             });
         }
     }

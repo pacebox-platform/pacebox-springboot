@@ -39,7 +39,7 @@ public class PermissionInteceptor implements MethodInterceptor {
         IPermissionManager permissionManager = null;
         if (permission.manager() != NoLoopPermissionManager.class) {
             Class<? extends IPermissionManager> permissionManagerClass = permission.manager();
-            permissionManager = permissionManagerClass.newInstance();
+            permissionManager = permissionManagerClass.getDeclaredConstructor().newInstance();
         }
         if (StringUtil.isNotEmpty(permission.beanName())) {
             permissionManager = SpringContextHolder.getBean(permission.beanName(), IPermissionManager.class);

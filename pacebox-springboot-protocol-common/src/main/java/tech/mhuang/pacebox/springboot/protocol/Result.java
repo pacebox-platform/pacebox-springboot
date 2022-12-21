@@ -3,7 +3,7 @@ package tech.mhuang.pacebox.springboot.protocol;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonInclude.Include;
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -31,21 +31,21 @@ public class Result<T> {
     public static final String TOKEN_IS_VALID_MSG = "非法访问,请重新登录";
     public static final String SERVICE_UNAVAILABLE_MSG = "服务不可用";
 
-    @ApiModelProperty(value = "返回状态")
+    @Schema(description  = "返回状态")
     private int code;
 
-    @ApiModelProperty(value = "提示出错的字段")
+    @Schema(description = "提示出错的字段")
     @JsonInclude(Include.NON_NULL)
     private String field;
 
-    @ApiModelProperty(value = "返回信息")
+    @Schema(description = "返回信息")
     private String message;
 
-    @ApiModelProperty(value = "返回的对象")
+    @Schema(description = "返回的对象")
     @JsonInclude(Include.NON_NULL)
     private T data;
 
-    @ApiModelProperty(value = "异常信息")
+    @Schema(description = "异常信息")
     @JsonInclude(Include.NON_NULL)
     private Object exceptionMsg;
 

@@ -9,8 +9,8 @@ import tech.mhuang.pacebox.core.util.CollectionUtil;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
-import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 
@@ -25,19 +25,18 @@ public class XMLUtil {
     public static Map doXmlParse(String strxml) throws JDOMException, IOException {
         strxml = strxml.replaceFirst("encoding=\".*\"", "encoding=\"UTF-8\"");
 
-        if (null == strxml || "".equals(strxml)) {
+        if ("".equals(strxml)) {
             return null;
         }
 
-        InputStream in = new ByteArrayInputStream(strxml.getBytes("UTF-8"));
+        InputStream in = new ByteArrayInputStream(strxml.getBytes(StandardCharsets.UTF_8));
         SAXBuilder builder = new SAXBuilder();
         Document doc = builder.build(in);
         Element root = doc.getRootElement();
         List list = root.getChildren();
         Map m = CollectionUtil.capacity(HashMap.class, list.size());
-        Iterator it = list.iterator();
-        while (it.hasNext()) {
-            Element e = (Element) it.next();
+        for (Object o : list) {
+            Element e = (Element) o;
             String k = e.getName();
             String v;
             List children = e.getChildren();
@@ -64,20 +63,19 @@ public class XMLUtil {
      */
     @SuppressWarnings({"rawtypes"})
     public static String getChildrenText(List children) {
-        StringBuffer sb = new StringBuffer();
+        StringBuilder sb = new StringBuilder();
         if (!children.isEmpty()) {
-            Iterator it = children.iterator();
-            while (it.hasNext()) {
-                Element e = (Element) it.next();
+            for (Object child : children) {
+                Element e = (Element) child;
                 String name = e.getName();
                 String value = e.getTextNormalize();
                 List list = e.getChildren();
-                sb.append("<" + name + ">");
+                sb.append("<").append(name).append(">");
                 if (!list.isEmpty()) {
                     sb.append(XMLUtil.getChildrenText(list));
                 }
                 sb.append(value);
-                sb.append("</" + name + ">");
+                sb.append("</").append(name).append(">");
             }
         }
 

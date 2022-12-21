@@ -2,8 +2,8 @@ package tech.mhuang.pacebox.springboot.core.validate;
 
 import tech.mhuang.pacebox.springboot.core.util.IdCardUtil;
 
-import javax.validation.ConstraintValidator;
-import javax.validation.ConstraintValidatorContext;
+import jakarta.validation.ConstraintValidator;
+import jakarta.validation.ConstraintValidatorContext;
 
 /**
  * 身份证检查

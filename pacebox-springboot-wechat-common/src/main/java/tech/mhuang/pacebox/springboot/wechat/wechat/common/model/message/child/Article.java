@@ -6,6 +6,7 @@ import lombok.Data;
 import lombok.EqualsAndHashCode;
 import tech.mhuang.pacebox.springboot.wechat.wechat.common.consts.WechatConsts;
 
+import java.io.Serial;
 import java.io.Serializable;
 
 
@@ -20,6 +21,7 @@ import java.io.Serializable;
 @XStreamAlias(WechatConsts.ITEM)
 public class Article extends BaseChildMessage implements Serializable {
 
+    @Serial
     private static final long serialVersionUID = 1L;
 
     @JSONField(name = WechatConsts.PICURL)

@@ -2,7 +2,7 @@ package tech.mhuang.pacebox.springboot.core.servlet;
 
 import org.springframework.web.util.ContentCachingResponseWrapper;
 
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpServletResponse;
 
 /**
  * 输出结果检测
@@ -12,7 +12,7 @@ import javax.servlet.http.HttpServletResponse;
  */
 public class WebResponseStreamHeader extends ContentCachingResponseWrapper implements HttpServletResponse {
 
-    private HttpServletResponse response;
+    private final HttpServletResponse response;
 
     /**
      * Constructs a response adaptor wrapping the given response.

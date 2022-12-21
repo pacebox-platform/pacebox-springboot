@@ -2,11 +2,11 @@ package tech.mhuang.pacebox.springboot.payment.wechat.util;
 
 import tech.mhuang.pacebox.core.util.CollectionUtil;
 
+import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.time.Instant;
 import java.util.Formatter;
 import java.util.HashMap;
-import java.util.Iterator;
 import java.util.Map;
 import java.util.Set;
 import java.util.SortedMap;
@@ -30,18 +30,17 @@ public class PayCommonUtil {
      */
     @SuppressWarnings({"rawtypes"})
     public static boolean isTenpaySign(String characterEncoding, SortedMap<Object, Object> packageParams, String apiKey) {
-        StringBuffer sb = new StringBuffer();
+        StringBuilder sb = new StringBuilder();
         Set es = packageParams.entrySet();
-        Iterator it = es.iterator();
-        while (it.hasNext()) {
-            Map.Entry entry = (Map.Entry) it.next();
+        for (Object e : es) {
+            Map.Entry entry = (Map.Entry) e;
             String k = (String) entry.getKey();
             String v = (String) entry.getValue();
             if (!"sign".equals(k) && null != v && !"".equals(v)) {
-                sb.append(k + "=" + v + "&");
+                sb.append(k).append("=").append(v).append("&");
             }
         }
-        sb.append("key=" + apiKey);
+        sb.append("key=").append(apiKey);
         //算出摘要  
         String mysign = MD5Util.md5Encode(sb.toString(), characterEncoding).toLowerCase();
         String tenpaySign = ((String) packageParams.get("sign")).toLowerCase();
@@ -69,30 +68,28 @@ public class PayCommonUtil {
      */
     @SuppressWarnings({"rawtypes"})
     public static String createSign(String characterEncoding, SortedMap<Object, Object> packageParams, String apiKey) {
-        StringBuffer sb = new StringBuffer();
+        StringBuilder sb = new StringBuilder();
         Set es = packageParams.entrySet();
-        Iterator it = es.iterator();
-        while (it.hasNext()) {
-            Map.Entry entry = (Map.Entry) it.next();
+        for (Object e : es) {
+            Map.Entry entry = (Map.Entry) e;
             String k = (String) entry.getKey();
             String v = (String) entry.getValue();
             if (null != v && !"".equals(v) && !"sign".equals(k) && !"key".equals(k)) {
-                sb.append(k + "=" + v + "&");
+                sb.append(k).append("=").append(v).append("&");
             }
         }
-        sb.append("key=" + apiKey);
-        String sign = MD5Util.md5Encode(sb.toString(), characterEncoding).toUpperCase();
-        return sign;
+        sb.append("key=").append(apiKey);
+        return MD5Util.md5Encode(sb.toString(), characterEncoding).toUpperCase();
     }
 
     public static Map<String, Object> sign(String jsapiTicket, String url) throws Exception {
         Map<String, Object> ret = CollectionUtil.capacity(HashMap.class, 6);
-        String nonceStr = createNoncestr(), timestamp = String.valueOf(Instant.now().getEpochSecond()), string1, signature = "";
+        String nonceStr = createNoncestr(), timestamp = String.valueOf(Instant.now().getEpochSecond()), string1, signature;
         //注意这里参数名必须全部小写，且必须有序
         string1 = "jsapi_ticket=" + jsapiTicket + "&noncestr=" + nonceStr + "&timestamp=" + timestamp + "&url=" + url;
         MessageDigest crypt = MessageDigest.getInstance("SHA-1");
         crypt.reset();
-        crypt.update(string1.getBytes("UTF-8"));
+        crypt.update(string1.getBytes(StandardCharsets.UTF_8));
         signature = byteToHex(crypt.digest());
 
         ret.put("url", url);
@@ -122,18 +119,17 @@ public class PayCommonUtil {
      */
     @SuppressWarnings({"rawtypes"})
     public static String getRequestXml(SortedMap<Object, Object> parameters) {
-        StringBuffer sb = new StringBuffer();
+        StringBuilder sb = new StringBuilder();
         sb.append("<xml>");
         Set es = parameters.entrySet();
-        Iterator it = es.iterator();
-        while (it.hasNext()) {
-            Map.Entry entry = (Map.Entry) it.next();
+        for (Object e : es) {
+            Map.Entry entry = (Map.Entry) e;
             String k = (String) entry.getKey();
             String v = (String) entry.getValue();
             if ("attach".equalsIgnoreCase(k) || "body".equalsIgnoreCase(k) || "sign".equalsIgnoreCase(k)) {
-                sb.append("<" + k + ">" + "<![CDATA[" + v + "]]></" + k + ">");
+                sb.append("<").append(k).append(">").append("<![CDATA[").append(v).append("]]></").append(k).append(">");
             } else {
-                sb.append("<" + k + ">" + v + "</" + k + ">");
+                sb.append("<").append(k).append(">").append(v).append("</").append(k).append(">");
             }
         }
         sb.append("</xml>");

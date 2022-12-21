@@ -22,7 +22,7 @@ import java.util.regex.Pattern;
 public class TraceOkHttpInterceptor implements Interceptor {
 
     private static final String COMPONENT_NAME = "okhttp";
-    private Tracer tracer;
+    private final Tracer tracer;
     private Pattern skipPattern;
 
     public TraceOkHttpInterceptor(Tracer tracer) {

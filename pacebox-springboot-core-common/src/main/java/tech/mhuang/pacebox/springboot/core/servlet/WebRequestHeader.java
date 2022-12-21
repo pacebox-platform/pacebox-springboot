@@ -1,13 +1,13 @@
 package tech.mhuang.pacebox.springboot.core.servlet;
 
-import javax.servlet.ServletException;
-import javax.servlet.http.Cookie;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletRequestWrapper;
-import javax.servlet.http.HttpServletResponse;
-import javax.servlet.http.HttpSession;
-import javax.servlet.http.HttpUpgradeHandler;
-import javax.servlet.http.Part;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.Cookie;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
+import jakarta.servlet.http.HttpUpgradeHandler;
+import jakarta.servlet.http.Part;
+import jakarta.servlet.http.HttpServletRequestWrapper;
 import java.io.IOException;
 import java.security.Principal;
 import java.util.Collection;
@@ -27,7 +27,7 @@ import java.util.Set;
 public class WebRequestHeader extends HttpServletRequestWrapper implements WebServletRequest {
 
     private final Map<String, String> customHeaders;
-    private HttpServletRequest request;
+    private final HttpServletRequest request;
 
     public WebRequestHeader(HttpServletRequest request) {
         super(request);

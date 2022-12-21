@@ -33,7 +33,7 @@ import java.lang.reflect.Method;
 @Order(100)
 public class RedisKafkaAspect {
 
-    private Logger logger = LoggerFactory.getLogger(getClass());
+    private final Logger logger = LoggerFactory.getLogger(getClass());
 
 
     private final String CONSUMER = "-consumer";

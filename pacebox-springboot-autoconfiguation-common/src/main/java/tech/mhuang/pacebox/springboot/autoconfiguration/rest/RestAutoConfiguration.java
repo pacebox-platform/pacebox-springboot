@@ -8,7 +8,6 @@ import org.springframework.cloud.client.loadbalancer.LoadBalanced;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.client.SimpleClientHttpRequestFactory;
-import org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor;
 import org.springframework.web.client.RestTemplate;
 import tech.mhuang.pacebox.springboot.autoconfiguration.ConfigConsts;
 import tech.mhuang.pacebox.springboot.core.rest.MicroRestTemplate;
@@ -38,10 +37,7 @@ public class RestAutoConfiguration {
         requestFactory.setConnectTimeout(properties.getConnectTimeOut());
         requestFactory.setChunkSize(properties.getChunkSize());
         requestFactory.setBufferRequestBody(properties.getBufferRequestBody());
-        ThreadPoolTaskExecutor executor = new ThreadPoolTaskExecutor();
-        executor.setMaxPoolSize(properties.getMaxPoolSize());
-        executor.initialize();
-        requestFactory.setTaskExecutor(executor);
+        requestFactory.setOutputStreaming(properties.getOutputStreaming());
         return requestFactory;
     }
 

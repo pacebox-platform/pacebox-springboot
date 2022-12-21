@@ -4,6 +4,7 @@ package tech.mhuang.pacebox.springboot.payment.wechat.util;
 import tech.mhuang.pacebox.core.util.StringUtil;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 
 /**
  * 处理类
@@ -104,9 +105,9 @@ public class BigDecimalUtil {
             big3 = big1.multiply(big2);
         } else if (type == BigDecimalType.DIVIDE) {
             if (Double.parseDouble(arg2) != 0) {
-                big3 = big1.divide(big2, 2, BigDecimal.ROUND_HALF_EVEN);
+                big3 = big1.divide(big2, 2, RoundingMode.HALF_EVEN);
             } else {
-                big3 = new BigDecimal(0.0);
+                big3 = new BigDecimal("0.0");
             }
         }
         return big3;
@@ -120,13 +121,13 @@ public class BigDecimalUtil {
      * @return String
      */
     public static String setScare(BigDecimal arg, int scare) {
-        BigDecimal bl = arg.setScale(scare, BigDecimal.ROUND_HALF_UP);
+        BigDecimal bl = arg.setScale(scare, RoundingMode.HALF_UP);
         return String.valueOf(bl.doubleValue());
     }
 
     public static double setDifScare(double arg) {
         BigDecimal bd = new BigDecimal(arg);
-        BigDecimal bl = bd.setScale(2, BigDecimal.ROUND_HALF_UP);
+        BigDecimal bl = bd.setScale(2, RoundingMode.HALF_UP);
         return Double.parseDouble(bl.toString());
     }
 
@@ -138,7 +139,7 @@ public class BigDecimalUtil {
      */
     public static String setDifScare(String arg) {
         BigDecimal bd = new BigDecimal(arg);
-        BigDecimal bl = bd.setScale(2, BigDecimal.ROUND_HALF_UP);
+        BigDecimal bl = bd.setScale(2, RoundingMode.HALF_UP);
         return bl.toString();
     }
 
@@ -151,7 +152,7 @@ public class BigDecimalUtil {
      */
     public static String setDifScare(String arg, int i) {
         BigDecimal bd = new BigDecimal(arg);
-        BigDecimal bl = bd.setScale(i, BigDecimal.ROUND_HALF_UP);
+        BigDecimal bl = bd.setScale(i, RoundingMode.HALF_UP);
         return bl.toString();
     }
 
@@ -162,10 +163,9 @@ public class BigDecimalUtil {
      * @return String
      */
     public static String setFenScare(BigDecimal arg) {
-        BigDecimal bl = arg.setScale(3, BigDecimal.ROUND_HALF_UP);
+        BigDecimal bl = arg.setScale(3, RoundingMode.HALF_UP);
         String scare = String.valueOf(mul(bl.toString(), "100").doubleValue());
-        String fenScare = scare + "%";
-        return fenScare;
+        return scare + "%";
     }
 
     /**

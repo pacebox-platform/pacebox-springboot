@@ -46,9 +46,9 @@ public class RestProperties {
      */
     private Proxy.Type proxyType = Proxy.Type.HTTP;
     /**
-     * max pool size
+     * output streaming
      */
-    private Integer maxPoolSize = 200;
+    private Boolean outputStreaming = false;
 
     /**
      * buffer req Body

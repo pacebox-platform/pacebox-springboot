@@ -19,7 +19,7 @@ public abstract class RequestModelBuilder<T> implements BaseBuilder<RequestModel
 
     private RequestModel<T> requestModel;
 
-    private AtomicBoolean building = new AtomicBoolean();
+    private final AtomicBoolean building = new AtomicBoolean();
 
     public RequestModelBuilder() {
         this.requestModel = new RequestModel<>();

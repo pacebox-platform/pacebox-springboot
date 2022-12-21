@@ -1,6 +1,6 @@
 package tech.mhuang.pacebox.springboot.protocol.data;
 
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 /**
@@ -12,12 +12,12 @@ import lombok.Data;
 @Data
 public class PageDTO {
 
-    @ApiModelProperty(value = "每页行数,默认10行")
+    @Schema(description = "每页行数,默认10行")
     Integer rows = 10;
 
-    @ApiModelProperty(value = "开始页数,默认从第一页开始")
+    @Schema(description = "开始页数,默认从第一页开始")
     Integer start = 1;
 
-    @ApiModelProperty(value = "最后id数")
+    @Schema(description = "最后id数")
     private String lastId;
 }

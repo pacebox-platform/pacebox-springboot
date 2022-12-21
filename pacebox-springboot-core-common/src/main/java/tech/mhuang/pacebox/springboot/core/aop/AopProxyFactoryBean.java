@@ -36,9 +36,8 @@ public class AopProxyFactoryBean {
         advisedSupport.setTarget(target);
 
         AopProxy aopProxy = aopProxyFactory.createAopProxy(advisedSupport);
-        T proxy = (T) aopProxy.getProxy();
 
-        return proxy;
+        return (T) aopProxy.getProxy();
 
     }
 

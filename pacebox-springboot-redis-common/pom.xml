@@ -6,7 +6,7 @@
     <parent>
         <groupId>tech.mhuang.pacebox</groupId>
         <artifactId>pacebox-springboot</artifactId>
-        <version>2021.0.5.0</version>
+        <version>2022.0.0.0</version>
     </parent>
     <artifactId>pacebox-springboot-redis-common</artifactId>
     <dependencies>

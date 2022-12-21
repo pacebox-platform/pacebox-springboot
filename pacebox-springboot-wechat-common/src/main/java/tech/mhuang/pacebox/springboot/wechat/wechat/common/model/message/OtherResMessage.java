@@ -7,6 +7,7 @@ import tech.mhuang.pacebox.springboot.wechat.wechat.common.model.message.child.B
 import tech.mhuang.pacebox.springboot.wechat.wechat.common.model.message.child.BaseOtherMessage;
 import tech.mhuang.pacebox.springboot.wechat.wechat.common.model.message.child.Music;
 
+import java.io.Serial;
 import java.io.Serializable;
 
 /**
@@ -19,6 +20,7 @@ import java.io.Serializable;
 @EqualsAndHashCode(callSuper = true)
 public class OtherResMessage<T> extends BaseMessage implements Serializable {
 
+    @Serial
     private static final long serialVersionUID = 1L;
 
     private T otherMessage;

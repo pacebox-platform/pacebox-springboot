@@ -7,6 +7,7 @@ import lombok.EqualsAndHashCode;
 import tech.mhuang.pacebox.springboot.wechat.wechat.common.consts.WechatConsts;
 import tech.mhuang.pacebox.springboot.wechat.wechat.common.model.message.child.Article;
 
+import java.io.Serial;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
@@ -21,12 +22,13 @@ import java.util.List;
 @EqualsAndHashCode(callSuper = true)
 public class ArticleResMessage extends BaseMessage implements Serializable {
 
+    @Serial
     private static final long serialVersionUID = 1L;
 
     private Integer articleCount = 0;
 
     @JSONField(serialize = false)
-    private List<Article> articles = new ArrayList<Article>();
+    private List<Article> articles = new ArrayList<>();
 
     @JSONField(name = WechatConsts.NEWS)
     @XStreamOmitField
@@ -60,6 +62,7 @@ public class ArticleResMessage extends BaseMessage implements Serializable {
     }
 
     @Data
+    static
     class ArticleList {
         private List<Article> articles = new ArrayList<>();
     }

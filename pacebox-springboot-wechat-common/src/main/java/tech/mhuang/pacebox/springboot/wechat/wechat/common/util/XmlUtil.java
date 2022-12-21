@@ -43,8 +43,8 @@ public class XmlUtil {
         List list = e.elements();
         Map map = CollectionUtil.capacity(HashMap.class, list.size());
         if (list.size() > 0) {
-            for (int i = 0; i < list.size(); i++) {
-                Element iter = (Element) list.get(i);
+            for (Object o : list) {
+                Element iter = (Element) o;
                 List mapList;
 
                 if (iter.elements().size() > 0) {

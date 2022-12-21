@@ -21,7 +21,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.SortedMap;
 import java.util.TreeMap;
-import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 /**
@@ -38,7 +37,7 @@ public class WechatPayServer {
      * 小程序、微信H5
      */
     private final static String JSAPI_MODE = "JSAPI";
-    private final static List<String> SUPPORT_MODE_LIST = Stream.of(APP_MODE, JSAPI_MODE).collect(Collectors.toList());
+    private final static List<String> SUPPORT_MODE_LIST = Stream.of(APP_MODE, JSAPI_MODE).toList();
 
     private final static String OK = "OK";
     /**
@@ -102,6 +101,7 @@ public class WechatPayServer {
                 .build();
         Response response = okHttpClient.newCall(request).execute();
         if (response.isSuccessful()) {
+            assert response.body() != null;
             return XMLUtil.doXmlParse(response.body().string());
         } else {
             throw new BusinessException(Result.SYS_FAILD, response.message());
@@ -173,11 +173,14 @@ public class WechatPayServer {
         Request request = new Request.Builder().url(WechatConfigUtil.UNIFIED_ORDER_URL)
                 .post(RequestBody.create(requestXml,OkHttpDataType.XML_DATA_TYPE))
                 .build();
-        Response response = okHttpClient.newCall(request).execute();
-        if (response.isSuccessful() || StringUtil.equals(response.message(), OK)) {
-            return XMLUtil.doXmlParse(response.body().string());
-        } else {
-            throw new BusinessException(500, response.message());
+        try(Response response = okHttpClient.newCall(request).execute()){
+            if (response.isSuccessful() || StringUtil.equals(response.message(), OK)) {
+                assert response.body() != null;
+                return XMLUtil.doXmlParse(response.body().string());
+            } else {
+                throw new BusinessException(500, response.message());
+            }
         }
+
     }
 }

@@ -102,8 +102,8 @@ public class DataUtil extends BeanUtils {
      * @throws IllegalAccessException 异常
      * @since 1.1.1
      */
-    private static <E> E copyToTarget(Object source, Class<E> destinationClass, String... ignore) throws InstantiationException, IllegalAccessException {
-        E e = destinationClass.newInstance();
+    private static <E> E copyToTarget(Object source, Class<E> destinationClass, String... ignore) throws InstantiationException, IllegalAccessException, NoSuchMethodException, InvocationTargetException {
+        E e = destinationClass.getDeclaredConstructor().newInstance();
         copyProperties(source, e, ignore);
         return e;
     }
@@ -191,7 +191,7 @@ public class DataUtil extends BeanUtils {
      */
     public static <E> E copyToKeyValue(List<?> sourceList, Class<E> destinationClass, String fieldKey, String fieldValue) {
         try {
-            E e = destinationClass.newInstance();
+            E e = destinationClass.getDeclaredConstructor().newInstance();
 
             if (CollectionUtil.isEmpty(sourceList)) {
                 return null;
@@ -219,7 +219,7 @@ public class DataUtil extends BeanUtils {
                                     PropertyDescriptor sourcePd = getPropertyDescriptor(source, fieldValue);
                                     if (sourcePd != null) {
                                         Method readValueMethod = sourcePd.getReadMethod();
-                                        if (readMethod != null && ClassUtils.isAssignable(writeMethod.getParameterTypes()[0], readValueMethod.getReturnType())) {
+                                        if (ClassUtils.isAssignable(writeMethod.getParameterTypes()[0], readValueMethod.getReturnType())) {
                                             try {
                                                 if (!Modifier.isPublic(readValueMethod.getDeclaringClass().getModifiers())) {
                                                     readValueMethod.setAccessible(true);

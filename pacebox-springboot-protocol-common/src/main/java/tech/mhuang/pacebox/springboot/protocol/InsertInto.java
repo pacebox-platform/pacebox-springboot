@@ -2,6 +2,7 @@ package tech.mhuang.pacebox.springboot.protocol;
 
 import lombok.Data;
 
+import java.io.Serial;
 import java.io.Serializable;
 import java.util.Date;
 
@@ -14,6 +15,7 @@ import java.util.Date;
 @Data
 public class InsertInto<Id> implements Serializable {
 
+    @Serial
     private static final long serialVersionUID = 1L;
 
     public static final String ADD = "1";

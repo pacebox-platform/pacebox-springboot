@@ -4,6 +4,7 @@ import com.alibaba.fastjson2.annotation.JSONField;
 import lombok.Data;
 import tech.mhuang.pacebox.springboot.wechat.wechat.common.consts.WechatConsts;
 
+import java.io.Serial;
 import java.io.Serializable;
 import java.util.LinkedList;
 import java.util.List;
@@ -17,6 +18,7 @@ import java.util.List;
 @Data
 public class Menu implements Serializable {
 
+    @Serial
     private static final long serialVersionUID = 1L;
 
     @JSONField(name = WechatConsts.BUTTON)

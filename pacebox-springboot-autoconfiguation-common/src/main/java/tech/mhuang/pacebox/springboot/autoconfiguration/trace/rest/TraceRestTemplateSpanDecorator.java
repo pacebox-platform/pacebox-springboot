@@ -37,7 +37,7 @@ public class TraceRestTemplateSpanDecorator implements RestTemplateSpanDecorator
     @Override
     public void onResponse(HttpRequest httpRequest, ClientHttpResponse response, Span span) {
         try {
-            Tags.HTTP_STATUS.set(span, response.getRawStatusCode());
+            Tags.HTTP_STATUS.set(span, response.getStatusCode().value());
             String content = IOUtil.toString(response.getBody());
             span.setTag("response", content);
         } catch (IOException e) {

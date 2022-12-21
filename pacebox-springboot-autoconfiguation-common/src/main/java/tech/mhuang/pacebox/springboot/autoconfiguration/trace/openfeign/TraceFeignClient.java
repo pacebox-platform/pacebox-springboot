@@ -14,7 +14,7 @@ import java.io.IOException;
  */
 public class TraceFeignClient implements Client {
 
-    private Client delegate;
+    private final Client delegate;
 
     public TraceFeignClient(Client delegate) {
         this.delegate = delegate;

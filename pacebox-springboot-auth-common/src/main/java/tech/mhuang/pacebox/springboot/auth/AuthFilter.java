@@ -2,6 +2,14 @@ package tech.mhuang.pacebox.springboot.auth;
 
 import com.alibaba.fastjson2.JSON;
 import io.jsonwebtoken.ExpiredJwtException;
+import jakarta.servlet.Filter;
+import jakarta.servlet.FilterChain;
+import jakarta.servlet.FilterConfig;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.ServletRequest;
+import jakarta.servlet.ServletResponse;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import lombok.Getter;
 import lombok.Setter;
 import org.slf4j.Logger;
@@ -20,14 +28,7 @@ import tech.mhuang.pacebox.springboot.core.spring.util.IpUtil;
 import tech.mhuang.pacebox.springboot.protocol.GlobalHeader;
 import tech.mhuang.pacebox.springboot.protocol.Result;
 
-import javax.servlet.Filter;
-import javax.servlet.FilterChain;
-import javax.servlet.FilterConfig;
-import javax.servlet.ServletException;
-import javax.servlet.ServletRequest;
-import javax.servlet.ServletResponse;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+
 import java.io.IOException;
 import java.util.Enumeration;
 import java.util.Map;
@@ -40,7 +41,7 @@ import java.util.Map;
  */
 public class AuthFilter implements Filter {
 
-    private Logger logger = LoggerFactory.getLogger(getClass());
+    private final Logger logger = LoggerFactory.getLogger(getClass());
 
     @Setter
     @Getter
@@ -58,7 +59,6 @@ public class AuthFilter implements Filter {
         if (req instanceof HttpServletRequest) {
             try {
                 WebServletRequest request = (WebServletRequest) req;
-                ServletResponse httpResponse = response;
                 logger.debug("请求的URL:{},请求类型:{}", request.getRequestURL().toString(), request.getMethod());
                 GlobalHeader globalHeader = new GlobalHeader();
                 globalHeader.setIp(IpUtil.getIp(request));
@@ -79,7 +79,7 @@ public class AuthFilter implements Filter {
                 if (StringUtil.isEmpty(authType)) {
                     authType = defaultAuthTypeValue;
                     if (StringUtil.isEmpty(authType)) {
-                        chain.doFilter(request, httpResponse);
+                        chain.doFilter(request, response);
                         return;
                     }
                 }

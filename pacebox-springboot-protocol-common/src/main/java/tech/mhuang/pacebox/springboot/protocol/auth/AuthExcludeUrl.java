@@ -2,6 +2,7 @@ package tech.mhuang.pacebox.springboot.protocol.auth;
 
 import lombok.Data;
 
+import java.io.Serial;
 import java.io.Serializable;
 
 /**
@@ -12,6 +13,7 @@ import java.io.Serializable;
  */
 @Data
 public class AuthExcludeUrl implements Serializable {
+    @Serial
     private static final long serialVersionUID = 1L;
 
     /**

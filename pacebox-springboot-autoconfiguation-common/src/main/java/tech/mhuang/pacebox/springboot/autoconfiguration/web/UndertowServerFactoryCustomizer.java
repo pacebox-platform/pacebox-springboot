@@ -18,7 +18,7 @@ import java.io.IOException;
  * <p>
  * 解决启动时警告： Buffer pool was not set on WebSocketDeploymentInfo, the default pool will be used
  * <p>
- * https://docs.spring.io/spring-boot/docs/current/reference/htmlsingle/#boot-features-programmatic-embedded-container-customization
+ * <a href="https://docs.spring.io/spring-boot/docs/current/reference/htmlsingle/#boot-features-programmatic-embedded-container-customization">...</a>
  *
  * @author mhuang
  * @since 2021.0.5.0

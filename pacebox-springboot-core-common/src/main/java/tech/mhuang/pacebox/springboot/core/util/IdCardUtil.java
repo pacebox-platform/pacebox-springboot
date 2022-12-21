@@ -28,7 +28,7 @@ public class IdCardUtil {
      *     91 : 国外
      * </pre>
      */
-    private static String[] cityCode = {"11", "12", "13", "14", "15", "21",
+    private static final String[] cityCode = {"11", "12", "13", "14", "15", "21",
             "22", "23", "31", "32", "33", "34", "35", "36", "37", "41", "42",
             "43", "44", "45", "46", "50", "51", "52", "53", "54", "61", "62",
             "63", "64", "65", "71", "81", "82", "91"};
@@ -36,7 +36,7 @@ public class IdCardUtil {
     /**
      * 每位加权因子
      */
-    private static int[] power = {7, 9, 10, 5, 8, 4, 2, 1, 6, 3, 7, 9, 10, 5,
+    private static final int[] power = {7, 9, 10, 5, 8, 4, 2, 1, 6, 3, 7, 9, 10, 5,
             8, 4, 2};
 
     /**
@@ -109,13 +109,13 @@ public class IdCardUtil {
         String idcard17 = idcard.substring(0, 17);
 
         // 前17位全部为数字
-        if (!isDigital(idcard17)) {
+        if (isDigital(idcard17)) {
             return false;
         }
 
         String provinceid = idcard.substring(0, 2);
         // 校验省份
-        if (!checkProvinceid(provinceid)) {
+        if (checkProvinceid(provinceid)) {
             return false;
         }
 
@@ -136,9 +136,7 @@ public class IdCardUtil {
 
         int[] bit = converCharToInt(c);
 
-        int sum17 = 0;
-
-        sum17 = getPowerSum(bit);
+        int sum17 = getPowerSum(bit);
 
         // 将和值与11取模得到余数进行校验码判断
         String checkCode = getCheckCodeBySum(sum17);
@@ -146,10 +144,7 @@ public class IdCardUtil {
             return false;
         }
         // 将身份证的第18位与算出来的校码进行匹配，不相等就为假
-        if (!idcard18Code.equalsIgnoreCase(checkCode)) {
-            return false;
-        }
-        return true;
+        return idcard18Code.equalsIgnoreCase(checkCode);
     }
 
     /**
@@ -173,13 +168,13 @@ public class IdCardUtil {
         }
 
         // 15全部为数字
-        if (!isDigital(idcard)) {
+        if (isDigital(idcard)) {
             return false;
         }
 
         String provinceid = idcard.substring(0, 2);
         // 校验省份
-        if (!checkProvinceid(provinceid)) {
+        if (checkProvinceid(provinceid)) {
             return false;
         }
 
@@ -213,18 +208,18 @@ public class IdCardUtil {
         }
 
         // 15全部为数字
-        if (!isDigital(idcard)) {
+        if (isDigital(idcard)) {
             return null;
         }
 
         String provinceid = idcard.substring(0, 2);
         // 校验省份
-        if (!checkProvinceid(provinceid)) {
+        if (checkProvinceid(provinceid)) {
             return null;
         }
 
         String birthday = idcard.substring(6, 12);
-        String year = "";
+        String year;
         try {
             LocalDate localDateTime = LocalDate.parse(birthday, DateTimeFormatter.ofPattern("yyMMdd"));
             year = Converter.str(localDateTime.getYear());
@@ -234,16 +229,14 @@ public class IdCardUtil {
         String idcard17 = idcard.substring(0, 6) + year + idcard.substring(8);
 
         char[] c = idcard17.toCharArray();
-        String checkCode = "";
 
         // 将字符数组转为整型数组
         int[] bit = converCharToInt(c);
 
-        int sum17 = 0;
-        sum17 = getPowerSum(bit);
+        int sum17 = getPowerSum(bit);
 
         // 获取和值与11取模得到余数进行校验码
-        checkCode = getCheckCodeBySum(sum17);
+        String checkCode = getCheckCodeBySum(sum17);
 
         // 获取不到校验位
         if (null == checkCode) {
@@ -263,10 +256,10 @@ public class IdCardUtil {
     private static boolean checkProvinceid(String provinceid) {
         for (String id : cityCode) {
             if (id.equals(provinceid)) {
-                return true;
+                return false;
             }
         }
-        return false;
+        return true;
     }
 
     /**
@@ -276,7 +269,7 @@ public class IdCardUtil {
      * @return
      */
     private static boolean isDigital(String str) {
-        return str.matches("^[0-9]*$");
+        return !str.matches("^[0-9]*$");
     }
 
     /**
@@ -312,40 +305,19 @@ public class IdCardUtil {
     private static String getCheckCodeBySum(int sum17) {
         String checkCode = null;
         switch (sum17 % 11) {
-            case 10:
-                checkCode = "2";
-                break;
-            case 9:
-                checkCode = "3";
-                break;
-            case 8:
-                checkCode = "4";
-                break;
-            case 7:
-                checkCode = "5";
-                break;
-            case 6:
-                checkCode = "6";
-                break;
-            case 5:
-                checkCode = "7";
-                break;
-            case 4:
-                checkCode = "8";
-                break;
-            case 3:
-                checkCode = "9";
-                break;
-            case 2:
-                checkCode = "x";
-                break;
-            case 1:
-                checkCode = "0";
-                break;
-            case 0:
-                checkCode = "1";
-                break;
-            default:
+            case 10 -> checkCode = "2";
+            case 9 -> checkCode = "3";
+            case 8 -> checkCode = "4";
+            case 7 -> checkCode = "5";
+            case 6 -> checkCode = "6";
+            case 5 -> checkCode = "7";
+            case 4 -> checkCode = "8";
+            case 3 -> checkCode = "9";
+            case 2 -> checkCode = "x";
+            case 1 -> checkCode = "0";
+            case 0 -> checkCode = "1";
+            default -> {
+            }
         }
         return checkCode;
     }

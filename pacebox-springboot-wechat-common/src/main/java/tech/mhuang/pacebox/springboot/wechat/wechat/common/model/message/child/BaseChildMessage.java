@@ -3,6 +3,7 @@ package tech.mhuang.pacebox.springboot.wechat.wechat.common.model.message.child;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
+import java.io.Serial;
 import java.io.Serializable;
 
 /**
@@ -15,6 +16,7 @@ import java.io.Serializable;
 @EqualsAndHashCode(callSuper = true)
 public class BaseChildMessage extends BaseOtherMessage implements Serializable {
 
+    @Serial
     private static final long serialVersionUID = 1L;
 
     private String title;

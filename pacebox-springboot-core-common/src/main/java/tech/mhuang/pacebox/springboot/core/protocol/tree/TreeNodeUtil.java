@@ -40,15 +40,12 @@ public class TreeNodeUtil {
         if (CollectionUtil.isEmpty(nodeList)) {
             return null;
         }
-        List<T> childrenList = nodeList.stream()
+        //封装应答
+        return nodeList.stream()
                 //过滤掉id是父级
                 .filter(node -> StringUtil.equals(id, node.getParentId()))
                 //然后获取对应的节点数据
-                .map(node -> assembleTreeChildren(node, nodeList))
-                //封装应答
-                .collect(Collectors.toList());
-        childrenList.sort(Comparator.comparing(BaseTreeNode::getSorted));
-        return childrenList;
+                .map(node -> assembleTreeChildren(node, nodeList)).sorted(Comparator.comparing(BaseTreeNode::getSorted)).collect(Collectors.toList());
     }
 
     /**
@@ -67,8 +64,7 @@ public class TreeNodeUtil {
                 //找到符合他的下级节点
                 .filter(children -> StringUtil.equals(node.getId(), children.getParentId()))
                 //在循环遍历下级的children
-                .map(children -> assembleTreeChildren(children, nodeList)).collect(Collectors.toList());
-        childrenList.sort(Comparator.comparing(BaseTreeNode::getSorted));
+                .map(children -> assembleTreeChildren(children, nodeList)).sorted(Comparator.comparing(BaseTreeNode::getSorted)).collect(Collectors.toList());
         //放入到children中
         node.setChildren(childrenList);
         return node;

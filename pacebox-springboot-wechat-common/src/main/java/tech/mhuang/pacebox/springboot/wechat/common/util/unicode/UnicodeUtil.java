@@ -18,14 +18,12 @@ public class UnicodeUtil {
      */
     public static String string2Unicode(String string) {
         try {
-            StringBuffer out = new StringBuffer("");
+            StringBuilder out = new StringBuilder();
             byte[] bytes = string.getBytes("unicode");
             for (int i = 2; i < bytes.length - 1; i += 2) {
                 out.append("\\u");
                 String str = Integer.toHexString(bytes[i + 1] & 0xff);
-                for (int j = str.length(); j < 2; j++) {
-                    out.append("0");
-                }
+                out.append("0".repeat(2 - str.length()));
                 String str1 = Integer.toHexString(bytes[i] & 0xff);
 
                 out.append(str);

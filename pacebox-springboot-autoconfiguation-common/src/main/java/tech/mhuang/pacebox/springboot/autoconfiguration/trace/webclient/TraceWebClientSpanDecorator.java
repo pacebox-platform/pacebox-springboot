@@ -36,7 +36,7 @@ public class TraceWebClientSpanDecorator implements WebClientSpanDecorator {
 
     @Override
     public void onResponse(final ClientRequest clientRequest, final ClientResponse clientResponse, final Span span) {
-        Tags.HTTP_STATUS.set(span, clientResponse.rawStatusCode());
+        Tags.HTTP_STATUS.set(span, clientResponse.statusCode().value());
         //TODO 加入应答数据埋点
     }
 

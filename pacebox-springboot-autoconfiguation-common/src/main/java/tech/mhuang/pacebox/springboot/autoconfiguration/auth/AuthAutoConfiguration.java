@@ -28,7 +28,7 @@ import tech.mhuang.pacebox.springboot.autoconfiguration.ConfigConsts;
 @Slf4j
 public class AuthAutoConfiguration {
 
-    private AuthProperties properties;
+    private final AuthProperties properties;
 
     public AuthAutoConfiguration(AuthProperties properties) {
         CheckAssert.check(properties, "not found auth properties");

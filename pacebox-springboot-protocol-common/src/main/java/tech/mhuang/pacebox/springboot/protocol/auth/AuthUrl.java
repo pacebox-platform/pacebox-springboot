@@ -2,6 +2,7 @@ package tech.mhuang.pacebox.springboot.protocol.auth;
 
 import lombok.Data;
 
+import java.io.Serial;
 import java.io.Serializable;
 
 /**
@@ -13,6 +14,7 @@ import java.io.Serializable;
 @Data
 public class AuthUrl implements Serializable {
 
+    @Serial
     private static final long serialVersionUID = 1L;
     /**
      * 可访问地址

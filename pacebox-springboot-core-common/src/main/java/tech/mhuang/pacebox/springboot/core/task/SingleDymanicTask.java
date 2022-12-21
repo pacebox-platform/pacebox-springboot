@@ -9,6 +9,8 @@ import org.springframework.scheduling.support.PeriodicTrigger;
 import tech.mhuang.pacebox.core.date.DateTimeUtil;
 import tech.mhuang.pacebox.core.timer.SystemClock;
 
+import java.time.Duration;
+import java.time.Instant;
 import java.time.LocalDateTime;
 import java.util.Date;
 import java.util.Map;
@@ -25,9 +27,9 @@ public class SingleDymanicTask implements ISingleDymanicTask {
 
     private ThreadPoolTaskScheduler threadPoolTaskScheduler;
 
-    private Map<String, SingleInterjob> interJobMap = new ConcurrentHashMap<>();
+    private final Map<String, SingleInterjob> interJobMap = new ConcurrentHashMap<>();
 
-    private Logger logger = LoggerFactory.getLogger(getClass());
+    private final Logger logger = LoggerFactory.getLogger(getClass());
 
 
     @Override
@@ -38,10 +40,10 @@ public class SingleDymanicTask implements ISingleDymanicTask {
     @Override
     public Boolean startJobOnly(String jobName, Runnable run, Date date) {
         logger.debug("正在启动定时任务:{}，时间是:{}", jobName, date);
-        Boolean result = false;
+        boolean result = false;
         if (!interJobMap.containsKey(jobName)) {
             logger.debug("执行定时任务:{}，表达式时间是:{}", jobName, date);
-            ScheduledFuture<?> future = threadPoolTaskScheduler.schedule(run, date);
+            ScheduledFuture<?> future = threadPoolTaskScheduler.schedule(run, date.toInstant());
             interJobMap.put(jobName, new SingleInterjob(future, run, null, null));
             result = true;
         }
@@ -58,7 +60,7 @@ public class SingleDymanicTask implements ISingleDymanicTask {
 
     @Override
     public Boolean startJobOnly(String jobName, Runnable run, Long peroid) {
-        Long currentTime = SystemClock.now();
+        long currentTime = SystemClock.now();
         currentTime = currentTime + peroid;
         Date date = new Date(currentTime);
         return startJobOnly(jobName, run, date);
@@ -67,7 +69,7 @@ public class SingleDymanicTask implements ISingleDymanicTask {
     @Override
     public Boolean startJob(String jobName, Runnable run, String conn, Boolean real) {
         logger.debug("正在启动定时任务:{}，表达式时间是:{}", jobName, conn);
-        Boolean result = false;
+        boolean result = false;
         if (!interJobMap.containsKey(jobName)) {
             logger.debug("执行定时任务:{}，表达式时间是:{}", jobName, conn);
             ScheduledFuture<?> future = threadPoolTaskScheduler.schedule(run, (triggerContext) -> {
@@ -76,13 +78,14 @@ public class SingleDymanicTask implements ISingleDymanicTask {
                 if (interJob != null) {
                     nextCron = interJob.getCron();
                 }
-                Date nextTime;
-                if (triggerContext.lastCompletionTime() == null && !real) {
+                Instant nextTime;
+                if (triggerContext.lastCompletion() == null && !real) {
                     CronExpression expression = CronExpression.parse(nextCron);
                     LocalDateTime date = expression.next(LocalDateTime.now());
-                    nextTime = DateTimeUtil.localDateTimeToDate(date);
+                    assert date != null;
+                    nextTime = DateTimeUtil.localDateTimeToInstant(date);
                 } else {
-                    nextTime = new CronTrigger(nextCron).nextExecutionTime(triggerContext);
+                    nextTime = new CronTrigger(nextCron).nextExecution(triggerContext);
                 }
 
                 logger.debug("任务名称:{},下次执行定时任务时间:{}", jobName, nextTime);
@@ -98,7 +101,7 @@ public class SingleDymanicTask implements ISingleDymanicTask {
     @Override
     public Boolean startJob(String jobName, Runnable run, Long period, Boolean real) {
         logger.debug("正在启动定时任务:{}，下次执行的秒数是:{}", jobName, period);
-        Boolean result = false;
+        boolean result = false;
         if (!interJobMap.containsKey(jobName)) {
             logger.debug("执行定时任务:{}，下次执行的秒数是:{}", jobName, period);
 
@@ -108,11 +111,11 @@ public class SingleDymanicTask implements ISingleDymanicTask {
                 if (interJob != null) {
                     nexPeriod = interJob.getPeriod();
                 }
-                Date nextTime;
-                if (triggerContext.lastCompletionTime() == null && !real) {
-                    nextTime = new Date(SystemClock.now() + nexPeriod);
+                Instant nextTime;
+                if (triggerContext.lastCompletion() == null && !real) {
+                    nextTime = DateTimeUtil.dateToInstant(new Date(SystemClock.now() + nexPeriod));
                 } else {
-                    nextTime = new PeriodicTrigger(nexPeriod).nextExecutionTime(triggerContext);
+                    nextTime = new PeriodicTrigger(Duration.ofMillis(nexPeriod)).nextExecution(triggerContext);
                 }
                 logger.debug("任务名称:{},下次执行定时任务时间:{}", jobName, nextTime);
                 return nextTime;
@@ -133,7 +136,7 @@ public class SingleDymanicTask implements ISingleDymanicTask {
     @Override
     public Boolean stopJob(String jobName) {
         logger.debug("正在停止定时任务:{}", jobName);
-        Boolean result = false;
+        boolean result = false;
         if (interJobMap.containsKey(jobName)) {
             logger.debug("正在执行停止定时任务:{}", jobName);
             SingleInterjob job = interJobMap.remove(jobName);
@@ -148,7 +151,7 @@ public class SingleDymanicTask implements ISingleDymanicTask {
     @Override
     public Boolean updateCronLazy(String jobName, String cron) {
         logger.debug("正在执行修改任务时间,定时任务:{}，表达式时间是:{}", jobName, cron);
-        Boolean result = false;
+        boolean result = false;
         if (interJobMap.containsKey(jobName)) {
             SingleInterjob interJob = interJobMap.get(jobName);
             logger.debug("找到任务：{}，执行时间覆盖覆盖，旧的时间为：{}", jobName, interJob.getCron());
@@ -164,7 +167,7 @@ public class SingleDymanicTask implements ISingleDymanicTask {
     @Override
     public Boolean updateSecordsLazy(String jobName, Long period) {
         logger.debug("正在执行修改任务时间,定时任务:{}，下次执行的秒数是:{}", jobName, period);
-        Boolean result = false;
+        boolean result = false;
         if (interJobMap.containsKey(jobName)) {
             SingleInterjob interJob = interJobMap.get(jobName);
             logger.debug("找到任务：{}，执行时间覆盖覆盖，旧的时间为：{}", jobName, interJob.getPeriod());

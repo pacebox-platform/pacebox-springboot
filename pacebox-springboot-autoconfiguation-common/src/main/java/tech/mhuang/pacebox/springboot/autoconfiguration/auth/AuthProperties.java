@@ -7,7 +7,6 @@ import tech.mhuang.pacebox.springboot.autoconfiguration.ConfigConsts;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 /**
@@ -49,7 +48,7 @@ public class AuthProperties {
     /**
      * filter include url
      */
-    private List<String> filterIncludeUrl = Stream.of("/*").collect(Collectors.toList());
+    private List<String> filterIncludeUrl = Stream.of("/*").toList();
 
     /**
      * filter default authType
@@ -59,5 +58,5 @@ public class AuthProperties {
     /**
      * security include url
      */
-    private List<String> securityIncludeUrl = Stream.of("/monitor/**").collect(Collectors.toList());
+    private List<String> securityIncludeUrl = Stream.of("/monitor/**").toList();
 }

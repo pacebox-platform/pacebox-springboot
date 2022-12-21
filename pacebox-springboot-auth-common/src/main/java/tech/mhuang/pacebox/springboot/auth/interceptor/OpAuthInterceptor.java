@@ -1,6 +1,8 @@
 package tech.mhuang.pacebox.springboot.auth.interceptor;
 
 import com.alibaba.fastjson2.JSON;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import lombok.Setter;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.servlet.HandlerInterceptor;
@@ -17,9 +19,8 @@ import tech.mhuang.pacebox.springboot.protocol.auth.AuthExcludeUrl;
 import tech.mhuang.pacebox.springboot.protocol.auth.AuthUrl;
 import tech.mhuang.pacebox.springboot.redis.commands.IRedisExtCommands;
 
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
 import java.util.List;
+import java.util.Objects;
 
 /**
  * 拦截器
@@ -89,9 +90,7 @@ public class OpAuthInterceptor implements HandlerInterceptor {
         IRedisExtCommands repository = SpringContextHolder.getBean(IRedisExtCommands.class);
         boolean filterFlag = false;
         log.debug("开始检查请求的URI:{}是否不需要登录", uri);
-        if (repository != null) {
-            filterFlag = isFilterFlag(uri, repository, filterFlag, AuthConstant.NOT_LOGIN_VIST_URLS_CACHEKEY);
-        }
+        filterFlag = isFilterFlag(uri, repository, false, AuthConstant.NOT_LOGIN_VIST_URLS_CACHEKEY);
         return filterFlag;
     }
 
@@ -100,9 +99,9 @@ public class OpAuthInterceptor implements HandlerInterceptor {
                 repository.hgetList(redisDataBase, AuthConstant.AUTH_DICT_KEY, cacheExcludeKey, AuthExcludeUrl.class);
         if (CollectionUtil.isNotEmpty(vos)) {
             filterFlag =
-                    vos.parallelStream().filter(vo ->
+                    vos.parallelStream().anyMatch(vo ->
                             (StringUtil.isNotBlank(vo.getUrl())
-                                    && (uri.startsWith(vo.getUrl()) || "*".equals(vo.getUrl())))).findFirst().isPresent();
+                                    && (uri.startsWith(vo.getUrl()) || "*".equals(vo.getUrl()))));
         }
         return filterFlag;
     }
@@ -127,7 +126,7 @@ public class OpAuthInterceptor implements HandlerInterceptor {
             response.setStatus(403);
             response.getWriter().write(JSON.toJSONString(result));
             response.getWriter().flush();
-        } catch (Exception e) {
+        } catch (Exception ignored) {
         }
     }
 
@@ -144,15 +143,13 @@ public class OpAuthInterceptor implements HandlerInterceptor {
         //检查路径权限
         IRedisExtCommands repository = SpringContextHolder.getBean(IRedisExtCommands.class);
         boolean filterFlag = false;
-        if (repository != null) {
-            String cacheExcludeKey = AuthConstant.EXCLUDE_VIST_URLS_CACHEKEY;
-            filterFlag = isFilterFlag(url, repository, filterFlag, cacheExcludeKey);
-            if (!filterFlag) {
-                String cacheKey = AuthConstant.USER_VIST_URL_CACHEKEY;
-                AuthUrl authUrl = repository.hget(redisDataBase, cacheKey, userId.concat("-").concat(url), AuthUrl.class);
-                if (authUrl != null) {
-                    filterFlag = true;
-                }
+        String cacheExcludeKey = AuthConstant.EXCLUDE_VIST_URLS_CACHEKEY;
+        filterFlag = isFilterFlag(url, repository, false, cacheExcludeKey);
+        if (!filterFlag) {
+            String cacheKey = AuthConstant.USER_VIST_URL_CACHEKEY;
+            AuthUrl authUrl = repository.hget(redisDataBase, cacheKey, userId.concat("-").concat(url), AuthUrl.class);
+            if (authUrl != null) {
+                filterFlag = true;
             }
         }
         return filterFlag;
@@ -182,7 +179,7 @@ public class OpAuthInterceptor implements HandlerInterceptor {
         }
 
         int startIndex = StringUtil.equals(request.getContextPath(), "") ? 0 : request.getContextPath().length();
-        int endIndex = request.getPathInfo() == null ? requestUri.length() : requestUri.lastIndexOf(request.getPathInfo());
+        int endIndex = request.getPathInfo() == null ? Objects.requireNonNull(requestUri).length() : Objects.requireNonNull(requestUri).lastIndexOf(request.getPathInfo());
 
         if (startIndex > endIndex) {
             // this should not happen

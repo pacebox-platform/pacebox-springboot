@@ -23,13 +23,11 @@ import tech.mhuang.pacebox.springboot.autoconfiguration.exception.ExceptionAutoC
 import tech.mhuang.pacebox.springboot.autoconfiguration.jackson.InterJacksonAutoConfiguration;
 import tech.mhuang.pacebox.springboot.autoconfiguration.jwt.JwtAutoConfiguration;
 import tech.mhuang.pacebox.springboot.autoconfiguration.kafka.KafkaAutoConfiguration;
-import tech.mhuang.pacebox.springboot.autoconfiguration.kaptcha.KaptchaAutoConfiguration;
 import tech.mhuang.pacebox.springboot.autoconfiguration.oss.OssAutoConfiguration;
 import tech.mhuang.pacebox.springboot.autoconfiguration.permission.PermissionAutoConfiguration;
 import tech.mhuang.pacebox.springboot.autoconfiguration.redis.RedisExtAutoConfiguration;
 import tech.mhuang.pacebox.springboot.autoconfiguration.rest.RestAutoConfiguration;
 import tech.mhuang.pacebox.springboot.autoconfiguration.sms.SmsAutoConfiguration;
-import tech.mhuang.pacebox.springboot.autoconfiguration.swagger.GatewaySwaggerAutoConfiguration;
 import tech.mhuang.pacebox.springboot.autoconfiguration.swagger.SwaggerAutoConfiguration;
 import tech.mhuang.pacebox.springboot.autoconfiguration.task.TaskAutoConfiguration;
 import tech.mhuang.pacebox.springboot.autoconfiguration.trace.TraceAutoConfiguration;
@@ -53,10 +51,10 @@ import tech.mhuang.pacebox.springboot.core.spring.start.SpringContextHolder;
         AuthAutoConfiguration.class,
         TaskAutoConfiguration.class,
         InterJacksonAutoConfiguration.class, JwtAutoConfiguration.class,
-        ESAutoConfiguration.class, GatewaySwaggerAutoConfiguration.class,
+        ESAutoConfiguration.class,
         KafkaAutoConfiguration.class, TraceAutoConfiguration.class,
         SmsAutoConfiguration.class, OssAutoConfiguration.class,
-        KaptchaAutoConfiguration.class, ValidationAutoConfiguration.class,
+        ValidationAutoConfiguration.class,
         ExceptionAutoConfiguration.class, WechatAutoConfiguration.class,
         PermissionAutoConfiguration.class,
 })

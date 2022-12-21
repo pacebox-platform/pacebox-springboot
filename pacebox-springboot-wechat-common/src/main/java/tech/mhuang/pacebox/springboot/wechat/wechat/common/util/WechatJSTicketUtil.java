@@ -33,9 +33,7 @@ public class WechatJSTicketUtil {
                 "&url=" + url;
         try {
             signature = CryptoUtil.encrypt(string1, "SHA-1");
-        } catch (NoSuchAlgorithmException e) {
-            e.printStackTrace();
-        } catch (UnsupportedEncodingException e) {
+        } catch (NoSuchAlgorithmException | UnsupportedEncodingException e) {
             e.printStackTrace();
         }
 

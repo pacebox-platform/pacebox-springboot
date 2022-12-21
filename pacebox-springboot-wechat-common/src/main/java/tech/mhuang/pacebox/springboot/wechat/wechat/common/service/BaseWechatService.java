@@ -31,14 +31,12 @@ public abstract class BaseWechatService extends BaseWechatEventService {
      */
     public String manager(Map<String, String> wechatParamsMap) throws Exception {
         String msgType = wechatParamsMap.get("MsgType");
-        switch (msgType) {
-            //事件推送
-            case "event":
-                return event(wechatParamsMap);
+        //事件推送
+        if (msgType.equals("event")) {
+            return event(wechatParamsMap);
             //非事件
-            default:
-                return other(wechatParamsMap);
         }
+        return other(wechatParamsMap);
     }
 
     private String event(Map<String, String> map) {
@@ -48,25 +46,31 @@ public abstract class BaseWechatService extends BaseWechatEventService {
                 eventKey = map.get("EventKey");
         switch (eventType) {
             //订阅
-            case "subscribe":
+            case "subscribe" -> {
                 if (StringUtil.isEmpty(eventKey)) {
                     return subscribe(openId, appId);
                 } else {
                     return subscribe(openId, appId, eventKey);
                 }
+            }
             //取消订阅
-            case "unsubscribe":
+            case "unsubscribe" -> {
                 return unSubscribe(openId, appId);
+            }
             //点击菜单拉取消息时的事件推送
-            case "CLICK":
+            case "CLICK" -> {
                 return click(openId, appId, eventKey);
+            }
             //用户点击view页面
-            case "VIEW":
+            case "VIEW" -> {
                 return view(openId, appId, eventKey);
-            case "SCAN":
+            }
+            case "SCAN" -> {
                 return scan(openId, appId, eventKey);
-            default:
+            }
+            default -> {
                 return null;
+            }
         }
     }
 
@@ -74,18 +78,10 @@ public abstract class BaseWechatService extends BaseWechatEventService {
         String msgType = map.get("MsgType"),
                 appId = map.get("ToUserName"),
                 openId = map.get("FromUserName");
-        switch (msgType) {
-            case WechatConsts.TEXT:
-                return textMsg(openId, appId, map.get("Content"));
-            case WechatConsts.IMAGE:
-                return imageMsg(openId, appId);
-            case VOICE_MSG:
-            case VIDEO_MSG:
-            case SHORT_VIDEO_MSG:
-            case LOCATION_MSG:
-            case LINK_MSG:
-            default:
-                return null;
-        }
+        return switch (msgType) {
+            case WechatConsts.TEXT -> textMsg(openId, appId, map.get("Content"));
+            case WechatConsts.IMAGE -> imageMsg(openId, appId);
+            case VOICE_MSG, VIDEO_MSG, SHORT_VIDEO_MSG, LOCATION_MSG, LINK_MSG -> null;
+        };
     }
 }

@@ -87,7 +87,7 @@ public interface IRedisStringCommands {
      * @param value 追加的值
      * @return long  返回追加后的长度
      */
-    long append(String key, Object value);
+    Long append(String key, Object value);
 
     /**
      * 根据key进行删除
@@ -146,7 +146,7 @@ public interface IRedisStringCommands {
      * @param value 值
      * @return long 长度
      */
-    long append(int index, String key, Object value);
+    Long append(int index, String key, Object value);
 
     /**
      * 删除key
@@ -155,5 +155,5 @@ public interface IRedisStringCommands {
      * @param key   删除的key
      * @return long 结果
      */
-    public long del(int index, String key);
+    Long del(int index, String key);
 }

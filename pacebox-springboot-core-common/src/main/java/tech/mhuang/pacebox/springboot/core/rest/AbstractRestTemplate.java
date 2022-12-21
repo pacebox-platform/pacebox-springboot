@@ -21,7 +21,6 @@ import tech.mhuang.pacebox.springboot.core.entity.RequestModel;
 
 import java.io.File;
 import java.io.IOException;
-import java.util.HashMap;
 import java.util.Map;
 
 /**
@@ -72,9 +71,8 @@ public abstract class AbstractRestTemplate extends RestTemplate {
                 }
                 if (CollectionUtil.isNotEmpty(tempData)) {
                     tempData.forEach((k, v) -> {
-                        String tempKey = k;
                         String tempValue = v instanceof String || ObjectUtil.isEmpty(v) ? (String) v : JSON.toJSONString(v);
-                        value.add(tempKey, tempValue);
+                        value.add(k, tempValue);
                     });
                 }
             }
@@ -83,7 +81,7 @@ public abstract class AbstractRestTemplate extends RestTemplate {
             response = exchange(url, method, entity, model.getTypeReference());
         } else if (method == HttpMethod.PUT || method == HttpMethod.POST) {
             headers.setContentType(model.getMediaType());
-            HttpEntity request = new HttpEntity<>(params, headers);
+            HttpEntity<Object> request = new HttpEntity<>(params, headers);
             response = exchange(url, method, request, model.getTypeReference());
         }
         return response;

@@ -1,7 +1,7 @@
 package tech.mhuang.pacebox.springboot.core.servlet;
 
-import javax.servlet.http.HttpServletResponse;
-import javax.servlet.http.HttpServletResponseWrapper;
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpServletResponseWrapper;
 
 /**
  * 输出结果检测
@@ -11,7 +11,7 @@ import javax.servlet.http.HttpServletResponseWrapper;
  */
 public class WebResponseHeader extends HttpServletResponseWrapper implements HttpServletResponse {
 
-    private HttpServletResponse response;
+    private final HttpServletResponse response;
 
     /**
      * Constructs a response adaptor wrapping the given response.
