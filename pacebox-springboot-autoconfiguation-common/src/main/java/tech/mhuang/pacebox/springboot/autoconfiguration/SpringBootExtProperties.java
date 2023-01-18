@@ -15,4 +15,6 @@ public class SpringBootExtProperties {
 
 
     private boolean enable;
+
+    private boolean stopEnable = true;
 }

@@ -32,7 +32,7 @@ public abstract class AbstractBaseRedisCommands implements IRedisExtCommands {
     @Setter
     RedisTemplate<String, ?> baseTempalte;
 
-    @Value("${spring.redis.database:0}")
+    @Value("${spring.data.redis.database:0}")
     int defaultDbIndex;
 
     @Override

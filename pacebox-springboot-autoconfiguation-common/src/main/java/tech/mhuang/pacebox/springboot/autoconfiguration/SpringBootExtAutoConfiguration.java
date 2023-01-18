@@ -34,6 +34,7 @@ import tech.mhuang.pacebox.springboot.autoconfiguration.trace.TraceAutoConfigura
 import tech.mhuang.pacebox.springboot.autoconfiguration.validate.ValidationAutoConfiguration;
 import tech.mhuang.pacebox.springboot.autoconfiguration.web.UndertowServerFactoryCustomizer;
 import tech.mhuang.pacebox.springboot.autoconfiguration.wechat.WechatAutoConfiguration;
+import tech.mhuang.pacebox.springboot.core.event.ApplicationClosedEventListener;
 import tech.mhuang.pacebox.springboot.core.servlet.RequestFilter;
 import tech.mhuang.pacebox.springboot.core.spring.start.SpringContextHolder;
 
@@ -103,7 +104,12 @@ public class SpringBootExtAutoConfiguration {
         return new SnowflakeIdeable();
     }
 
-
+    @ConditionalOnProperty(prefix = ConfigConsts.SPRINGBOOT,name = ConfigConsts.STOP_ENABLE, havingValue = ConfigConsts.TRUE,matchIfMissing = true)
+    @Bean
+    @ConditionalOnMissingBean
+    public ApplicationClosedEventListener applicationClosedEventListener(){
+        return new ApplicationClosedEventListener();
+    }
     /**
      * undertow警告去除
      *
