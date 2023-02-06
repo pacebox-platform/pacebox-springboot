@@ -5,7 +5,7 @@
 
     <groupId>tech.mhuang.pacebox</groupId>
     <artifactId>pacebox-springboot</artifactId>
-    <version>2022.0.0.2</version>
+    <version>2022.0.1.0</version>
     <packaging>pom</packaging>
     <name>springboot component extension package</name>
     <url>http://gitee.com/pacebox/pacebox-springboot.git</url>
@@ -50,7 +50,7 @@
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>3.0.1</version>
+        <version>3.0.2</version>
     </parent>
     <dependencyManagement>
         <dependencies>

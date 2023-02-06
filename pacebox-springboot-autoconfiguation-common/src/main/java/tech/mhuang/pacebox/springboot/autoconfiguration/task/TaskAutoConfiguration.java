@@ -8,6 +8,9 @@ import org.springframework.boot.context.properties.EnableConfigurationProperties
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.scheduling.concurrent.ThreadPoolTaskScheduler;
+import org.springframework.util.ErrorHandler;
+import tech.mhuang.pacebox.core.sugar.Attempt;
+import tech.mhuang.pacebox.core.util.ObjectUtil;
 import tech.mhuang.pacebox.springboot.autoconfiguration.ConfigConsts;
 import tech.mhuang.pacebox.springboot.core.task.ISingleDymanicTask;
 import tech.mhuang.pacebox.springboot.core.task.SingleDymanicTask;
@@ -37,6 +40,13 @@ public class TaskAutoConfiguration {
         ThreadPoolTaskScheduler scheduler = new ThreadPoolTaskScheduler();
         scheduler.setPoolSize(properties.getPoolSize());
         scheduler.setBeanName(properties.getName());
+        scheduler.setRemoveOnCancelPolicy(properties.getRemoveOnCancelPolicy());
+        scheduler.setContinueExistingPeriodicTasksAfterShutdownPolicy(properties.getContinueExistingPeriodicTasksAfterShutdownPolicy());
+        scheduler.setExecuteExistingDelayedTasksAfterShutdownPolicy(properties.getContinueExistingPeriodicTasksAfterShutdownPolicy());
+        if(ObjectUtil.isNotEmpty(properties.getErrorHandler())){
+            ErrorHandler errorHandler = Attempt.supply(()-> properties.getErrorHandler().getDeclaredConstructor().newInstance()).get();
+            scheduler.setErrorHandler(errorHandler);
+        }
         scheduler.initialize();
         return scheduler;
     }
