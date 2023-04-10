@@ -5,7 +5,7 @@
     <parent>
         <groupId>tech.mhuang.pacebox</groupId>
         <artifactId>pacebox-springboot</artifactId>
-        <version>2022.0.1.1</version>
+        <version>2022.0.2.0</version>
     </parent>
     <modelVersion>4.0.0</modelVersion>
     <artifactId>pacebox-springboot-autoconfiguation-common</artifactId>
@@ -23,6 +23,11 @@
             <groupId>tech.mhuang.pacebox</groupId>
             <artifactId>pacebox-springboot-core-common</artifactId>
             <version>${project.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>io.micrometer</groupId>
+            <artifactId>micrometer-tracing-bridge-otel</artifactId>
+            <scope>provided</scope>
         </dependency>
         <dependency>
             <groupId>tech.mhuang.pacebox</groupId>
@@ -81,16 +86,9 @@
             <version>${project.version}</version>
             <scope>provided</scope>
         </dependency>
-
         <dependency>
             <groupId>io.lettuce</groupId>
             <artifactId>lettuce-core</artifactId>
-            <scope>provided</scope>
-        </dependency>
-        <dependency>
-            <groupId>io.opentracing.contrib</groupId>
-            <artifactId>opentracing-spring-jaeger-web-starter</artifactId>
-            <version>3.3.1</version>
             <scope>provided</scope>
         </dependency>
         <dependency>
@@ -136,6 +134,16 @@
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-undertow</artifactId>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>io.micrometer</groupId>
+            <artifactId>micrometer-core</artifactId>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>io.zipkin.brave</groupId>
+            <artifactId>brave</artifactId>
             <scope>provided</scope>
         </dependency>
     </dependencies>

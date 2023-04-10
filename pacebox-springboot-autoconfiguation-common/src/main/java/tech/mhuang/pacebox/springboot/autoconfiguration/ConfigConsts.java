@@ -29,6 +29,7 @@ public class ConfigConsts {
     public static final String ENABLE = "enable";
     public static final String TRACE = PROP + "trace";
     public static final String TRACE_SMS = TRACE + ".sms";
+    public static final String TRACE_REDIS = TRACE + ".redis";
     public static final String TRACE_MYBATIS = TRACE + ".mybatis";
     public static final String TRACE_REST = TRACE + ".rest";
     public static final String TRACE_SERVLET = TRACE + ".servlet";

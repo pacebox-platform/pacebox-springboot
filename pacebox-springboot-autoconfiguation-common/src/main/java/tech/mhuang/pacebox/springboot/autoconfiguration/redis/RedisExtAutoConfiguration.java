@@ -37,8 +37,7 @@ public class RedisExtAutoConfiguration {
     public RedisTemplate<String, Object> redisTemplate(LettuceConnectionFactory lettuceConnectionFactory) {
         lettuceConnectionFactory.setShareNativeConnection(false);
         RedisTemplate<String, Object> redisTemplate = new RedisTemplate<>();
-        RedisSerializer<String> serializer = redisTemplate.getStringSerializer();
-        redisTemplate.setDefaultSerializer(serializer);
+        redisTemplate.setDefaultSerializer(redisTemplate.getStringSerializer());
         redisTemplate.setConnectionFactory(lettuceConnectionFactory);
         return redisTemplate;
     }

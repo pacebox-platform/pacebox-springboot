@@ -15,4 +15,5 @@ import tech.mhuang.pacebox.springboot.autoconfiguration.ConfigConsts;
 public class RedisExtProperties {
 
     private boolean enable;
+
 }

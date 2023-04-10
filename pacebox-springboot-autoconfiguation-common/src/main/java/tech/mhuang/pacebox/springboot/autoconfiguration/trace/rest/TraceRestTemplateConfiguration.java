@@ -1,6 +1,6 @@
 package tech.mhuang.pacebox.springboot.autoconfiguration.trace.rest;
 
-import io.opentracing.Tracer;
+import io.micrometer.tracing.Tracer;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;

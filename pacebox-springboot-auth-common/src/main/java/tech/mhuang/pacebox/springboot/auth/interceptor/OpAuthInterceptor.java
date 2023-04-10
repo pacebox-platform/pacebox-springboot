@@ -198,7 +198,7 @@ public class OpAuthInterceptor implements HandlerInterceptor {
     public static String getUri(HttpServletRequest request) {
         // handle http dispatcher includes.
         String uri = (String) request
-                .getAttribute("javax.servlet.include.servlet_path");
+                .getAttribute("jakarta.servlet.include.servlet_path");
         if (uri != null) {
             return uri;
         }

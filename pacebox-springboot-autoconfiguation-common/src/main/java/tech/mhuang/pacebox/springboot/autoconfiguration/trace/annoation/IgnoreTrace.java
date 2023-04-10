@@ -17,4 +17,9 @@ import java.lang.annotation.Target;
 @Documented
 public @interface IgnoreTrace {
 
+    boolean hide() default true;
+
+    boolean reqBodyHide() default false;
+
+    boolean respBodyHide() default false;
 }

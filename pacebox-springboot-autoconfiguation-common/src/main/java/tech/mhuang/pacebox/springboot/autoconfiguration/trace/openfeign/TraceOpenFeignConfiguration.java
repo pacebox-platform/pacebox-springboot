@@ -1,7 +1,7 @@
 package tech.mhuang.pacebox.springboot.autoconfiguration.trace.openfeign;
 
 import feign.Client;
-import io.opentracing.Tracer;
+import io.micrometer.tracing.Tracer;
 import org.springframework.boot.autoconfigure.AutoConfigureBefore;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;

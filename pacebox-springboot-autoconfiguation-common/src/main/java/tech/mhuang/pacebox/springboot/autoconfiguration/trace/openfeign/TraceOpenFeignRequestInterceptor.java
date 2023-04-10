@@ -2,7 +2,7 @@ package tech.mhuang.pacebox.springboot.autoconfiguration.trace.openfeign;
 
 import feign.RequestInterceptor;
 import feign.RequestTemplate;
-import io.opentracing.Tracer;
+import io.micrometer.tracing.Tracer;
 
 import java.util.regex.Pattern;
 

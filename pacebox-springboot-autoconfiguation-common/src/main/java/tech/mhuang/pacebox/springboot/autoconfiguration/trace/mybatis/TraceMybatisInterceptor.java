@@ -2,9 +2,8 @@ package tech.mhuang.pacebox.springboot.autoconfiguration.trace.mybatis;
 
 import com.alibaba.fastjson2.JSON;
 import com.zaxxer.hikari.HikariDataSource;
-import io.opentracing.Span;
-import io.opentracing.Tracer;
-import io.opentracing.tag.Tags;
+import io.micrometer.tracing.Span;
+import io.micrometer.tracing.Tracer;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.ibatis.executor.Executor;
 import org.apache.ibatis.mapping.BoundSql;
@@ -22,8 +21,6 @@ import org.apache.ibatis.session.RowBounds;
 import org.apache.ibatis.type.TypeHandlerRegistry;
 import tech.mhuang.pacebox.core.date.DateTimeUtil;
 import tech.mhuang.pacebox.core.dict.BasicDict;
-import tech.mhuang.pacebox.core.exception.ExceptionUtil;
-import tech.mhuang.pacebox.core.timer.SystemClock;
 import tech.mhuang.pacebox.core.util.CollectionUtil;
 import tech.mhuang.pacebox.core.util.ObjectUtil;
 import tech.mhuang.pacebox.core.util.StringUtil;
@@ -34,7 +31,6 @@ import java.lang.reflect.Method;
 import java.time.LocalDateTime;
 import java.util.Date;
 import java.util.List;
-import java.util.Map;
 import java.util.Properties;
 import java.util.regex.Matcher;
 
@@ -57,7 +53,7 @@ public class TraceMybatisInterceptor implements Interceptor {
 
     @Override
     public Object intercept(Invocation invocation) throws Throwable {
-        if (ObjectUtil.isNotEmpty(tracer.activeSpan())) {
+        if (ObjectUtil.isNotEmpty(tracer.currentTraceContext())) {
             Object[] objects = invocation.getArgs();
             MappedStatement ms = (MappedStatement) objects[0];
             String id = ms.getId();
@@ -73,35 +69,26 @@ public class TraceMybatisInterceptor implements Interceptor {
                     return invocation.proceed();
                 }
             }
-            Span span = tracer.buildSpan(id)
-                    .withTag(Tags.SPAN_KIND.getKey(), Tags.SPAN_KIND_CLIENT)
-                    .start();
-            try {
+            Span span = tracer.nextSpan().name("sql");
+            try (Tracer.SpanInScope ws = this.tracer.withSpan(span.start())) {
                 BoundSql boundSql = ms.getBoundSql(objects[1]);
                 DataSource dataSource = ms.getConfiguration().getEnvironment().getDataSource();
-                Tags.DB_TYPE.set(span, "sql");
                 if (dataSource instanceof HikariDataSource hikariDataSource) {
-                    Tags.DB_INSTANCE.set(span, hikariDataSource.getJdbcUrl());
-                    Tags.DB_USER.set(span, hikariDataSource.getUsername());
+                    span.tag("db.instance", hikariDataSource.getJdbcUrl());
+                    span.tag("db.user", hikariDataSource.getUsername());
                 }
                 BasicDict sqlDict = showSql(ms.getConfiguration(), boundSql);
-                Tags.DB_STATEMENT.set(span, sqlDict.get("sql", String.class));
-                span.setTag("db.params", JSON.toJSONString(sqlDict.get("params")));
-                long start = SystemClock.now();
+                span.tag("db.statement", sqlDict.get("sql", String.class));
+                span.tag("db.params", JSON.toJSONString(sqlDict.getOrDefault("params", "")));
                 Object proceed = invocation.proceed();
-                long end = SystemClock.now();
-                BasicDict basicDict = new BasicDict();
-                basicDict.set(((end - start) / 1000) + "s", JSON.toJSONString(proceed));
-                span.log(basicDict);
+                span.tag("db.result", JSON.toJSONString(proceed));
+                span.event("sqlEnd");
                 return proceed;
             } catch (Exception e) {
-                Tags.ERROR.set(span, Boolean.TRUE);
-                Map<String, String> log = ExceptionUtil.logsForException(e);
-                log.put("event", Tags.ERROR.getKey());
-                span.log(log);
+                span.error(e);
                 throw e;
             } finally {
-                span.finish();
+                span.end();
             }
         }
         return invocation.proceed();

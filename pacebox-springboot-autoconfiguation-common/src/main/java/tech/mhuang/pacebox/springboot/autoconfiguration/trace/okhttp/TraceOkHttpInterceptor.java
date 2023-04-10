@@ -1,16 +1,13 @@
 package tech.mhuang.pacebox.springboot.autoconfiguration.trace.okhttp;
 
 import com.alibaba.fastjson2.JSON;
-import io.opentracing.Span;
-import io.opentracing.Tracer;
-import io.opentracing.tag.Tags;
+import io.micrometer.tracing.Span;
+import io.micrometer.tracing.Tracer;
 import okhttp3.Interceptor;
 import okhttp3.Request;
 import okhttp3.Response;
-import tech.mhuang.pacebox.core.exception.ExceptionUtil;
 
 import java.io.IOException;
-import java.util.Map;
 import java.util.regex.Pattern;
 
 /**
@@ -49,27 +46,22 @@ public class TraceOkHttpInterceptor implements Interceptor {
         if (isTraced(request)) {
             return chain.proceed(request);
         }
-        Span span = tracer.buildSpan(request.method())
-                .withTag(Tags.SPAN_KIND.getKey(), Tags.SPAN_KIND_CLIENT)
-                .start();
-        Tags.COMPONENT.set(span, COMPONENT_NAME);
-        span.setTag("request.header", JSON.toJSONString(request.headers()));
-        span.setTag("request.body", JSON.toJSONString(request.body()));
-        span.setTag("request.url", request.url().toString());
-        span.setTag("request.param", request.url().query());
-        try {
+        Span span = tracer.nextSpan().name(COMPONENT_NAME).tag("request.method", request.method());
+        span.tag("request.header", JSON.toJSONString(request.headers()));
+        span.tag("request.body", JSON.toJSONString(request.body()));
+        span.tag("request.url", request.url().toString());
+        span.tag("request.param", request.url().query());
+        try (Tracer.SpanInScope ignored = this.tracer.withSpan(span.start())) {
             Response response = chain.proceed(request);
-            Tags.HTTP_STATUS.set(span, response.code());
-            span.setTag("response", JSON.toJSONString(response.body()));
+            span.tag("http.status", String.valueOf(response.code()));
+            span.tag("result", JSON.toJSONString(response.body()));
+            span.event("okhttpEnd");
             return response;
         } catch (IOException e) {
-            Tags.ERROR.set(span, Boolean.TRUE);
-            Map<String, String> log = ExceptionUtil.logsForException(e);
-            log.put("event", Tags.ERROR.getKey());
-            span.log(log);
+            span.error(e);
             throw new IOException(e);
         } finally {
-            span.finish();
+            span.end();
         }
     }
 }

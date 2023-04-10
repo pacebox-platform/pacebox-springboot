@@ -1,17 +1,12 @@
 package tech.mhuang.pacebox.springboot.autoconfiguration.trace.rest;
 
 import com.alibaba.fastjson2.JSON;
-import io.opentracing.Scope;
-import io.opentracing.Span;
-import io.opentracing.Tracer;
-import io.opentracing.contrib.spring.web.client.HttpHeadersCarrier;
-import io.opentracing.contrib.spring.web.client.RestTemplateSpanDecorator;
-import io.opentracing.contrib.spring.web.client.TracingRestTemplateInterceptor;
-import io.opentracing.propagation.Format;
-import io.opentracing.tag.Tags;
+import io.micrometer.tracing.Span;
+import io.micrometer.tracing.Tracer;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpRequest;
 import org.springframework.http.client.ClientHttpRequestExecution;
+import org.springframework.http.client.ClientHttpRequestInterceptor;
 import org.springframework.http.client.ClientHttpResponse;
 
 import java.io.IOException;
@@ -26,11 +21,11 @@ import java.util.regex.Pattern;
  * @since 1.0.0
  */
 @Slf4j
-public class TraceRestTemplateInterceptor extends TracingRestTemplateInterceptor {
+public class TraceRestTemplateInterceptor implements ClientHttpRequestInterceptor {
 
     private final Tracer tracer;
     private final Pattern skipPattern;
-    private final List<RestTemplateSpanDecorator> spanDecorators;
+    private final List<TraceRestTemplateSpanDecorator> spanDecorators;
 
     public TraceRestTemplateInterceptor(Tracer tracer, Pattern skipPattern) {
         this.tracer = tracer;
@@ -57,18 +52,15 @@ public class TraceRestTemplateInterceptor extends TracingRestTemplateInterceptor
         }
         ClientHttpResponse httpResponse;
 
-        Span span = tracer.buildSpan(httpRequest.getMethod().toString())
-                .withTag(Tags.SPAN_KIND.getKey(), Tags.SPAN_KIND_CLIENT)
-                .start();
-        span.setTag("request.body", new String(body));
-        span.setTag("request.param", httpRequest.getURI().getQuery() == null ?
+        Span span = tracer.nextSpan().name("restTemplate");
+        span.tag("request.body", new String(body));
+        span.tag("request.param", httpRequest.getURI().getQuery() == null ?
                 ""
                 :
                 httpRequest.getURI().getQuery());
-        span.setTag("request.header", JSON.toJSONString(httpRequest.getHeaders()));
-        tracer.inject(span.context(), Format.Builtin.HTTP_HEADERS,
-                new HttpHeadersCarrier(httpRequest.getHeaders()));
-        for (RestTemplateSpanDecorator spanDecorator : spanDecorators) {
+        span.tag("request.header", JSON.toJSONString(httpRequest.getHeaders()));
+
+        for (TraceRestTemplateSpanDecorator spanDecorator : spanDecorators) {
             try {
                 spanDecorator.onRequest(httpRequest, span);
             } catch (RuntimeException exDecorator) {
@@ -76,17 +68,18 @@ public class TraceRestTemplateInterceptor extends TracingRestTemplateInterceptor
             }
         }
 
-        try (Scope ignored = tracer.activateSpan(span)) {
+        try (Tracer.SpanInScope ws = this.tracer.withSpan(span.start())) {
             httpResponse = execution.execute(httpRequest, body);
-            for (RestTemplateSpanDecorator spanDecorator : spanDecorators) {
+            for (TraceRestTemplateSpanDecorator spanDecorator : spanDecorators) {
                 try {
-                    spanDecorator.onResponse(httpRequest, httpResponse, span);
+                    spanDecorator.onResponse(httpResponse, span);
+                    span.event("restTemplateEnd");
                 } catch (RuntimeException exDecorator) {
                     log.error("Exception during decorating span", exDecorator);
                 }
             }
         } catch (Exception ex) {
-            for (RestTemplateSpanDecorator spanDecorator : spanDecorators) {
+            for (TraceRestTemplateSpanDecorator spanDecorator : spanDecorators) {
                 try {
                     spanDecorator.onError(httpRequest, ex, span);
                 } catch (RuntimeException exDecorator) {
@@ -95,7 +88,8 @@ public class TraceRestTemplateInterceptor extends TracingRestTemplateInterceptor
             }
             throw ex;
         } finally {
-            span.finish();
+
+            span.end();
         }
 
         return httpResponse;
