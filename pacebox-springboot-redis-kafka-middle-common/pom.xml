@@ -6,7 +6,7 @@
     <parent>
         <groupId>tech.mhuang.pacebox</groupId>
         <artifactId>pacebox-springboot</artifactId>
-        <version>2022.0.2.0</version>
+        <version>2022.0.2.1</version>
     </parent>
     <artifactId>pacebox-springboot-redis-kafka-middle-common</artifactId>
     <dependencies>

@@ -54,8 +54,8 @@ public class TraceRedisAutoConfiguration {
         if(CollectionUtil.isNotEmpty(traceRedisProperties.getIgnoreCommand())){
             ignoreCommand.addAll(traceRedisProperties.getIgnoreCommand());
         }
-
-        BraveTracing tracing = BraveTracing.builder().tracing(clientTracing)
+        BraveTracing tracing = BraveTracing.builder()
+                .tracing(clientTracing)
 //                .excludeCommandArgsFromSpanTags()
                 .serviceName("lettuce-redis")
                 .spanCustomizer((command, span) -> {
