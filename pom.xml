@@ -5,10 +5,10 @@
 
     <groupId>tech.mhuang.pacebox</groupId>
     <artifactId>pacebox-springboot</artifactId>
-    <version>2022.0.2.1</version>
+    <version>2022.0.3.0</version>
     <packaging>pom</packaging>
     <name>springboot component extension package</name>
-    <url>http://gitee.com/pacebox/pacebox-springboot.git</url>
+    <url>https://gitee.com/pacebox/pacebox-springboot.git</url>
     <description>springboot component extension package plugin</description>
     <properties>
         <project.build.sourceEncoding>utf-8</project.build.sourceEncoding>
@@ -48,7 +48,7 @@
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>3.0.6</version>
+        <version>3.1.0</version>
     </parent>
     <dependencyManagement>
         <dependencies>
@@ -60,7 +60,7 @@
             <dependency>
                 <groupId>org.springframework.cloud</groupId>
                 <artifactId>spring-cloud-dependencies</artifactId>
-                <version>2022.0.2</version>
+                <version>2022.0.3</version>
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
