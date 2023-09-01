@@ -18,7 +18,7 @@ import tech.mhuang.pacebox.springboot.core.constans.Global;
 public class LocaleInterceptor extends LocaleChangeInterceptor {
 
     @Override
-    public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws ServletException {
+    public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) {
         //getParameter 改为 getHeader
         String newLocale = request.getHeader(Global.LANGUAGE);
         if (newLocale != null) {

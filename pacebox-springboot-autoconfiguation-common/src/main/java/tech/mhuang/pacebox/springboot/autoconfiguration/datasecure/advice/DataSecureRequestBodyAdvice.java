@@ -45,7 +45,7 @@ public class DataSecureRequestBodyAdvice extends RequestBodyAdviceAdapter {
     }
 
     @Override
-    public boolean supports(MethodParameter methodParameter, Type type, Class<? extends HttpMessageConverter<?>> aClass) {
+    public boolean supports(MethodParameter methodParameter,Type type, Class<? extends HttpMessageConverter<?>> aClass) {
         return Objects.requireNonNull(methodParameter.getMethod()).isAnnotationPresent(DecryptMapping.class) ||
                 methodParameter.getContainingClass().isAnnotationPresent(DecryptMapping.class);
     }

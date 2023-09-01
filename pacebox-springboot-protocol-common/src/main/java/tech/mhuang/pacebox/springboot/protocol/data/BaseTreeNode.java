@@ -14,7 +14,7 @@ import java.util.List;
  */
 @Data
 @EqualsAndHashCode(of = {"id"})
-public class BaseTreeNode<T extends BaseTreeNode> {
+public class BaseTreeNode<T extends BaseTreeNode<T>> {
 
     @Schema(description = "当前节点id")
     private String id;

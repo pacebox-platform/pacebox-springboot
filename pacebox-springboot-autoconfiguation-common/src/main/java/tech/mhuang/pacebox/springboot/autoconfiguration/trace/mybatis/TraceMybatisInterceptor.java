@@ -99,8 +99,8 @@ public class TraceMybatisInterceptor implements Interceptor {
         String value;
         if (obj instanceof String) {
             value = "'" + obj + "'";
-        } else if (obj instanceof Date) {
-            value = "'" + DateTimeUtil.fromDateTime(LocalDateTime.now()) + "'";
+        } else if (obj instanceof Date date) {
+            value = "'" + DateTimeUtil.fromDateTime(DateTimeUtil.dateToLocalDateTime(date)) + "'";
         } else {
             if (obj != null) {
                 value = obj.toString();

@@ -63,13 +63,12 @@ public abstract class AbstractPropertySourceUtils {
         RelaxedNames keyPrefixes = new RelaxedNames(keyPrefix);
         Map<String, Object> subProperties = new LinkedHashMap<>();
         for (PropertySource<?> source : propertySources) {
-            if (source instanceof EnumerablePropertySource) {
-                for (String name : ((EnumerablePropertySource<?>) source)
-                        .getPropertyNames()) {
+            if (source instanceof EnumerablePropertySource enumerablePropertySource) {
+                for (String name : enumerablePropertySource.getPropertyNames()) {
                     String key = AbstractPropertySourceUtils.getSubKey(name, rootPrefix,
                             keyPrefixes);
                     if (key != null && !subProperties.containsKey(key)) {
-                        subProperties.put(key, source.getProperty(name));
+                        subProperties.put(key, enumerablePropertySource.getProperty(name));
                     }
                 }
             }

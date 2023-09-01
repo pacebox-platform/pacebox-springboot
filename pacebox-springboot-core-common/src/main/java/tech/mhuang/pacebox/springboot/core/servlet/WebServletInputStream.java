@@ -22,7 +22,7 @@ public class WebServletInputStream extends ServletInputStream {
     }
 
     @Override
-    public int read() throws IOException {
+    public int read() {
         return in.read();
     }
 

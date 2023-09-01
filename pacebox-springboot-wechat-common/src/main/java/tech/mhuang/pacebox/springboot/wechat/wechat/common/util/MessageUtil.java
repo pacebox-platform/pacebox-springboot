@@ -77,10 +77,9 @@ public class MessageUtil<T> {
         upret = retUp;
         xstream.autodetectAnnotations(true);
         xstream.aliasSystemAttribute(null, WechatConsts.CLASS);
-        if (obj instanceof OtherResMessage) {
+        if (obj instanceof OtherResMessage otherResMessage) {
             // 重定义字段
-            xstream.aliasField(((OtherResMessage) obj).getMsgType(),
-                    OtherResMessage.class, WechatConsts.OTHERMESSAGE);
+            xstream.aliasField(otherResMessage.getMsgType(),OtherResMessage.class, WechatConsts.OTHERMESSAGE);
         } else if (obj instanceof Map) {
             xstream.registerConverter(new MapEntryConverter());
         }
@@ -162,8 +161,8 @@ public class MessageUtil<T> {
             for (Object obj : map.entrySet()) {
                 Entry entry = (Entry) obj;
                 writer.startNode(entry.getKey().toString());
-                if (entry.getValue() instanceof String) {
-                    writer.setValue("<![CDATA[" + entry.getValue() + "]]>");
+                if (entry.getValue() instanceof String str) {
+                    writer.setValue("<![CDATA[" + str + "]]>");
                 } else {
                     writer.setValue(entry.getValue().toString());
                 }

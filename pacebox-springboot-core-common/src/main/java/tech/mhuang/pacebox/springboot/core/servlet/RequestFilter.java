@@ -32,8 +32,8 @@ public class RequestFilter extends OncePerRequestFilter {
         try {
             filterChain.doFilter(httpRequest, httpResponse);
         } finally {
-            if (httpResponse instanceof WebResponseStreamHeader) {
-                ((WebResponseStreamHeader) httpResponse).copyBodyToResponse();
+            if (httpResponse instanceof WebResponseStreamHeader webResponseStreamHeader) {
+                webResponseStreamHeader.copyBodyToResponse();
             }
         }
     }

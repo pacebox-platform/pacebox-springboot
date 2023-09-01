@@ -123,14 +123,13 @@ public abstract class BaseController {
      * @param bytes    数据流
      * @param fileName 文件名
      * @return 结果
-     * @throws UnsupportedEncodingException 异常
      * @since 2021.0.5.0
      */
-    public ResponseEntity<byte[]> download(byte[] bytes, String fileName) throws UnsupportedEncodingException {
+    public ResponseEntity<byte[]> download(byte[] bytes, String fileName) {
         HttpHeaders headers = new HttpHeaders();
         headers.setContentDispositionFormData("attachment", new String(fileName.getBytes(), StandardCharsets.ISO_8859_1));
         headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
-        return new ResponseEntity(bytes, headers, HttpStatus.CREATED);
+        return new ResponseEntity<>(bytes, headers, HttpStatus.CREATED);
 
     }
 }

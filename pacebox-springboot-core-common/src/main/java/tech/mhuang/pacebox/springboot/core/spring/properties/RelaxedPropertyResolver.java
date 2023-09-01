@@ -146,11 +146,9 @@ public class RelaxedPropertyResolver implements PropertyResolver {
             Environment environment, String prefix) {
         Assert.notNull(environment, "Environment must not be null");
         PropertyResolver resolver = environment;
-        if (environment instanceof ConfigurableEnvironment) {
-            resolver = new PropertySourcesPropertyResolver(
-                    ((ConfigurableEnvironment) environment).getPropertySources());
-            ((PropertySourcesPropertyResolver) resolver)
-                    .setIgnoreUnresolvableNestedPlaceholders(true);
+        if (environment instanceof ConfigurableEnvironment configurableEnvironment) {
+            resolver = new PropertySourcesPropertyResolver(configurableEnvironment.getPropertySources());
+            ((PropertySourcesPropertyResolver) resolver).setIgnoreUnresolvableNestedPlaceholders(true);
         }
         return new RelaxedPropertyResolver(resolver, prefix);
     }

@@ -54,9 +54,8 @@ public class AlipayServer {
      *
      * @param dto 退款的对象
      * @return 退款结果
-     * @throws Exception 退款失败则抛出异常
      */
-    public static AlipayTradeRefundResponse refundOrder(AliRefundDTO dto) throws Exception {
+    public static AlipayTradeRefundResponse refundOrder(AliRefundDTO dto) {
         try {
             AlipayClient alipayClient = getClient(dto.getMchId(), dto.getRsaPrivateKey(), dto.getRsaPublicKey(),
                     dto.getProxyIp(), dto.getProxyPort());

@@ -35,8 +35,8 @@ public class YamlPropertySourceFactory implements PropertySourceFactory {
         }
         catch (IllegalStateException e) {
             Throwable cause = e.getCause();
-            if (cause instanceof FileNotFoundException) {
-                throw (FileNotFoundException) e.getCause();
+            if (cause instanceof FileNotFoundException fileNotFoundException) {
+                throw fileNotFoundException;
             }
             throw e;
         }

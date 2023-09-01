@@ -237,7 +237,7 @@ public class WebRequestStreamHeader extends HttpServletRequestWrapper implements
     }
 
     @Override
-    public ServletInputStream getInputStream() throws IOException {
+    public ServletInputStream getInputStream() {
         return new WebServletInputStream(this.body);
     }
 }

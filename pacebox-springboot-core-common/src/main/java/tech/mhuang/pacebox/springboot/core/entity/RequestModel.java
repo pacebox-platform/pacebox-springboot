@@ -66,8 +66,8 @@ public class RequestModel<T> {
 
     protected RequestModel() {
         Type superClass = getClass().getGenericSuperclass();
-        if (superClass instanceof ParameterizedType) {
-            this.type = ((ParameterizedType) superClass).getActualTypeArguments()[0];
+        if (superClass instanceof ParameterizedType parameterizedType) {
+            this.type = parameterizedType.getActualTypeArguments()[0];
             typeReference = ParameterizedTypeReference.forType(type);
         }
         if (ObjectUtil.isEmpty(typeReference)) {

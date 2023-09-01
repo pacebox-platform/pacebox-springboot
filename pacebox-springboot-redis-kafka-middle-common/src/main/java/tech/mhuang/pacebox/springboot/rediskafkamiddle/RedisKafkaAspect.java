@@ -40,17 +40,20 @@ public class RedisKafkaAspect {
 
     private final String LOCK = "-lock-";
 
-    @Autowired
-    private RedisExtCommands redisExtCommands;
+    private final RedisExtCommands redisExtCommands;
 
-    @Autowired
-    private DistributedLockHandler distributedLockHandler;
+    private final DistributedLockHandler distributedLockHandler;
 
     /**
      * redis存放的DB
      */
     @Value("${redisKafkaDataBase:0}")
     private int redisKafkaDataBase;
+
+    public RedisKafkaAspect(RedisExtCommands redisExtCommands, DistributedLockHandler distributedLockHandler) {
+        this.redisExtCommands = redisExtCommands;
+        this.distributedLockHandler = distributedLockHandler;
+    }
 
     @Pointcut("@annotation(tech.mhuang.pacebox.springboot.rediskafkamiddle.annaotion.RedisKafka)")
     private void kafkaMsgProcess() {
@@ -63,7 +66,7 @@ public class RedisKafkaAspect {
     }
 
     @Before("kafkaMsgProcess()")
-    public void doBefore(JoinPoint joinPoint) throws Throwable {
+    public void doBefore(JoinPoint joinPoint) {
         logger.debug("---正在拦截---kafka---");
         Object[] obj = joinPoint.getArgs();
         KafkaMsg kafkaMsg = (KafkaMsg) obj[0];
@@ -83,7 +86,7 @@ public class RedisKafkaAspect {
             }
         } catch (Exception e) {
             if (!(e instanceof JkafkaException)) {
-                redisExtCommands.hdel(redisKafkaDataBase, kafkaMsg.getTopic() + CONSUMER, "" + kafkaMsg.getOffset());
+                redisExtCommands.hdel(redisKafkaDataBase, kafkaMsg.getTopic() + CONSUMER, String.valueOf(kafkaMsg.getOffset()));
             }
         } finally {
             distributedLockHandler.releaseLock(lock);

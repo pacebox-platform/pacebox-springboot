@@ -27,9 +27,8 @@ public abstract class BaseWechatService extends BaseWechatEventService {
      *
      * @param wechatParamsMap 微信参数Map
      * @return 应答的消息内容
-     * @throws Exception 异常
      */
-    public String manager(Map<String, String> wechatParamsMap) throws Exception {
+    public String manager(Map<String, String> wechatParamsMap) {
         String msgType = wechatParamsMap.get("MsgType");
         //事件推送
         if (msgType.equals("event")) {
@@ -81,7 +80,7 @@ public abstract class BaseWechatService extends BaseWechatEventService {
         return switch (msgType) {
             case WechatConsts.TEXT -> textMsg(openId, appId, map.get("Content"));
             case WechatConsts.IMAGE -> imageMsg(openId, appId);
-            case VOICE_MSG, VIDEO_MSG, SHORT_VIDEO_MSG, LOCATION_MSG, LINK_MSG -> null;
+//            case VOICE_MSG, VIDEO_MSG, SHORT_VIDEO_MSG, LOCATION_MSG, LINK_MSG -> null;
             default -> null;
         };
     }

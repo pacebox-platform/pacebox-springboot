@@ -64,8 +64,8 @@ public abstract class AbstractRestTemplate extends RestTemplate {
             MultiValueMap<String, String> value = new LinkedMultiValueMap<>();
             if (ObjectUtil.isNotEmpty(params)) {
                 Map<String,Object> tempData;
-                if (params instanceof Map) {
-                    tempData = (Map<String, Object>) params;
+                if (params instanceof Map map) {
+                    tempData = map;
                 } else {
                     tempData = BeanMap.create(params);
                 }

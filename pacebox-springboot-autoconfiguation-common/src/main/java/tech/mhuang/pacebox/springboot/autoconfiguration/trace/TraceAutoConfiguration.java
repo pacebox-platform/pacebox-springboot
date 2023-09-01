@@ -48,11 +48,9 @@ public class TraceAutoConfiguration {
         }
         observationRegistry.observationConfig().observationPredicate((obName, context) -> {
             //ignore requests method
-            if (context instanceof ServerRequestObservationContext) {
-                String method = ((ServerRequestObservationContext) context).getCarrier().getMethod();
-                if (ignoreMethod.contains(method)) {
-                    return false;
-                }
+            if (context instanceof ServerRequestObservationContext observationContext) {
+                String method = observationContext.getCarrier().getMethod();
+                return !ignoreMethod.contains(method);
             }
             return true;
         });

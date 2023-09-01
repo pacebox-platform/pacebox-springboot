@@ -100,7 +100,7 @@ public abstract class AbstractBaseRedisCommands implements IRedisExtCommands {
         return baseTempalte.execute((RedisConnection connection) -> {
             connection.select(index);
             RedisSerializer<String> serializer = baseTempalte.getStringSerializer();
-            return connection.stringCommands().append(Objects.requireNonNull(serializer.serialize(key)), Objects.requireNonNull(serializer.serialize(value instanceof String ? (String) value : toString(value))));
+            return connection.stringCommands().append(Objects.requireNonNull(serializer.serialize(key)), Objects.requireNonNull(serializer.serialize(value instanceof String str? str : toString(value))));
         });
     }
 
@@ -121,7 +121,7 @@ public abstract class AbstractBaseRedisCommands implements IRedisExtCommands {
         return Boolean.TRUE.equals(baseTempalte.execute((RedisConnection connection) -> {
             connection.select(index);
             RedisSerializer<String> serializer = baseTempalte.getStringSerializer();
-            String val = value instanceof String ? (String) value : toString(value);
+            String val = value instanceof String str ? str : toString(value);
             return connection.zAdd(Objects.requireNonNull(serializer.serialize(key)), score, Objects.requireNonNull(serializer.serialize(val)));
         }));
     }
@@ -131,7 +131,7 @@ public abstract class AbstractBaseRedisCommands implements IRedisExtCommands {
         return Boolean.TRUE.equals(baseTempalte.execute((RedisConnection connection) -> {
             connection.select(index);
             RedisSerializer<String> serializer = baseTempalte.getStringSerializer();
-            String v = value instanceof String ? (String) value : toString(value);
+            String v = value instanceof String str ? str : toString(value);
             return connection.hashCommands().hSet(Objects.requireNonNull(serializer.serialize(key)), Objects.requireNonNull(serializer.serialize(field)), Objects.requireNonNull(serializer.serialize(v)));
         }));
     }
@@ -169,7 +169,7 @@ public abstract class AbstractBaseRedisCommands implements IRedisExtCommands {
             RedisSerializer<String> serializer = baseTempalte.getStringSerializer();
             Map<byte[], byte[]> hmsetMap = new HashMap<>(params.size());
             params.forEach((field, value) -> {
-                String val = value instanceof String ? (String) value : toString(value);
+                String val = value instanceof String str? str : toString(value);
                 hmsetMap.put(
                         serializer.serialize(field),
                         serializer.serialize(val)
@@ -264,7 +264,7 @@ public abstract class AbstractBaseRedisCommands implements IRedisExtCommands {
         return Boolean.TRUE.equals(baseTempalte.execute((RedisConnection connection) -> {
             connection.select(index);
             RedisSerializer<String> serializer = baseTempalte.getStringSerializer();
-            connection.stringCommands().set(Objects.requireNonNull(serializer.serialize(key)), Objects.requireNonNull(serializer.serialize(value instanceof String ? (String) value : toString(value))));
+            connection.stringCommands().set(Objects.requireNonNull(serializer.serialize(key)), Objects.requireNonNull(serializer.serialize(value instanceof String str? str : toString(value))));
             return true;
         }));
     }
@@ -283,8 +283,8 @@ public abstract class AbstractBaseRedisCommands implements IRedisExtCommands {
         return Boolean.TRUE.equals(baseTempalte.execute((RedisConnection connection) -> {
             connection.select(index);
             RedisSerializer<String> serializer = baseTempalte.getStringSerializer();
-            if (value instanceof String) {
-                connection.stringCommands().setEx(Objects.requireNonNull(serializer.serialize(key)), expireTime, Objects.requireNonNull(serializer.serialize((String) value)));
+            if (value instanceof String str) {
+                connection.stringCommands().setEx(Objects.requireNonNull(serializer.serialize(key)), expireTime, Objects.requireNonNull(serializer.serialize(str)));
             } else {
                 connection.stringCommands().setEx(Objects.requireNonNull(serializer.serialize(key)), expireTime, Objects.requireNonNull(serializer.serialize(toString(value))));
             }
@@ -313,7 +313,7 @@ public abstract class AbstractBaseRedisCommands implements IRedisExtCommands {
             Map<byte[], byte[]> result = new HashMap<>(map.size());
             map.forEach((key, value) -> result.put(
                     serializer.serialize(key),
-                    serializer.serialize(value instanceof String ? (String) value : toString(value))
+                    serializer.serialize(value instanceof String str? str : toString(value))
             ));
 
             connection.stringCommands().mSet(result);
@@ -446,7 +446,7 @@ public abstract class AbstractBaseRedisCommands implements IRedisExtCommands {
         return baseTempalte.execute((RedisConnection connection) -> {
             connection.select(index);
             RedisSerializer<String> serializer = baseTempalte.getStringSerializer();
-            String val = member instanceof String ? (String) member : toString(member);
+            String val = member instanceof String str ? str : toString(member);
             return connection.zSetCommands().zIncrBy(Objects.requireNonNull(serializer.serialize(key)), score, Objects.requireNonNull(serializer.serialize(val)));
         });
     }

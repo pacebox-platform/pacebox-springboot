@@ -29,12 +29,12 @@ public class JacksonConfigurer implements WebMvcConfigurer {
         return new MappingJackson2HttpMessageConverter() {
             @Override
             protected void writeInternal(Object object, Type type, HttpOutputMessage outputMessage) throws IOException, HttpMessageNotWritableException {
-                if (object instanceof String) {
+                if (object instanceof String str) {
                     Charset charset = this.getDefaultCharset();
                     if (ObjectUtil.isEmpty(charset)) {
                         charset = Charset.defaultCharset();
                     }
-                    IOUtil.write((String) object, outputMessage.getBody(), charset);
+                    IOUtil.write(str, outputMessage.getBody(), charset);
                 } else {
                     super.writeInternal(object, type, outputMessage);
                 }

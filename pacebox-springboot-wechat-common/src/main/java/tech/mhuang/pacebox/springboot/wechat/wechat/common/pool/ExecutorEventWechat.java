@@ -64,9 +64,9 @@ public class ExecutorEventWechat {
     }
 
     private void localCall(Object clazz, String method, Object... param) {
-        if (clazz instanceof Class<?>) {
+        if (clazz instanceof Class<?> classValue) {
             try {
-                new DefaultReflectInvoke().getMethodToValue((Class<?>) clazz, method, param);
+                new DefaultReflectInvoke().getMethodToValue(classValue, method, param);
             } catch (NoSuchMethodException | SecurityException | IllegalAccessException
                     | IllegalArgumentException | InvocationTargetException | InstantiationException e) {
                 e.printStackTrace();
