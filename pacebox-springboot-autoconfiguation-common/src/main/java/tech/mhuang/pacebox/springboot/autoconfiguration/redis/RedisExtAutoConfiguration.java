@@ -12,7 +12,6 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.data.redis.connection.lettuce.LettuceConnectionFactory;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.data.redis.core.StringRedisTemplate;
-import org.springframework.data.redis.serializer.RedisSerializer;
 import tech.mhuang.pacebox.springboot.autoconfiguration.ConfigConsts;
 import tech.mhuang.pacebox.springboot.redis.commands.IRedisExtCommands;
 import tech.mhuang.pacebox.springboot.redis.commands.RedisExtCommands;

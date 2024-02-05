@@ -1,6 +1,5 @@
 package tech.mhuang.pacebox.springboot.autoconfiguration.datasecure.advice;
 
-import com.alibaba.fastjson2.JSON;
 import org.springframework.core.MethodParameter;
 import org.springframework.http.MediaType;
 import org.springframework.http.server.ServerHttpRequest;
@@ -15,7 +14,9 @@ import tech.mhuang.pacebox.springboot.autoconfiguration.datasecure.DataSecurePro
 import tech.mhuang.pacebox.springboot.autoconfiguration.datasecure.annation.DataSecureField;
 import tech.mhuang.pacebox.springboot.autoconfiguration.datasecure.annation.EncryptMapping;
 import tech.mhuang.pacebox.springboot.autoconfiguration.datasecure.consts.EncryptType;
+import tech.mhuang.pacebox.springboot.core.jackson.JsonUtil;
 import tech.mhuang.pacebox.springboot.core.spring.util.DataUtil;
+import tech.mhuang.pacebox.springboot.core.util.SpringAnnotationUtil;
 import tech.mhuang.pacebox.springboot.protocol.Result;
 
 import java.lang.reflect.Field;
@@ -47,9 +48,9 @@ public class DataSecureResponseBodyAdvice implements ResponseBodyAdvice {
         if (ObjectUtil.isEmpty(o)) {
             return null;
         }
-        EncryptMapping encryptMapping = Objects.requireNonNull(methodParameter.getMethod()).getAnnotation(EncryptMapping.class);
+        EncryptMapping encryptMapping = SpringAnnotationUtil.getAnnotation(methodParameter,EncryptMapping.class);
         if (ObjectUtil.isEmpty(encryptMapping)) {
-            encryptMapping = methodParameter.getContainingClass().getAnnotation(EncryptMapping.class);
+            encryptMapping = SpringAnnotationUtil.getAnnotation(methodParameter.getContainingClass(),EncryptMapping.class);
         }
         DataSecureInfo dataSecureInfo;
         String httpBody;
@@ -64,7 +65,7 @@ public class DataSecureResponseBodyAdvice implements ResponseBodyAdvice {
         }
         if (encryptMapping.type() == EncryptType.ALL) {
             try {
-                httpBody = dataSecureInfo.getEncryptDataInterface().getDeclaredConstructor().newInstance().encrypt(JSON.toJSONString(o), dataSecureInfo.getPublicKey());
+                httpBody = dataSecureInfo.getEncryptDataInterface().getDeclaredConstructor().newInstance().encrypt(JsonUtil.toString(o), dataSecureInfo.getPublicKey());
             } catch (Exception e) {
                 throw new BusinessException(Result.SYS_FAILD, "加密处理异常", e);
             }
@@ -75,7 +76,7 @@ public class DataSecureResponseBodyAdvice implements ResponseBodyAdvice {
                 //需要处理的字段
                 assignFieldProcess(field, o, dataSecureInfo);
             }
-            httpBody = JSON.toJSONString(o);
+            httpBody = JsonUtil.toString(o);
         }
         return httpBody;
     }
@@ -90,12 +91,12 @@ public class DataSecureResponseBodyAdvice implements ResponseBodyAdvice {
     public void assignFieldProcess(Field field, Object o, DataSecureInfo dataSecureInfo) {
         //TODO 暂不支持对象参数里List、map、对象等转换
         if (field.isAnnotationPresent(DataSecureField.class)) {
-            DataSecureField dataSecureField = field.getAnnotation(DataSecureField.class);
+            DataSecureField dataSecureField = SpringAnnotationUtil.getAnnotation(field,DataSecureField.class);
             try {
                 Object proceeFieldValue = DataUtil.getValueByModelKey(o, field.getName(), field.getType());
                 if (dataSecureField.encode() && ObjectUtil.isNotEmpty(proceeFieldValue)) {
                     DataUtil.setValueByModel(o, field.getName(), dataSecureField.Clazz().getDeclaredConstructor().newInstance().encrypt(
-                            proceeFieldValue instanceof String ? (String) proceeFieldValue : JSON.toJSONString(proceeFieldValue),
+                            proceeFieldValue instanceof String ? (String) proceeFieldValue : JsonUtil.toString(proceeFieldValue),
                             dataSecureInfo.getPublicKey()
                     ));
                 }

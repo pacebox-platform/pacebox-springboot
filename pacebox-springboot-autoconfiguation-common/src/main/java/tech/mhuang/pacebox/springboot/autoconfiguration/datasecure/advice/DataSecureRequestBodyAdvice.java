@@ -1,6 +1,5 @@
 package tech.mhuang.pacebox.springboot.autoconfiguration.datasecure.advice;
 
-import com.alibaba.fastjson2.JSON;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import org.springframework.core.MethodParameter;
@@ -18,7 +17,9 @@ import tech.mhuang.pacebox.springboot.autoconfiguration.datasecure.DataSecurePro
 import tech.mhuang.pacebox.springboot.autoconfiguration.datasecure.annation.DataSecureField;
 import tech.mhuang.pacebox.springboot.autoconfiguration.datasecure.annation.DecryptMapping;
 import tech.mhuang.pacebox.springboot.autoconfiguration.datasecure.consts.DecryptType;
+import tech.mhuang.pacebox.springboot.core.jackson.JsonUtil;
 import tech.mhuang.pacebox.springboot.core.spring.util.DataUtil;
+import tech.mhuang.pacebox.springboot.core.util.SpringAnnotationUtil;
 import tech.mhuang.pacebox.springboot.protocol.Result;
 
 import java.io.ByteArrayInputStream;
@@ -45,16 +46,16 @@ public class DataSecureRequestBodyAdvice extends RequestBodyAdviceAdapter {
     }
 
     @Override
-    public boolean supports(MethodParameter methodParameter,Type type, Class<? extends HttpMessageConverter<?>> aClass) {
+    public boolean supports(MethodParameter methodParameter, Type type, Class<? extends HttpMessageConverter<?>> aClass) {
         return Objects.requireNonNull(methodParameter.getMethod()).isAnnotationPresent(DecryptMapping.class) ||
                 methodParameter.getContainingClass().isAnnotationPresent(DecryptMapping.class);
     }
 
     @Override
     public HttpInputMessage beforeBodyRead(HttpInputMessage httpInputMessage, MethodParameter methodParameter, Type type, Class<? extends HttpMessageConverter<?>> aClass) throws IOException {
-        DecryptMapping decryptMapping = Objects.requireNonNull(methodParameter.getMethod()).getAnnotation(DecryptMapping.class);
+        DecryptMapping decryptMapping = SpringAnnotationUtil.getAnnotation(methodParameter,DecryptMapping.class);
         if (ObjectUtil.isEmpty(decryptMapping)) {
-            decryptMapping = methodParameter.getContainingClass().getAnnotation(DecryptMapping.class);
+            decryptMapping = SpringAnnotationUtil.getAnnotation(methodParameter.getContainingClass(),DecryptMapping.class);
         }
 
         //获取配置项
@@ -76,16 +77,16 @@ public class DataSecureRequestBodyAdvice extends RequestBodyAdviceAdapter {
         } else {
             //字段解密
             Field[] fields = methodParameter.getParameter().getType().getDeclaredFields();
-            Object entity = JSON.parseObject(toString(httpInputMessage, dataSecureInfo), type);
+            Object entity = JsonUtil.toData(toString(httpInputMessage, dataSecureInfo), Object.class);
             for (Field field : fields) {
                 //需要处理的字段
                 if (field.isAnnotationPresent(DataSecureField.class)) {
-                    DataSecureField dataSecureField = field.getAnnotation(DataSecureField.class);
+                    DataSecureField dataSecureField = SpringAnnotationUtil.getAnnotation(field, DataSecureField.class);
                     try {
                         Object proceeFieldValue = DataUtil.getValueByModelKey(entity, field.getName(), field.getType());
                         if (dataSecureField.decode() && ObjectUtil.isNotEmpty(proceeFieldValue)) {
                             DataUtil.setValueByModel(entity, field.getName(), dataSecureField.Clazz().getDeclaredConstructor().newInstance().decrypt(
-                                    proceeFieldValue instanceof String ? (String) proceeFieldValue : JSON.toJSONString(proceeFieldValue),
+                                    proceeFieldValue instanceof String ? (String) proceeFieldValue : JsonUtil.toString(proceeFieldValue),
                                     dataSecureInfo.getPrivateKey()
                             ));
                         }
@@ -94,7 +95,7 @@ public class DataSecureRequestBodyAdvice extends RequestBodyAdviceAdapter {
                     }
                 }
             }
-            httpBody = JSON.toJSONString(entity);
+            httpBody = JsonUtil.toString(entity);
         }
         return new DataSecureHttpMessage(new ByteArrayInputStream(httpBody.getBytes()), httpInputMessage.getHeaders());
     }

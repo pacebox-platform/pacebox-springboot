@@ -1,6 +1,5 @@
 package tech.mhuang.pacebox.springboot.autoconfiguration.trace.rest;
 
-import com.alibaba.fastjson2.JSON;
 import io.micrometer.tracing.Span;
 import io.micrometer.tracing.Tracer;
 import lombok.extern.slf4j.Slf4j;
@@ -8,6 +7,7 @@ import org.springframework.http.HttpRequest;
 import org.springframework.http.client.ClientHttpRequestExecution;
 import org.springframework.http.client.ClientHttpRequestInterceptor;
 import org.springframework.http.client.ClientHttpResponse;
+import tech.mhuang.pacebox.springboot.core.jackson.JsonUtil;
 
 import java.io.IOException;
 import java.util.Collections;
@@ -58,7 +58,7 @@ public class TraceRestTemplateInterceptor implements ClientHttpRequestIntercepto
                 ""
                 :
                 httpRequest.getURI().getQuery());
-        span.tag("request.header", JSON.toJSONString(httpRequest.getHeaders()));
+        span.tag("request.header", JsonUtil.toString(httpRequest.getHeaders()));
 
         for (TraceRestTemplateSpanDecorator spanDecorator : spanDecorators) {
             try {
@@ -88,7 +88,6 @@ public class TraceRestTemplateInterceptor implements ClientHttpRequestIntercepto
             }
             throw ex;
         } finally {
-
             span.end();
         }
 

@@ -1,6 +1,5 @@
 package tech.mhuang.pacebox.springboot.core.rest;
 
-import com.alibaba.fastjson2.JSON;
 import org.springframework.cglib.beans.BeanMap;
 import org.springframework.core.io.ByteArrayResource;
 import org.springframework.http.HttpEntity;
@@ -9,18 +8,23 @@ import org.springframework.http.HttpMethod;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.client.BufferingClientHttpRequestFactory;
 import org.springframework.http.client.ClientHttpRequestFactory;
+import org.springframework.http.converter.HttpMessageConverter;
+import org.springframework.http.converter.StringHttpMessageConverter;
 import org.springframework.util.LinkedMultiValueMap;
 import org.springframework.util.MultiValueMap;
 import org.springframework.web.client.RestTemplate;
 import org.springframework.web.util.UriComponentsBuilder;
 import tech.mhuang.pacebox.core.file.FileUtil;
+import tech.mhuang.pacebox.core.charset.CharsetType;
 import tech.mhuang.pacebox.core.util.CollectionUtil;
 import tech.mhuang.pacebox.core.util.ObjectUtil;
 import tech.mhuang.pacebox.core.util.StringUtil;
 import tech.mhuang.pacebox.springboot.core.entity.RequestModel;
+import tech.mhuang.pacebox.springboot.core.jackson.JsonUtil;
 
 import java.io.File;
 import java.io.IOException;
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -31,13 +35,18 @@ import java.util.Map;
  */
 public abstract class AbstractRestTemplate extends RestTemplate {
 
-
     public AbstractRestTemplate() {
         super();
     }
 
     public AbstractRestTemplate(ClientHttpRequestFactory requestFactory) {
         super(new BufferingClientHttpRequestFactory(requestFactory));
+        List<HttpMessageConverter<?>> messageConverters = this.getMessageConverters();
+        for (HttpMessageConverter<?> httpMessageConverter : messageConverters) {
+            if (httpMessageConverter instanceof StringHttpMessageConverter stringHttpMessageConverter) {
+                stringHttpMessageConverter.setDefaultCharset(CharsetType.UTF_8);
+            }
+        }
         this.getMessageConverters().add(new ExtractMappingJackson2HttpMessageConverter());
     }
 
@@ -71,7 +80,7 @@ public abstract class AbstractRestTemplate extends RestTemplate {
                 }
                 if (CollectionUtil.isNotEmpty(tempData)) {
                     tempData.forEach((k, v) -> {
-                        String tempValue = v instanceof String || ObjectUtil.isEmpty(v) ? (String) v : JSON.toJSONString(v);
+                        String tempValue = v instanceof String || ObjectUtil.isEmpty(v) ? (String) v : JsonUtil.toString(v);
                         value.add(k, tempValue);
                     });
                 }

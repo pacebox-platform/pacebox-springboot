@@ -1,6 +1,5 @@
 package tech.mhuang.pacebox.springboot.autoconfiguration.trace.mybatis;
 
-import com.alibaba.fastjson2.JSON;
 import com.zaxxer.hikari.HikariDataSource;
 import io.micrometer.tracing.Span;
 import io.micrometer.tracing.Tracer;
@@ -25,10 +24,11 @@ import tech.mhuang.pacebox.core.util.CollectionUtil;
 import tech.mhuang.pacebox.core.util.ObjectUtil;
 import tech.mhuang.pacebox.core.util.StringUtil;
 import tech.mhuang.pacebox.springboot.autoconfiguration.trace.annoation.IgnoreTrace;
+import tech.mhuang.pacebox.springboot.core.jackson.JsonUtil;
+import tech.mhuang.pacebox.springboot.core.util.SpringAnnotationUtil;
 
 import javax.sql.DataSource;
 import java.lang.reflect.Method;
-import java.time.LocalDateTime;
 import java.util.Date;
 import java.util.List;
 import java.util.Properties;
@@ -58,11 +58,11 @@ public class TraceMybatisInterceptor implements Interceptor {
             MappedStatement ms = (MappedStatement) objects[0];
             String id = ms.getId();
             int indexOf = id.lastIndexOf(".");
-            Class clazz = Class.forName(id.substring(0, indexOf));
+            Class<?> clazz = Class.forName(id.substring(0, indexOf));
             String methodName = id.substring(indexOf + 1);
             for (Method method : clazz.getDeclaredMethods()) {
                 if (StringUtil.equals(method.getName(), methodName)) {
-                    IgnoreTrace ignoreTrace = method.getAnnotation(IgnoreTrace.class);
+                    IgnoreTrace ignoreTrace = SpringAnnotationUtil.getAnnotation(method, IgnoreTrace.class);
                     if (ignoreTrace == null) {
                         break;
                     }
@@ -79,9 +79,9 @@ public class TraceMybatisInterceptor implements Interceptor {
                 }
                 BasicDict sqlDict = showSql(ms.getConfiguration(), boundSql);
                 span.tag("db.statement", sqlDict.get("sql", String.class));
-                span.tag("db.params", JSON.toJSONString(sqlDict.getOrDefault("params", "")));
+                span.tag("db.params", JsonUtil.toString(sqlDict.getOrDefault("params", "")));
                 Object proceed = invocation.proceed();
-                span.tag("db.result", JSON.toJSONString(proceed));
+                span.tag("db.result", JsonUtil.toString(proceed));
                 span.event("sqlEnd");
                 return proceed;
             } catch (Exception e) {
@@ -127,7 +127,7 @@ public class TraceMybatisInterceptor implements Interceptor {
             TypeHandlerRegistry typeHandlerRegistry = configuration.getTypeHandlerRegistry();
             if (typeHandlerRegistry.hasTypeHandler(parameterObject.getClass())) {
                 String paramValue = Matcher.quoteReplacement(getParameterValue(parameterObject));
-                paramDict.set(parameterMappings.get(0).getProperty(), paramValue);
+                paramDict.set(parameterMappings.getFirst().getProperty(), paramValue);
                 sql = sql.replaceFirst("\\?", paramValue);
             } else {
                 // MetaObject主要是封装了originalObject对象，提供了get和set的方法用于获取和设置originalObject的属性值,主要支持对JavaBean、Collection、Map三种类型对象的操作

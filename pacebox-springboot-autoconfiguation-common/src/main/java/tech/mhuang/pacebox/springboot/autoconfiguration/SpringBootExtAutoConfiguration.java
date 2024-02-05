@@ -14,6 +14,8 @@ import org.springframework.context.annotation.Import;
 import org.springframework.core.annotation.Order;
 import tech.mhuang.pacebox.core.id.BaseIdeable;
 import tech.mhuang.pacebox.core.id.SnowflakeIdeable;
+import tech.mhuang.pacebox.json.BaseJsonService;
+import tech.mhuang.pacebox.json.jackson.JacksonJsonService;
 import tech.mhuang.pacebox.springboot.autoconfiguration.auth.AuthAutoConfiguration;
 import tech.mhuang.pacebox.springboot.autoconfiguration.cors.InterCorsAutoConfiguration;
 import tech.mhuang.pacebox.springboot.autoconfiguration.cors.InterReactorCorsAutoConfiguration;
@@ -63,17 +65,11 @@ import tech.mhuang.pacebox.springboot.core.spring.start.SpringContextHolder;
 @ConditionalOnProperty(prefix = ConfigConsts.SPRINGBOOT, name = ConfigConsts.ENABLE, havingValue = ConfigConsts.TRUE)
 public class SpringBootExtAutoConfiguration {
 
-    private final SpringBootExtProperties properties;
-
-    public SpringBootExtAutoConfiguration(SpringBootExtProperties properties) {
-        this.properties = properties;
-    }
-
     @Bean
     @Order(Integer.MIN_VALUE + 1)
     public FilterRegistrationBean<RequestFilter> requestRegisterBean() {
         RequestFilter requestFilter = new RequestFilter();
-        FilterRegistrationBean registration = new FilterRegistrationBean();
+        FilterRegistrationBean<RequestFilter> registration = new FilterRegistrationBean<>();
         registration.setFilter(requestFilter);
         registration.setOrder(Integer.MIN_VALUE);
         registration.addUrlPatterns("/*");
@@ -92,6 +88,12 @@ public class SpringBootExtAutoConfiguration {
         return new SpringContextHolder();
     }
 
+    @Bean
+    @ConditionalOnMissingBean
+    public BaseJsonService jsonConverter() {
+        return new JacksonJsonService();
+    }
+
     /**
      * create generator id.
      * default used snowflake
@@ -104,12 +106,13 @@ public class SpringBootExtAutoConfiguration {
         return new SnowflakeIdeable();
     }
 
-    @ConditionalOnProperty(prefix = ConfigConsts.SPRINGBOOT,name = ConfigConsts.STOP_ENABLE, havingValue = ConfigConsts.TRUE,matchIfMissing = true)
+    @ConditionalOnProperty(prefix = ConfigConsts.SPRINGBOOT, name = ConfigConsts.STOP_ENABLE, havingValue = ConfigConsts.TRUE, matchIfMissing = true)
     @Bean
     @ConditionalOnMissingBean
-    public ApplicationClosedEventListener applicationClosedEventListener(){
+    public ApplicationClosedEventListener applicationClosedEventListener() {
         return new ApplicationClosedEventListener();
     }
+
     /**
      * undertow警告去除
      *

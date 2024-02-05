@@ -13,10 +13,9 @@ import tech.mhuang.pacebox.springboot.core.spring.pool.SpringThreadPool;
 @ConfigurationProperties(prefix = ConfigConsts.WECHAT_POOL)
 public class WechatThreadPool extends SpringThreadPool {
 
-    private final String DEFAULT_NAME = "wechatThreadPool";
-
     public WechatThreadPool() {
         super();
+        String DEFAULT_NAME = "wechatThreadPool";
         setBeanName(DEFAULT_NAME);
     }
 }

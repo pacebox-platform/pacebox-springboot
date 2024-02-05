@@ -10,7 +10,6 @@ import tech.mhuang.pacebox.springboot.protocol.Result;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.IOException;
-import java.io.UnsupportedEncodingException;
 import java.nio.charset.StandardCharsets;
 
 /**
@@ -51,7 +50,7 @@ public abstract class BaseController {
      * @return 错误结果集
      * @since 2021.0.5.0
      */
-    public Result faild(String message) {
+    public <T> Result<T> faild(String message) {
         return status(Result.SYS_FAILD, message);
     }
 
@@ -63,7 +62,7 @@ public abstract class BaseController {
      * @param message 错误结果集
      * @return 2021.0.5.0
      */
-    public Result faild(int code, String message) {
+    public <T> Result<T> faild(int code, String message) {
         return status(code, message);
     }
 
@@ -75,7 +74,7 @@ public abstract class BaseController {
      * @return 结果集
      * @since 2021.0.5.0
      */
-    public Result status(int code, String msg) {
+    public <T> Result<T> status(int code, String msg) {
         return Result.status(code, msg);
     }
 
@@ -97,10 +96,9 @@ public abstract class BaseController {
      * @param outputStream 文件流
      * @param fileName     文件名
      * @return 结果集
-     * @throws UnsupportedEncodingException 异常
      * @since 2021.0.5.0
      */
-    public ResponseEntity<byte[]> download(ByteArrayOutputStream outputStream, String fileName) throws UnsupportedEncodingException {
+    public ResponseEntity<byte[]> download(ByteArrayOutputStream outputStream, String fileName) {
         return download(outputStream.toByteArray(), fileName);
     }
 

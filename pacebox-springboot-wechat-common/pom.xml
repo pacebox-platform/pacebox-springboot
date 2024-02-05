@@ -6,14 +6,10 @@
     <parent>
         <groupId>tech.mhuang.pacebox</groupId>
         <artifactId>pacebox-springboot</artifactId>
-        <version>2022.0.4.0</version>
+        <version>2023.0.0.0</version>
     </parent>
     <artifactId>pacebox-springboot-wechat-common</artifactId>
     <dependencies>
-        <dependency>
-            <groupId>com.alibaba.fastjson2</groupId>
-            <artifactId>fastjson2</artifactId>
-        </dependency>
         <dependency>
             <groupId>org.projectlombok</groupId>
             <artifactId>lombok</artifactId>

@@ -8,6 +8,7 @@ import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.data.redis.core.ValueOperations;
 import org.springframework.data.redis.serializer.RedisSerializer;
 import tech.mhuang.pacebox.core.util.StringUtil;
+import tech.mhuang.pacebox.core.util.ThreadUtil;
 
 import java.util.Objects;
 import java.util.concurrent.TimeUnit;
@@ -106,27 +107,22 @@ public class DistributedLockHandler {
      * @return true 获取成功，false获取失败
      */
     public boolean getLock(Lock lock, long timeout, long tryInterval, long lockExpireTime, boolean isOnly) {
-        try {
-            if (StringUtil.isEmpty(lock.getName()) || StringUtil.isEmpty(lock.getValue())) {
-                return false;
-            }
-            do {
-                if (Boolean.FALSE.equals(template.hasKey(lock.getName()))) {
-                    ValueOperations<String, String> ops = template.opsForValue();
-                    ops.set(lock.getName(), lock.getValue(), lockExpireTime, TimeUnit.MILLISECONDS);
-                    return true;
-                } else if (isOnly) {
-                    return false;
-                } else {//存在锁
-                    log.debug("lock[{}] exist!！！", lock.getName());
-                }
-                Thread.sleep(tryInterval);
-            }
-            while (Boolean.TRUE.equals(template.hasKey(lock.getName())));
-        } catch (InterruptedException e) {
-            log.error(e.getMessage(), e);
+        if (StringUtil.isEmpty(lock.getName()) || StringUtil.isEmpty(lock.getValue())) {
             return false;
         }
+        do {
+            if (Boolean.FALSE.equals(template.hasKey(lock.getName()))) {
+                ValueOperations<String, String> ops = template.opsForValue();
+                ops.set(lock.getName(), lock.getValue(), lockExpireTime, TimeUnit.MILLISECONDS);
+                return true;
+            } else if (isOnly) {
+                return false;
+            } else {//存在锁
+                log.debug("lock[{}] exist!！！", lock.getName());
+            }
+            ThreadUtil.sleep(tryInterval);
+        }
+        while (Boolean.TRUE.equals(template.hasKey(lock.getName())));
         return false;
     }
 

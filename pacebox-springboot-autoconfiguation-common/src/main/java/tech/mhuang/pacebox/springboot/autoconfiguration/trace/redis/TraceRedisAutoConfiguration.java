@@ -1,13 +1,11 @@
 package tech.mhuang.pacebox.springboot.autoconfiguration.trace.redis;
 
-import com.alibaba.fastjson2.JSON;
 import io.lettuce.core.RedisClient;
 import io.lettuce.core.metrics.MicrometerCommandLatencyRecorder;
 import io.lettuce.core.metrics.MicrometerOptions;
 import io.lettuce.core.resource.ClientResources;
 import io.lettuce.core.tracing.BraveTracing;
 import io.micrometer.core.instrument.MeterRegistry;
-import io.micrometer.core.instrument.Tags;
 import org.springframework.boot.autoconfigure.AutoConfigureAfter;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
@@ -20,7 +18,6 @@ import tech.mhuang.pacebox.core.util.CollectionUtil;
 import tech.mhuang.pacebox.springboot.autoconfiguration.ConfigConsts;
 
 import java.util.HashSet;
-import java.util.List;
 import java.util.Set;
 
 @Configuration
@@ -48,10 +45,10 @@ public class TraceRedisAutoConfiguration {
 
         Set<String> ignoreCommand = new HashSet<>();
 
-        if(CollectionUtil.isNotEmpty(traceRedisProperties.getDefaultIgnoreCommand())){
+        if (CollectionUtil.isNotEmpty(traceRedisProperties.getDefaultIgnoreCommand())) {
             ignoreCommand.addAll(traceRedisProperties.getDefaultIgnoreCommand());
         }
-        if(CollectionUtil.isNotEmpty(traceRedisProperties.getIgnoreCommand())){
+        if (CollectionUtil.isNotEmpty(traceRedisProperties.getIgnoreCommand())) {
             ignoreCommand.addAll(traceRedisProperties.getIgnoreCommand());
         }
         BraveTracing tracing = BraveTracing.builder()
@@ -60,10 +57,10 @@ public class TraceRedisAutoConfiguration {
                 .serviceName("lettuce-redis")
                 .spanCustomizer((command, span) -> {
                     String commandName = command.getType().name();
-                    if(ignoreCommand.contains(commandName)){
+                    if (ignoreCommand.contains(commandName)) {
                         //don`t report span
                         span.abandon();
-                    }else{
+                    } else {
                         span.tag("redis.cmd", commandName);
                         span.tag("redis.args", command.getArgs().toCommandString());
                     }

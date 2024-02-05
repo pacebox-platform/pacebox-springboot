@@ -4,6 +4,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import org.dom4j.Document;
 import org.dom4j.DocumentHelper;
 import org.dom4j.Element;
+import tech.mhuang.pacebox.core.exception.BusinessException;
 import tech.mhuang.pacebox.core.util.CollectionUtil;
 import tech.mhuang.pacebox.core.util.StringUtil;
 
@@ -44,7 +45,7 @@ public class PayUtil {
                 map.put(e.getName(), e.getText());
             }
         } catch (Exception e) {
-            e.printStackTrace();
+            throw new BusinessException(e);
         }
         return map;
     }

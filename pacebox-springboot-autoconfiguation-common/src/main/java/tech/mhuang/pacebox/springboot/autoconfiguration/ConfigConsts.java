@@ -41,6 +41,7 @@ public class ConfigConsts {
 
     public static final String TRUE = "true";
     public static final String CORS = PROP + "cors";
+    public static final String CROSS = PROP + "cross";
     public static final String PERMISSION = PROP + "permission";
     public static final String STOP_ENABLE = "stopEnable";
 }

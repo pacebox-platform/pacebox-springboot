@@ -1,7 +1,5 @@
 package tech.mhuang.pacebox.springboot.wechat.wechat.common.util;
 
-import com.alibaba.fastjson2.JSON;
-import com.alibaba.fastjson2.JSONObject;
 import com.thoughtworks.xstream.XStream;
 import com.thoughtworks.xstream.converters.Converter;
 import com.thoughtworks.xstream.converters.MarshallingContext;
@@ -13,8 +11,10 @@ import com.thoughtworks.xstream.io.xml.PrettyPrintWriter;
 import com.thoughtworks.xstream.io.xml.XppDriver;
 import lombok.Getter;
 import lombok.Setter;
+import tech.mhuang.pacebox.core.dict.BasicDict;
 import tech.mhuang.pacebox.core.util.CollectionUtil;
 import tech.mhuang.pacebox.core.util.StringUtil;
+import tech.mhuang.pacebox.springboot.core.jackson.JsonUtil;
 import tech.mhuang.pacebox.springboot.wechat.wechat.common.consts.WechatConsts;
 import tech.mhuang.pacebox.springboot.wechat.wechat.common.model.message.OtherResMessage;
 
@@ -40,18 +40,9 @@ public class MessageUtil<T> {
      * @return json字符串
      */
     public String fromObjectToJson(T obj) {
-        JSONObject jsonObject = JSON.parseObject(JSON.toJSONString(obj));
-
-        jsonObject.nameFilter((source, name, value) -> {
-            String msgType = "";
-            if (StringUtil.equals(name, WechatConsts.MSGTYPE)) {
-
-            } else if (StringUtil.equals(name, WechatConsts.OTHERMESSAGE)) {
-                name = msgType;
-            }
-            return name;
-        });
-        return jsonObject.toJSONString();
+        BasicDict dict = JsonUtil.toDict(obj);
+        dict.remove(WechatConsts.OTHERMESSAGE);
+        return JsonUtil.toString(dict);
     }
 
     /**
@@ -79,7 +70,7 @@ public class MessageUtil<T> {
         xstream.aliasSystemAttribute(null, WechatConsts.CLASS);
         if (obj instanceof OtherResMessage otherResMessage) {
             // 重定义字段
-            xstream.aliasField(otherResMessage.getMsgType(),OtherResMessage.class, WechatConsts.OTHERMESSAGE);
+            xstream.aliasField(otherResMessage.getMsgType(), OtherResMessage.class, WechatConsts.OTHERMESSAGE);
         } else if (obj instanceof Map) {
             xstream.registerConverter(new MapEntryConverter());
         }

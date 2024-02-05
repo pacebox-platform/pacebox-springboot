@@ -1,6 +1,5 @@
 package tech.mhuang.pacebox.springboot.autoconfiguration.trace.sms;
 
-import com.alibaba.fastjson2.JSON;
 import io.micrometer.tracing.Span;
 import io.micrometer.tracing.Tracer;
 import lombok.extern.slf4j.Slf4j;
@@ -9,6 +8,7 @@ import tech.mhuang.pacebox.core.util.ObjectUtil;
 import tech.mhuang.pacebox.sms.domain.SmsSendRequest;
 import tech.mhuang.pacebox.sms.domain.SmsSendResult;
 import tech.mhuang.pacebox.sms.inteceptor.SmsSendInterceptor;
+import tech.mhuang.pacebox.springboot.core.jackson.JsonUtil;
 
 /**
  * 短信埋点
@@ -29,11 +29,11 @@ public class TraceSmsTemplateInteceptor implements SmsSendInterceptor {
     public SmsSendResult interceptor(BaseChain<SmsSendRequest, SmsSendResult> chain) {
         SmsSendResult result;
         SmsSendRequest request = chain.request();
-        Span span = tracer.nextSpan().name("sms").tag("request.body", JSON.toJSONString(request));
+        Span span = tracer.nextSpan().name("sms").tag("request.body", JsonUtil.toString(request));
         try (Tracer.SpanInScope ws = this.tracer.withSpan(span.start())) {
             result = chain.proceed(request);
             if (ObjectUtil.isEmpty(result.getThrowable())) {
-                span.tag("response.body", JSON.toJSONString(result));
+                span.tag("response.body", JsonUtil.toString(result));
             } else {
                 span.error(result.getThrowable());
             }

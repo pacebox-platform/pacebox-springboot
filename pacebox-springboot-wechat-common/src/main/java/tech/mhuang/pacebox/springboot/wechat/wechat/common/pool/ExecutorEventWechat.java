@@ -1,5 +1,6 @@
 package tech.mhuang.pacebox.springboot.wechat.wechat.common.pool;
 
+import tech.mhuang.pacebox.core.exception.BusinessException;
 import tech.mhuang.pacebox.core.pool.BaseExecutor;
 import tech.mhuang.pacebox.core.reflect.DefaultReflectInvoke;
 import tech.mhuang.pacebox.springboot.core.spring.reflect.SpringReflectInvoke;
@@ -68,15 +69,15 @@ public class ExecutorEventWechat {
             try {
                 new DefaultReflectInvoke().getMethodToValue(classValue, method, param);
             } catch (NoSuchMethodException | SecurityException | IllegalAccessException
-                    | IllegalArgumentException | InvocationTargetException | InstantiationException e) {
-                e.printStackTrace();
+                     | IllegalArgumentException | InvocationTargetException | InstantiationException e) {
+                throw new BusinessException(e);
             }
         } else {
             try {
                 new SpringReflectInvoke().getMethodToValue((String) clazz, method, param);
             } catch (NoSuchMethodException | SecurityException | IllegalAccessException
-                    | IllegalArgumentException | InvocationTargetException e) {
-                e.printStackTrace();
+                     | IllegalArgumentException | InvocationTargetException e) {
+                throw new BusinessException(e);
             }
         }
     }

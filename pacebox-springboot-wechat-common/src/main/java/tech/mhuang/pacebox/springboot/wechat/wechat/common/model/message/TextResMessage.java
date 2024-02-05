@@ -1,10 +1,13 @@
 package tech.mhuang.pacebox.springboot.wechat.wechat.common.model.message;
 
-import com.alibaba.fastjson2.annotation.JSONField;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import tech.mhuang.pacebox.springboot.wechat.wechat.common.consts.WechatConsts;
 import tech.mhuang.pacebox.springboot.wechat.wechat.common.model.message.child.Content;
+
+import java.io.Serial;
 
 
 /**
@@ -17,12 +20,13 @@ import tech.mhuang.pacebox.springboot.wechat.wechat.common.model.message.child.C
 @EqualsAndHashCode(callSuper = true)
 public class TextResMessage extends BaseMessage {
 
+    @Serial
     private static final long serialVersionUID = 1L;
 
-    @JSONField(serialize = false)
+    @JsonIgnore
     private String content;
 
-    @JSONField(name = WechatConsts.TEXT)
+    @JsonProperty(WechatConsts.TEXT)
     private Content contentes;
 
 

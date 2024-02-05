@@ -12,6 +12,8 @@ import com.google.zxing.common.BitMatrix;
 import com.google.zxing.common.HybridBinarizer;
 import com.google.zxing.qrcode.decoder.ErrorCorrectionLevel;
 import jakarta.servlet.http.HttpServletResponse;
+import tech.mhuang.pacebox.core.exception.BusinessException;
+import tech.mhuang.pacebox.core.charset.CharsetType;
 import tech.mhuang.pacebox.core.util.CollectionUtil;
 import tech.mhuang.pacebox.core.util.StringUtil;
 
@@ -38,7 +40,6 @@ import java.util.Map;
  */
 public class QRCodeUtil {
 
-    private static final String CHARSET = "utf-8";
     private static final String FORMAT_NAME = "JPG";
     /**
      * 二维码尺寸
@@ -56,7 +57,7 @@ public class QRCodeUtil {
                                              boolean needCompress) throws Exception {
         Hashtable<EncodeHintType, Object> hints = new Hashtable<>();
         hints.put(EncodeHintType.ERROR_CORRECTION, ErrorCorrectionLevel.H);
-        hints.put(EncodeHintType.CHARACTER_SET, CHARSET);
+        hints.put(EncodeHintType.CHARACTER_SET, CharsetType.UTF_8_NAME);
         hints.put(EncodeHintType.MARGIN, 0);
         BitMatrix bitMatrix = new MultiFormatWriter().encode(content,
                 BarcodeFormat.QR_CODE, QRCODE_SIZE, QRCODE_SIZE, hints);
@@ -70,7 +71,7 @@ public class QRCodeUtil {
                         : 0xFFFFFFFF);
             }
         }
-        if (imgPath == null || "".equals(imgPath)) {
+        if (imgPath == null || imgPath.isEmpty()) {
             return image;
         }
         // 插入图片  
@@ -90,7 +91,7 @@ public class QRCodeUtil {
                                     boolean needCompress) throws Exception {
         File file = new File(imgPath);
         if (!file.exists()) {
-            System.err.println("" + imgPath + "   该文件不存在！");
+            System.err.println(imgPath + "   该文件不存在！");
             return;
         }
         Image src = ImageIO.read(new File(imgPath));
@@ -243,7 +244,7 @@ public class QRCodeUtil {
         BinaryBitmap bitmap = new BinaryBitmap(new HybridBinarizer(source));
         Result result;
         Hashtable<DecodeHintType, Object> hints = new Hashtable<>();
-        hints.put(DecodeHintType.CHARACTER_SET, CHARSET);
+        hints.put(DecodeHintType.CHARACTER_SET, CharsetType.UTF_8_NAME);
         result = new MultiFormatReader().decode(bitmap, hints);
         return result.getText();
     }
@@ -301,7 +302,7 @@ public class QRCodeUtil {
         MultiFormatWriter multiFormatWriter = new MultiFormatWriter();
         Map hints = CollectionUtil.capacity(HashMap.class, 2);
         //设置字符集编码类型
-        hints.put(EncodeHintType.CHARACTER_SET, "UTF-8");
+        hints.put(EncodeHintType.CHARACTER_SET, CharsetType.UTF_8_NAME);
         BitMatrix bitMatrix;
         try {
             bitMatrix = multiFormatWriter.encode(content, BarcodeFormat.QR_CODE, 300, 300, hints);
@@ -310,10 +311,10 @@ public class QRCodeUtil {
             try {
                 ImageIO.write(image, "png", response.getOutputStream());
             } catch (IOException e) {
-                e.printStackTrace();
+                throw new BusinessException(e);
             }
         } catch (WriterException e1) {
-            e1.printStackTrace();
+            throw new BusinessException(e1);
         }
     }
 }

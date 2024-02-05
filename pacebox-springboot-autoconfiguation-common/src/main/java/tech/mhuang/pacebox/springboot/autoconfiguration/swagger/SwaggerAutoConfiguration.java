@@ -32,7 +32,7 @@ public class SwaggerAutoConfiguration {
     /**
      * create api info
      *
-     * @return
+     * @return openApi
      */
     @Bean
     public OpenAPI customOpenAPI() {

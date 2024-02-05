@@ -28,16 +28,12 @@ public class IdCardUtil {
      *     91 : 国外
      * </pre>
      */
-    private static final String[] cityCode = {"11", "12", "13", "14", "15", "21",
-            "22", "23", "31", "32", "33", "34", "35", "36", "37", "41", "42",
-            "43", "44", "45", "46", "50", "51", "52", "53", "54", "61", "62",
-            "63", "64", "65", "71", "81", "82", "91"};
+    private static final String[] cityCode = {"11", "12", "13", "14", "15", "21", "22", "23", "31", "32", "33", "34", "35", "36", "37", "41", "42", "43", "44", "45", "46", "50", "51", "52", "53", "54", "61", "62", "63", "64", "65", "71", "81", "82", "91"};
 
     /**
      * 每位加权因子
      */
-    private static final int[] power = {7, 9, 10, 5, 8, 4, 2, 1, 6, 3, 7, 9, 10, 5,
-            8, 4, 2};
+    private static final int[] power = {7, 9, 10, 5, 8, 4, 2, 1, 6, 3, 7, 9, 10, 5, 8, 4, 2};
 
     /**
      * 验证所有的身份证的合法性
@@ -46,7 +42,7 @@ public class IdCardUtil {
      * @return 合法返回true，否则返回false
      */
     public static boolean isValidatedAllIdcard(String idcard) {
-        if (idcard == null || "".equals(idcard)) {
+        if (idcard == null || idcard.isEmpty()) {
             return false;
         }
         int s = 15;
@@ -250,12 +246,12 @@ public class IdCardUtil {
     /**
      * 校验省份
      *
-     * @param provinceid
+     * @param province 省份
      * @return 合法返回TRUE，否则返回FALSE
      */
-    private static boolean checkProvinceid(String provinceid) {
+    private static boolean checkProvinceid(String province) {
         for (String id : cityCode) {
-            if (id.equals(provinceid)) {
+            if (id.equals(province)) {
                 return false;
             }
         }
@@ -265,8 +261,8 @@ public class IdCardUtil {
     /**
      * 数字验证
      *
-     * @param str
-     * @return
+     * @param str 字符串
+     * @return 成功或者失败
      */
     private static boolean isDigital(String str) {
         return !str.matches("^[0-9]*$");
@@ -275,8 +271,8 @@ public class IdCardUtil {
     /**
      * 将身份证的每位和对应位的加权因子相乘之后，再得到和值
      *
-     * @param bit
-     * @return
+     * @param bit 因子数组
+     * @return 和值
      */
     private static int getPowerSum(int[] bit) {
 
@@ -299,7 +295,7 @@ public class IdCardUtil {
     /**
      * 将和值与11取模得到余数进行校验码判断
      *
-     * @param sum17
+     * @param sum17 和值
      * @return 校验位
      */
     private static String getCheckCodeBySum(int sum17) {
@@ -325,9 +321,9 @@ public class IdCardUtil {
     /**
      * 将字符数组转为整型数组
      *
-     * @param c
-     * @return
-     * @throws NumberFormatException
+     * @param c 字符数组
+     * @return 整形数组
+     * @throws NumberFormatException 数字异常
      */
     private static int[] converCharToInt(char[] c) throws NumberFormatException {
         int[] a = new int[c.length];

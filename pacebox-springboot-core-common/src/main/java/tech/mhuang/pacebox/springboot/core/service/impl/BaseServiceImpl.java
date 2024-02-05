@@ -1,6 +1,5 @@
 package tech.mhuang.pacebox.springboot.core.service.impl;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import tech.mhuang.pacebox.springboot.core.mapper.BaseMapper;
 import tech.mhuang.pacebox.springboot.core.service.BaseService;
 import tech.mhuang.pacebox.springboot.protocol.InsertInto;
@@ -17,8 +16,7 @@ import java.util.List;
  */
 public abstract class BaseServiceImpl<T extends Serializable, Id> implements BaseService<T, Id> {
 
-    @Autowired
-    private BaseMapper<T, Id> baseMapper;
+    private  BaseMapper<T, Id> baseMapper;
 
     public void setBaseMapper(BaseMapper<T, Id> baseMapper) {
         this.baseMapper = baseMapper;

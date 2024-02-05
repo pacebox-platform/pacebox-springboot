@@ -12,8 +12,6 @@ import jakarta.servlet.http.HttpServletResponse;
  */
 public class WebResponseStreamHeader extends ContentCachingResponseWrapper implements HttpServletResponse {
 
-    private final HttpServletResponse response;
-
     /**
      * Constructs a response adaptor wrapping the given response.
      *
@@ -22,6 +20,5 @@ public class WebResponseStreamHeader extends ContentCachingResponseWrapper imple
      */
     public WebResponseStreamHeader(HttpServletResponse response) {
         super(response);
-        this.response = response;
     }
 }

@@ -1,6 +1,5 @@
 package tech.mhuang.pacebox.springboot.auth;
 
-import com.alibaba.fastjson2.JSON;
 import io.jsonwebtoken.ExpiredJwtException;
 import jakarta.servlet.Filter;
 import jakarta.servlet.FilterChain;
@@ -20,11 +19,13 @@ import tech.mhuang.pacebox.core.util.StringUtil;
 import tech.mhuang.pacebox.jwt.admin.JwtFramework;
 import tech.mhuang.pacebox.jwt.admin.bean.Jwt;
 import tech.mhuang.pacebox.springboot.core.constans.Global;
+import tech.mhuang.pacebox.springboot.core.jackson.JsonUtil;
 import tech.mhuang.pacebox.springboot.core.local.GlobalHeaderThreadLocal;
 import tech.mhuang.pacebox.springboot.core.servlet.WebServletRequest;
 import tech.mhuang.pacebox.springboot.core.spring.start.SpringContextHolder;
 import tech.mhuang.pacebox.springboot.core.spring.util.DataUtil;
 import tech.mhuang.pacebox.springboot.core.spring.util.IpUtil;
+import tech.mhuang.pacebox.springboot.core.spring.util.SpringServletUtil;
 import tech.mhuang.pacebox.springboot.protocol.GlobalHeader;
 import tech.mhuang.pacebox.springboot.protocol.Result;
 
@@ -48,17 +49,14 @@ public class AuthFilter implements Filter {
     private String defaultAuthTypeValue;
 
 
-    private final String BASIC = "Basic";
-
     @Override
     public void init(FilterConfig filterConfig) {
     }
 
     @Override
     public void doFilter(ServletRequest req, ServletResponse response, FilterChain chain) throws IOException, ServletException {
-        if (req instanceof HttpServletRequest) {
+        if (req instanceof WebServletRequest request) {
             try {
-                WebServletRequest request = (WebServletRequest) req;
                 logger.debug("请求的URL:{},请求类型:{}", request.getRequestURL().toString(), request.getMethod());
                 GlobalHeader globalHeader = new GlobalHeader();
                 globalHeader.setIp(IpUtil.getIp(request));
@@ -88,12 +86,13 @@ public class AuthFilter implements Filter {
                     auth = request.getHeader(jwtBean.getType());
                     headerName = jwtBean.getHeaderName();
                 }
+                String BASIC = "Basic";
                 if (StringUtil.isBlank(auth)) {
                     GlobalHeaderThreadLocal.set(globalHeader);
-                    request.putHeader(Global.GLOBAL_HEADER, JSON.toJSONString(globalHeader));
+                    request.putHeader(Global.GLOBAL_HEADER, JsonUtil.toString(globalHeader));
                 } else if (StringUtil.indexOf(auth, BASIC) == 0) {
                     GlobalHeaderThreadLocal.set(globalHeader);
-                    request.putHeader(Global.GLOBAL_HEADER, JSON.toJSONString(globalHeader));
+                    request.putHeader(Global.GLOBAL_HEADER, JsonUtil.toString(globalHeader));
                 } else if (StringUtil.length(auth) > headerName.length()) {
                     logger.debug("当前调用的token:{}", auth);
                     String token = StringUtil.substringAfter(auth, headerName);
@@ -105,15 +104,15 @@ public class AuthFilter implements Filter {
                             globalHeader.setCompanyId((String) claimMap.get(Global.COMPANY_ID));
                             globalHeader.setUserId((String) claimMap.get(Global.USER_ID));
                             GlobalHeaderThreadLocal.set(globalHeader);
-                            request.putHeader(Global.GLOBAL_HEADER, JSON.toJSONString(globalHeader));
+                            request.putHeader(Global.GLOBAL_HEADER, JsonUtil.toString(globalHeader));
                         } else {
                             throw new BusinessException(Result.TOKEN_EXPIRED, Result.TOKEN_IS_VALID_MSG);
                         }
                     } catch (ExpiredJwtException e) {
-                        logger.error("token已过期:{}", e);
+                        logger.error("token已过期", e);
                         throw new BusinessException(Result.TOKEN_EXPIRED, Result.TOKEN_EXPIRED_MSG);
                     } catch (Exception e) {
-                        logger.error("token异常:{}", e);
+                        logger.error("token异常", e);
                         throw new BusinessException(Result.TOKEN_EXPIRED, Result.TOKEN_IS_VALID_MSG);
                     }
                 } else {
@@ -140,8 +139,7 @@ public class AuthFilter implements Filter {
         errResponse.setHeader("Pragma", "no-cache");
         errResponse.setContentType("application/json;charset=utf-8");
         Result<?> result = DataUtil.copyTo(e, Result.class);
-        errResponse.getWriter().write(JSON.toJSONString(result));
-        errResponse.getWriter().flush();
+        SpringServletUtil.write(errResponse, JsonUtil.toString(result));
     }
 
     @Override

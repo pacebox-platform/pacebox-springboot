@@ -1,6 +1,5 @@
 package tech.mhuang.pacebox.springboot.payment.ali;
 
-import com.alibaba.fastjson2.JSON;
 import com.alipay.api.AlipayApiException;
 import com.alipay.api.AlipayClient;
 import com.alipay.api.DefaultAlipayClient;
@@ -13,7 +12,9 @@ import com.alipay.api.response.AlipayFundTransToaccountTransferResponse;
 import com.alipay.api.response.AlipayTradeAppPayResponse;
 import com.alipay.api.response.AlipayTradeRefundResponse;
 import tech.mhuang.pacebox.core.exception.BusinessException;
+import tech.mhuang.pacebox.core.charset.CharsetType;
 import tech.mhuang.pacebox.core.util.StringUtil;
+import tech.mhuang.pacebox.springboot.core.jackson.JsonUtil;
 import tech.mhuang.pacebox.springboot.payment.dto.AliPayDTO;
 import tech.mhuang.pacebox.springboot.payment.dto.AliRefundDTO;
 import tech.mhuang.pacebox.springboot.payment.dto.AliTransDTO;
@@ -31,7 +32,6 @@ public class AlipayServer {
 
     private static final String GATEWAY = "https://openapi.alipay.com/gateway.do";
     private static final String FORMAT = "json";
-    private static final String CHARSET = "UTF-8";
     private static final String SIGN_TYPE = "RSA2";
     private static final String PRODUCT_CODE = "QUICK_MSECURITY_PAY";
 
@@ -93,7 +93,7 @@ public class AlipayServer {
         if (StringUtil.isNotBlank(dto.getRemark())) {
             contentMap.put("remark", dto.getRemark());
         }
-        request.setBizContent(JSON.toJSONString(contentMap));
+        request.setBizContent(JsonUtil.toString(contentMap));
         return alipayClient.execute(request);
     }
 
@@ -121,7 +121,7 @@ public class AlipayServer {
     }
 
     public static AlipayClient getClient(String appId, String rsaPrivateKey, String rsaPublicKey, String proxyIp, int proxyPort) {
-        return getClient(GATEWAY, appId, rsaPrivateKey, FORMAT, CHARSET, rsaPublicKey, SIGN_TYPE, proxyIp, proxyPort);
+        return getClient(GATEWAY, appId, rsaPrivateKey, FORMAT, CharsetType.UTF_8_NAME, rsaPublicKey, SIGN_TYPE, proxyIp, proxyPort);
     }
 
     public static AlipayClient getClient(String gateway, String appId, String rsaPrivateKey, String format, String charset, String rsaPublicKey, String signType, String proxyIp, int proxyPort) {

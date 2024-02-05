@@ -44,16 +44,18 @@ public class CommonExceptionHandler {
         Result<T> result = new Result<>();
         int code = Result.SYS_FAILD;
         String message, field = null;
-        if (e instanceof BusinessException business) {
-            code = business.getCode();
-            message = business.getMessage();
-        } else if (e instanceof BindException bindException) {
-            field = bindException.getAllErrors().get(0).getCode();
-            message = bindException.getAllErrors().get(0).getDefaultMessage();
-        } else if (e instanceof HttpRequestMethodNotSupportedException) {
-            message = notSupportedMessage + request.getMethod();
-        } else {
-            message = systemErrorMessage;
+        switch (e) {
+            case BusinessException business -> {
+                code = business.getCode();
+                message = business.getMessage();
+            }
+            case BindException bindException -> {
+                field = bindException.getAllErrors().getFirst().getCode();
+                message = bindException.getAllErrors().getFirst().getDefaultMessage();
+            }
+            case HttpRequestMethodNotSupportedException ignored ->
+                    message = notSupportedMessage + request.getMethod();
+            default -> message = systemErrorMessage;
         }
         result.setField(field);
         result.setCode(code);

@@ -11,8 +11,6 @@ import jakarta.servlet.http.HttpServletResponseWrapper;
  */
 public class WebResponseHeader extends HttpServletResponseWrapper implements HttpServletResponse {
 
-    private final HttpServletResponse response;
-
     /**
      * Constructs a response adaptor wrapping the given response.
      *
@@ -21,6 +19,5 @@ public class WebResponseHeader extends HttpServletResponseWrapper implements Htt
      */
     public WebResponseHeader(HttpServletResponse response) {
         super(response);
-        this.response = response;
     }
 }

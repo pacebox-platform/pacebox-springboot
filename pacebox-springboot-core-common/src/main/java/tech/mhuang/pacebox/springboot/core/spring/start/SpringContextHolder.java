@@ -238,7 +238,7 @@ public class SpringContextHolder implements ApplicationContextAware {
      * @param beanName bean名称
      * @since 2021.0.5.1
      */
-    public static void unregisterBean(String beanName) {
+    public static void unRegisterBean(String beanName) {
         final ConfigurableListableBeanFactory factory = (DefaultListableBeanFactory) getBeanFactory();
         if (factory instanceof DefaultSingletonBeanRegistry registry) {
             registry.destroySingleton(beanName);
@@ -266,4 +266,5 @@ public class SpringContextHolder implements ApplicationContextAware {
     public static void publishEvent(Object event) {
         applicationContext.publishEvent(event);
     }
+
 }

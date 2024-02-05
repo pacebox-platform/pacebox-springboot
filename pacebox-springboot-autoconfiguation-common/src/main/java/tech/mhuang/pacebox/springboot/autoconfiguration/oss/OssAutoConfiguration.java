@@ -56,17 +56,15 @@ public class OssAutoConfiguration {
      */
     private void configure(OssTemplate ossTemplate) {
         Map<String, OssFieldProperties> handlerMap = properties.getBeanMap();
-        Set<String> keys = handlerMap.keySet();
-        for (String key : keys) {
-            OssFieldProperties fieldProperties = handlerMap.get(key);
+        handlerMap.forEach((key,fieldProperties)->{
             try {
                 BaseOssHandler handler = fieldProperties.getDriver().getDeclaredConstructor().newInstance();
-                handler.setProperties(handlerMap.get(key));
+                handler.setProperties(fieldProperties);
                 ossTemplate.addHandler(key, handler);
             } catch (Exception e) {
                 log.error("获取OSS处理类失败", e);
             }
-        }
+        });
     }
 
     /**

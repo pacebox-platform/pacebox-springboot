@@ -12,10 +12,10 @@ import lombok.Data;
 @Data
 public class PageDTO {
 
-    @Schema(description = "每页行数,默认10行")
+    @Schema(description = "每页行数,默认10行", example = "10")
     Integer rows = 10;
 
-    @Schema(description = "开始页数,默认从第一页开始")
+    @Schema(description = "开始页数,默认从第一页开始",example = "1")
     Integer start = 1;
 
     @Schema(description = "最后id数")

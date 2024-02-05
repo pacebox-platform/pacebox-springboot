@@ -123,8 +123,8 @@ public class DataUtil extends BeanUtils {
      *                                   比如 User类中有个userName的字段。你现在不知道类名，可通过 DataUtils.getValueByModelKey(user,"username",String.class)
      */
     public static <E> E getValueByModelKey(Object model, String key, Class<E> valueClass) throws InvocationTargetException, IllegalAccessException {
-        Object result = null;
-        Class source = model.getClass();
+        E result = null;
+        Class<?> source = model.getClass();
         PropertyDescriptor sourceKeyPd = getPropertyDescriptor(source, key);
         if (sourceKeyPd != null) {
             Method readMethod = sourceKeyPd.getReadMethod();
@@ -132,14 +132,13 @@ public class DataUtil extends BeanUtils {
                 if (!Modifier.isPublic(readMethod.getDeclaringClass().getModifiers())) {
                     readMethod.setAccessible(true);
                 }
-                result = readMethod.invoke(model);
+                result = (E) readMethod.invoke(model);
                 if (!Modifier.isPublic(readMethod.getDeclaringClass().getModifiers())) {
                     readMethod.setAccessible(false);
                 }
-
             }
         }
-        return (E) result;
+        return result;
     }
 
     /**
@@ -197,13 +196,13 @@ public class DataUtil extends BeanUtils {
                 return null;
             }
 
-            Class target = e.getClass();
+            Class<?> target = e.getClass();
             PropertyDescriptor[] targetPds = getPropertyDescriptors(target);
             for (PropertyDescriptor targetPd : targetPds) {
                 Method writeMethod = targetPd.getWriteMethod();
                 if (writeMethod != null) {
                     for (Object obj : sourceList) {
-                        Class source = obj.getClass();
+                        Class<?> source = obj.getClass();
 
                         PropertyDescriptor sourceKeyPd = BeanUtils.getPropertyDescriptor(source, fieldKey);
                         if (sourceKeyPd != null) {
@@ -287,7 +286,7 @@ public class DataUtil extends BeanUtils {
     public static Set<String> getNullPropertyNames(Object source) {
         final BeanWrapper src = new BeanWrapperImpl(source);
         java.beans.PropertyDescriptor[] pds = src.getPropertyDescriptors();
-        Set<String> emptyNames = new HashSet();
+        Set<String> emptyNames = new HashSet<>();
         for (java.beans.PropertyDescriptor pd : pds) {
             //check if value of this property is null then add it to the collection
             Object srcValue = src.getPropertyValue(pd.getName());

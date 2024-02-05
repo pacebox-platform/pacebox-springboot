@@ -1,6 +1,6 @@
 package tech.mhuang.pacebox.springboot.wechat.wechat.common.model.message.child;
 
-import com.alibaba.fastjson2.annotation.JSONField;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import tech.mhuang.pacebox.springboot.wechat.wechat.common.consts.WechatConsts;
@@ -22,13 +22,13 @@ public class Music extends BaseChildMessage implements Serializable {
     @Serial
     private static final long serialVersionUID = 1L;
 
-    @JSONField(name = WechatConsts.MUSICURL)
+    @JsonProperty(WechatConsts.MUSICURL)
     private String musicUrl;
 
-    @JSONField(name = WechatConsts.HQMUSICURL)
+    @JsonProperty(WechatConsts.HQMUSICURL)
     private String hqMusicUrl;
 
-    @JSONField(name = WechatConsts.THUMB_MEDIA_URL)
+    @JsonProperty(WechatConsts.THUMB_MEDIA_URL)
     private String thumbMediaId;
 
     public static Music setMusicMessage(String title, String descption, String musicUrl, String hqMusicUrl, String thumbMediaId) {

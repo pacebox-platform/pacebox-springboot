@@ -1,6 +1,7 @@
 package tech.mhuang.pacebox.springboot.wechat.wechat.common.model.message;
 
-import com.alibaba.fastjson2.annotation.JSONField;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.Data;
 import tech.mhuang.pacebox.core.timer.SystemClock;
 import tech.mhuang.pacebox.springboot.wechat.wechat.common.consts.WechatConsts;
@@ -20,16 +21,16 @@ public abstract class BaseMessage implements Serializable {
     @Serial
     private static final long serialVersionUID = 1L;
 
-    @JSONField(name = WechatConsts.TOUSER)
+    @JsonProperty(WechatConsts.TOUSER)
     private String toUserName;
 
-    @JSONField(serialize = false)
+    @JsonIgnore
     private String fromUserName;
 
-    @JSONField(serialize = false)
+    @JsonIgnore
     private Long createTime;
 
-    @JSONField(name = WechatConsts.MSGTYPE)
+    @JsonProperty(WechatConsts.MSGTYPE)
     private String msgType = WechatConsts.NULL_STR;
 
     public BaseMessage() {

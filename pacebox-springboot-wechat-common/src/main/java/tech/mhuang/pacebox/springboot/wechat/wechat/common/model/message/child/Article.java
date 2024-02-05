@@ -1,6 +1,6 @@
 package tech.mhuang.pacebox.springboot.wechat.wechat.common.model.message.child;
 
-import com.alibaba.fastjson2.annotation.JSONField;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.thoughtworks.xstream.annotations.XStreamAlias;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -24,7 +24,7 @@ public class Article extends BaseChildMessage implements Serializable {
     @Serial
     private static final long serialVersionUID = 1L;
 
-    @JSONField(name = WechatConsts.PICURL)
+    @JsonProperty(WechatConsts.PICURL)
     private String picUrl;
 
     private String url;

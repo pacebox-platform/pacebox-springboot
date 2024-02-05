@@ -1,8 +1,8 @@
 package tech.mhuang.pacebox.springboot.payment.wechat.util;
 
+import tech.mhuang.pacebox.core.charset.CharsetType;
 import tech.mhuang.pacebox.core.util.CollectionUtil;
 
-import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.time.Instant;
 import java.util.Formatter;
@@ -36,7 +36,7 @@ public class PayCommonUtil {
             Map.Entry entry = (Map.Entry) e;
             String k = (String) entry.getKey();
             String v = (String) entry.getValue();
-            if (!"sign".equals(k) && null != v && !"".equals(v)) {
+            if (!"sign".equals(k) && null != v && !v.isEmpty()) {
                 sb.append(k).append("=").append(v).append("&");
             }
         }
@@ -74,7 +74,7 @@ public class PayCommonUtil {
             Map.Entry entry = (Map.Entry) e;
             String k = (String) entry.getKey();
             String v = (String) entry.getValue();
-            if (null != v && !"".equals(v) && !"sign".equals(k) && !"key".equals(k)) {
+            if (null != v && !v.isEmpty() && !"sign".equals(k) && !"key".equals(k)) {
                 sb.append(k).append("=").append(v).append("&");
             }
         }
@@ -89,7 +89,7 @@ public class PayCommonUtil {
         string1 = "jsapi_ticket=" + jsapiTicket + "&noncestr=" + nonceStr + "&timestamp=" + timestamp + "&url=" + url;
         MessageDigest crypt = MessageDigest.getInstance("SHA-1");
         crypt.reset();
-        crypt.update(string1.getBytes(StandardCharsets.UTF_8));
+        crypt.update(string1.getBytes(CharsetType.UTF_8_NAME));
         signature = byteToHex(crypt.digest());
 
         ret.put("url", url);

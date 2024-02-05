@@ -14,12 +14,7 @@ import java.util.regex.Pattern;
  */
 public class TraceOpenFeignRequestInterceptor implements RequestInterceptor {
 
-    private final Tracer tracer;
-    private final Pattern skipPattern;
-
     public TraceOpenFeignRequestInterceptor(Tracer tracer, Pattern compile) {
-        this.tracer = tracer;
-        this.skipPattern = compile;
     }
 
     @Override

@@ -1,10 +1,9 @@
 package tech.mhuang.pacebox.springboot.redis.commands;
 
-import com.alibaba.fastjson2.JSON;
-import com.alibaba.fastjson2.JSONArray;
 import org.springframework.data.redis.core.RedisTemplate;
 import tech.mhuang.pacebox.core.util.CollectionUtil;
 import tech.mhuang.pacebox.core.util.StringUtil;
+import tech.mhuang.pacebox.springboot.core.jackson.JsonUtil;
 
 import java.util.Collection;
 import java.util.HashMap;
@@ -23,7 +22,7 @@ import java.util.stream.Collectors;
 public class RedisExtCommands extends AbstractBaseRedisCommands {
 
     public void setRedisTemplate(RedisTemplate<String, ?> redisTemplate) {
-        this.baseTempalte = redisTemplate;
+        this.baseRedisTemplate = redisTemplate;
     }
 
     @Override
@@ -47,7 +46,7 @@ public class RedisExtCommands extends AbstractBaseRedisCommands {
         if (StringUtil.isEmpty(value)) {
             return null;
         }
-        return JSON.parseObject(value, clazz);
+        return JsonUtil.toData(value, clazz);
     }
 
     @Override
@@ -61,7 +60,7 @@ public class RedisExtCommands extends AbstractBaseRedisCommands {
         if (StringUtil.isEmpty(value)) {
             return null;
         }
-        return JSON.parseArray(value, clazz);
+        return JsonUtil.toList(value, clazz);
     }
 
     @Override
@@ -71,7 +70,7 @@ public class RedisExtCommands extends AbstractBaseRedisCommands {
             return null;
         }
         return value.parallelStream().map(
-                val -> JSON.parseObject(val, clazz)
+                val -> JsonUtil.toData(val, clazz)
         ).collect(Collectors.toList());
     }
 
@@ -79,7 +78,7 @@ public class RedisExtCommands extends AbstractBaseRedisCommands {
     public <T> Map<String, T> hgetAll(int index, String key, Class<T> clazz) {
         Map<String, String> map = hgetall(index, key);
         Map<String, T> result = new HashMap<>(map.size());
-        map.forEach((mapKey, mapValue) -> result.put(mapKey, JSON.parseObject(mapValue, clazz)));
+        map.forEach((mapKey, mapValue) -> result.put(mapKey, JsonUtil.toData(mapValue, clazz)));
         return result;
     }
 
@@ -89,7 +88,7 @@ public class RedisExtCommands extends AbstractBaseRedisCommands {
         if (StringUtil.isEmpty(value)) {
             return null;
         }
-        return JSON.parseObject(value, clazz);
+        return JsonUtil.toData(value, clazz);
     }
 
     @Override
@@ -98,14 +97,14 @@ public class RedisExtCommands extends AbstractBaseRedisCommands {
         if (StringUtil.isEmpty(value)) {
             return null;
         }
-        return JSON.parseObject(value, clazz);
+        return JsonUtil.toData(value, clazz);
     }
 
     @Override
     public <T> Map<String, T> hgetAll(String key, Class<T> clazz) {
         Map<String, String> map = hgetall(key);
         Map<String, T> result = new HashMap<>(map.size());
-        map.forEach((mapKey, mapValue) -> result.put(mapKey, JSON.parseObject(mapValue, clazz)));
+        map.forEach((mapKey, mapValue) -> result.put(mapKey, JsonUtil.toData(mapValue, clazz)));
         return result;
     }
 
@@ -113,10 +112,7 @@ public class RedisExtCommands extends AbstractBaseRedisCommands {
     public <T> Map<String, List<T>> hgetAllList(String key, Class<T> clazz) {
         Map<String, String> map = hgetall(key);
         Map<String, List<T>> result = new HashMap<>(map.size());
-        map.forEach((mapKey, mapValue) -> {
-            JSONArray jsonArray = JSON.parseArray(mapValue);
-            result.put(mapKey, jsonArray.toJavaList(clazz));
-        });
+        map.forEach((mapKey, mapValue) -> result.put(mapKey, JsonUtil.toList(mapValue, clazz)));
         return result;
     }
 
@@ -124,10 +120,7 @@ public class RedisExtCommands extends AbstractBaseRedisCommands {
     public <T> Map<String, List<T>> hgetAllList(int index, String key, Class<T> clazz) {
         Map<String, String> map = hgetall(index, key);
         Map<String, List<T>> result = new HashMap<>(map.size());
-        map.forEach((mapKey, mapValue) -> {
-            JSONArray jsonArray = JSON.parseArray(mapValue);
-            result.put(mapKey, jsonArray.toJavaList(clazz));
-        });
+        map.forEach((mapKey, mapValue) -> result.put(mapKey, JsonUtil.toList(mapValue, clazz)));
         return result;
     }
 
@@ -138,13 +131,13 @@ public class RedisExtCommands extends AbstractBaseRedisCommands {
             return null;
         }
         return value.parallelStream().map(
-                val -> JSON.parseObject(val, clazz)
+                val -> JsonUtil.toData(val, clazz)
         ).collect(Collectors.toList());
     }
 
     @Override
     public <T> T executeRedisCommand(RedisCommand<T> redisCommand) {
-        return redisCommand.executeCommand(this.baseTempalte);
+        return redisCommand.executeCommand(this.baseRedisTemplate);
     }
 
     @Override
@@ -159,7 +152,7 @@ public class RedisExtCommands extends AbstractBaseRedisCommands {
             return null;
         }
         return value.parallelStream().map(
-                val -> JSON.parseObject(val, clazz)
+                val -> JsonUtil.toData(val, clazz)
         ).collect(Collectors.toList());
     }
 
@@ -167,6 +160,4 @@ public class RedisExtCommands extends AbstractBaseRedisCommands {
     public <T> Set<T> scan(String pattern, int count, Class<T> clazz) {
         return scan(defaultDbIndex, pattern, count, clazz);
     }
-
-
 }

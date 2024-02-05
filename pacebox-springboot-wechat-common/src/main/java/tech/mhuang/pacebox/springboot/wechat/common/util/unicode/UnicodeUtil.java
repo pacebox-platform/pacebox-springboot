@@ -1,5 +1,7 @@
 package tech.mhuang.pacebox.springboot.wechat.common.util.unicode;
 
+import tech.mhuang.pacebox.core.exception.BusinessException;
+
 import java.io.UnsupportedEncodingException;
 
 /**
@@ -31,8 +33,7 @@ public class UnicodeUtil {
             }
             return out.toString().toUpperCase();
         } catch (UnsupportedEncodingException e) {
-            e.printStackTrace();
-            return null;
+            throw new BusinessException(e);
         }
     }
 

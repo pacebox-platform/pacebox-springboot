@@ -1,6 +1,7 @@
 package tech.mhuang.pacebox.springboot.wechat.wechat.common.model.message;
 
-import com.alibaba.fastjson2.annotation.JSONField;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.thoughtworks.xstream.annotations.XStreamOmitField;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -27,10 +28,10 @@ public class ArticleResMessage extends BaseMessage implements Serializable {
 
     private Integer articleCount = 0;
 
-    @JSONField(serialize = false)
+    @JsonIgnore
     private List<Article> articles = new ArrayList<>();
 
-    @JSONField(name = WechatConsts.NEWS)
+    @JsonProperty(WechatConsts.NEWS)
     @XStreamOmitField
     private ArticleList articleList = new ArticleList();
 

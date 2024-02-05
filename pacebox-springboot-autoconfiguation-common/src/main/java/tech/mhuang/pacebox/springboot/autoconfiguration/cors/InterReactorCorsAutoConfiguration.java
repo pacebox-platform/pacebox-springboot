@@ -35,13 +35,7 @@ public class InterReactorCorsAutoConfiguration {
     @Order(Integer.MIN_VALUE)
     public CorsWebFilter corsWebFilter() {
         UrlBasedCorsConfigurationSource urlBasedCorsConfigurationSource = new UrlBasedCorsConfigurationSource();
-        CorsConfiguration corsConfiguration = new CorsConfiguration();
-        corsConfiguration.setAllowCredentials(properties.isAllowCredentials());
-        corsConfiguration.setAllowedOriginPatterns(Arrays.asList(properties.getAllowedOriginPatterns()));
-        corsConfiguration.setAllowedHeaders(Arrays.asList(properties.getHeaders()));
-        corsConfiguration.setAllowedMethods(Arrays.asList(properties.getMethods()));
-        corsConfiguration.setMaxAge(properties.getMaxAge());
-        urlBasedCorsConfigurationSource.registerCorsConfiguration(properties.getMappings(), corsConfiguration);
+        urlBasedCorsConfigurationSource.registerCorsConfiguration(properties.getMappings(), CorsConfigurationUtil.build(properties));
         return new CorsWebFilter(urlBasedCorsConfigurationSource);
     }
 }

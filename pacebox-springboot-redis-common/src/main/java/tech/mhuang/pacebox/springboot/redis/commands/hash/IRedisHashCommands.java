@@ -38,7 +38,7 @@ public interface IRedisHashCommands {
      * @param params 多个值和字段（Map格式）
      * @return boolean
      */
-    boolean hmset(String key, Map<String, Object> params);
+    <T> boolean hmset(String key, Map<String, T> params);
 
     /**
      * 根获取这个key中选择的多个field值
@@ -89,7 +89,7 @@ public interface IRedisHashCommands {
      * @param params 多个值和字段（Map格式）
      * @return boolean
      */
-    boolean hmset(int index, String key, Map<String, Object> params);
+    <T> boolean hmset(int index, String key, Map<String, T> params);
 
     /**
      * hmset List

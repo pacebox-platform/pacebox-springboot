@@ -1,6 +1,5 @@
 package tech.mhuang.pacebox.springboot.auth.interceptor;
 
-import com.alibaba.fastjson2.JSON;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.Setter;
@@ -12,6 +11,7 @@ import tech.mhuang.pacebox.core.util.CollectionUtil;
 import tech.mhuang.pacebox.core.util.StringUtil;
 import tech.mhuang.pacebox.springboot.auth.constant.AuthConstant;
 import tech.mhuang.pacebox.springboot.core.constans.Global;
+import tech.mhuang.pacebox.springboot.core.jackson.JsonUtil;
 import tech.mhuang.pacebox.springboot.core.spring.start.SpringContextHolder;
 import tech.mhuang.pacebox.springboot.protocol.GlobalHeader;
 import tech.mhuang.pacebox.springboot.protocol.Result;
@@ -47,7 +47,7 @@ public class OpAuthInterceptor implements HandlerInterceptor {
                     if (!flag) {
                         String headJson = request.getHeader(Global.GLOBAL_HEADER);
                         if (StringUtil.isNotBlank(headJson)) {
-                            GlobalHeader globalHeader = JSON.parseObject(headJson, GlobalHeader.class);
+                            GlobalHeader globalHeader = JsonUtil.toData(headJson, GlobalHeader.class);
                             if (StringUtil.isNotBlank(globalHeader.getToken())) {
                                 flag = this.checkUrlPower(globalHeader.getUserId(), request);
                                 if (!flag) {
@@ -66,12 +66,12 @@ public class OpAuthInterceptor implements HandlerInterceptor {
                     }
                 }
             } catch (BusinessException e) {
-                log.error("检查权限异常{}", e);
+                log.error("检查权限异常", e);
                 this.writeJson(e.getCode(), e.getMessage(), response);
                 return false;
             } catch (Exception e) {
                 this.writeJson(Result.SYS_FAILD, "授权失败！", response);
-                log.error("检查权限异常{}", e);
+                log.error("检查权限异常", e);
                 return false;
             }
         }
@@ -81,27 +81,20 @@ public class OpAuthInterceptor implements HandlerInterceptor {
     /**
      * 检查地址是否不需要登录
      *
-     * @param uri
+     * @param uri url
      * @return boolean
-     * @Title: checkUrlIsNotLogin
      */
     private boolean checkUrlIsNotLogin(String uri) {
         //检查路径权限
         IRedisExtCommands repository = SpringContextHolder.getBean(IRedisExtCommands.class);
-        boolean filterFlag = false;
         log.debug("开始检查请求的URI:{}是否不需要登录", uri);
-        filterFlag = isFilterFlag(uri, repository, false, AuthConstant.NOT_LOGIN_VIST_URLS_CACHEKEY);
-        return filterFlag;
+        return isFilterFlag(uri, repository, false, AuthConstant.NOT_LOGIN_VIST_URLS_CACHEKEY);
     }
 
     private boolean isFilterFlag(String uri, IRedisExtCommands repository, boolean filterFlag, String cacheExcludeKey) {
-        List<AuthExcludeUrl> vos =
-                repository.hgetList(redisDataBase, AuthConstant.AUTH_DICT_KEY, cacheExcludeKey, AuthExcludeUrl.class);
+        List<AuthExcludeUrl> vos = repository.hgetList(redisDataBase, AuthConstant.AUTH_DICT_KEY, cacheExcludeKey, AuthExcludeUrl.class);
         if (CollectionUtil.isNotEmpty(vos)) {
-            filterFlag =
-                    vos.parallelStream().anyMatch(vo ->
-                            (StringUtil.isNotBlank(vo.getUrl())
-                                    && (uri.startsWith(vo.getUrl()) || "*".equals(vo.getUrl()))));
+            filterFlag = vos.parallelStream().anyMatch(vo -> (StringUtil.isNotBlank(vo.getUrl()) && (uri.startsWith(vo.getUrl()) || "*".equals(vo.getUrl()))));
         }
         return filterFlag;
     }
@@ -109,31 +102,26 @@ public class OpAuthInterceptor implements HandlerInterceptor {
     /**
      * 写json数据
      *
-     * @param code
-     * @param message
-     * @param response
-     * @return void
-     * @throws Exception
-     * @Title: writeJson
-     * @Description: 写返回数据
+     * @param code     状态码
+     * @param message  信息
+     * @param response 返回
      */
     private void writeJson(int code, String message, HttpServletResponse response) {
         try {
-            Result result = new Result();
-            result.setCode(code);
-            result.setMessage(message);
+            Result result = Result.status(code,message);
             response.setContentType("application/json;charset=utf-8");
             response.setStatus(403);
-            response.getWriter().write(JSON.toJSONString(result));
+            response.getWriter().write(JsonUtil.toString(result));
             response.getWriter().flush();
         } catch (Exception ignored) {
         }
     }
 
     /**
-     * @return void
-     * @Title: checkUrlPower
-     * @Description:检查路径权限
+     * 检查路径权限
+     *
+     * @param userId      用户id
+     * @param httpRequest http请求
      */
     @SuppressWarnings("unchecked")
     private boolean checkUrlPower(String userId, HttpServletRequest httpRequest) {
@@ -142,9 +130,8 @@ public class OpAuthInterceptor implements HandlerInterceptor {
         log.debug("开始检查请求的URI:{}是否具有访问权限", url);
         //检查路径权限
         IRedisExtCommands repository = SpringContextHolder.getBean(IRedisExtCommands.class);
-        boolean filterFlag = false;
         String cacheExcludeKey = AuthConstant.EXCLUDE_VIST_URLS_CACHEKEY;
-        filterFlag = isFilterFlag(url, repository, false, cacheExcludeKey);
+        boolean filterFlag = isFilterFlag(url, repository, false, cacheExcludeKey);
         if (!filterFlag) {
             String cacheKey = AuthConstant.USER_VIST_URL_CACHEKEY;
             AuthUrl authUrl = repository.hget(redisDataBase, cacheKey, userId.concat("-").concat(url), AuthUrl.class);
@@ -174,7 +161,7 @@ public class OpAuthInterceptor implements HandlerInterceptor {
             }
         }
 
-        if (null != servletPath && !"".equals(servletPath)) {
+        if (null != servletPath && !servletPath.isEmpty()) {
             return servletPath;
         }
 
@@ -197,14 +184,13 @@ public class OpAuthInterceptor implements HandlerInterceptor {
      */
     public static String getUri(HttpServletRequest request) {
         // handle http dispatcher includes.
-        String uri = (String) request
-                .getAttribute("jakarta.servlet.include.servlet_path");
+        String uri = (String) request.getAttribute("jakarta.servlet.include.servlet_path");
         if (uri != null) {
             return uri;
         }
 
         uri = getServletPath(request);
-        if (uri != null && !"".equals(uri)) {
+        if (uri != null && !uri.isEmpty()) {
             return uri;
         }
 

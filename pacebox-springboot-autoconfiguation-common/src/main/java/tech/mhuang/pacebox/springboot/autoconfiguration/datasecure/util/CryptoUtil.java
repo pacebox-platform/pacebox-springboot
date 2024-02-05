@@ -1,12 +1,13 @@
 package tech.mhuang.pacebox.springboot.autoconfiguration.datasecure.util;
 
+import tech.mhuang.pacebox.core.codec.Base64;
+
 import javax.crypto.Cipher;
 import javax.crypto.KeyGenerator;
 import javax.crypto.SecretKey;
 import javax.crypto.spec.SecretKeySpec;
 import java.nio.charset.Charset;
 import java.security.SecureRandom;
-import java.util.Base64;
 
 /**
  * 加密解密工具类
@@ -70,9 +71,9 @@ public class CryptoUtil {
         cipher.init(type, key);
         if (type == Cipher.ENCRYPT_MODE) {
             byte[] byteContent = content.getBytes(coding);
-            return Base64.getEncoder().encodeToString(cipher.doFinal(byteContent));
+            return Base64.CODEC_UPPER.encode(cipher.doFinal(byteContent));
         } else {
-            byte[] byteContent = Base64.getDecoder().decode(content);
+            byte[] byteContent = Base64.CODEC_UPPER.decode(content);
             return new String(cipher.doFinal(byteContent), coding);
         }
     }

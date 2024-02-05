@@ -1,6 +1,7 @@
 package tech.mhuang.pacebox.springboot.autoconfiguration.rest;
 
 import lombok.AllArgsConstructor;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnBean;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
@@ -8,9 +9,12 @@ import org.springframework.cloud.client.loadbalancer.LoadBalanced;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.client.SimpleClientHttpRequestFactory;
+import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestTemplate;
 import tech.mhuang.pacebox.springboot.autoconfiguration.ConfigConsts;
+import tech.mhuang.pacebox.springboot.core.rest.MicroRestClient;
 import tech.mhuang.pacebox.springboot.core.rest.MicroRestTemplate;
+import tech.mhuang.pacebox.springboot.core.rest.SingleRestClient;
 import tech.mhuang.pacebox.springboot.core.rest.SingleRestTemplate;
 
 import java.net.InetSocketAddress;
@@ -36,11 +40,37 @@ public class RestAutoConfiguration {
         requestFactory.setReadTimeout(properties.getReadTimeOut());
         requestFactory.setConnectTimeout(properties.getConnectTimeOut());
         requestFactory.setChunkSize(properties.getChunkSize());
-        requestFactory.setBufferRequestBody(properties.getBufferRequestBody());
-        requestFactory.setOutputStreaming(properties.getOutputStreaming());
         return requestFactory;
     }
+    @AllArgsConstructor
+    @Configuration
+    @ConditionalOnProperty(prefix = ConfigConsts.REST_SINGLE, name = ConfigConsts.ENABLE, havingValue = ConfigConsts.TRUE)
+    @EnableConfigurationProperties(RestSingleProperties.class)
+    @ConditionalOnBean(SingleRestTemplate.class)
+    static class SingleRestClientConfiguration{
 
+        private final SingleRestTemplate singleRestTemplate;
+
+        @Bean
+        SingleRestClient singleRestClient(){
+            return new SingleRestClient(RestClient.builder(singleRestTemplate).build());
+        }
+    }
+
+    @AllArgsConstructor
+    @Configuration
+    @ConditionalOnProperty(prefix = ConfigConsts.REST_MICRO, name = ConfigConsts.ENABLE, havingValue = ConfigConsts.TRUE)
+    @EnableConfigurationProperties(RestSingleProperties.class)
+    @ConditionalOnBean(MicroRestTemplate.class)
+    static class MicroRestClientConfiguration{
+
+        private final MicroRestTemplate microRestTemplate;
+
+        @Bean
+        MicroRestClient microRestClient(){
+            return new MicroRestClient(RestClient.builder(microRestTemplate).build());
+        }
+    }
     @AllArgsConstructor
     @Configuration
     @ConditionalOnProperty(prefix = ConfigConsts.REST_SINGLE, name = ConfigConsts.ENABLE, havingValue = ConfigConsts.TRUE)

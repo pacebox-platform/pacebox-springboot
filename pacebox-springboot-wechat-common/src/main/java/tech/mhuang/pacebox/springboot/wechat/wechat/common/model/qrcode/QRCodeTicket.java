@@ -1,6 +1,6 @@
 package tech.mhuang.pacebox.springboot.wechat.wechat.common.model.qrcode;
 
-import com.alibaba.fastjson2.annotation.JSONField;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.Getter;
 import lombok.Setter;
 import tech.mhuang.pacebox.springboot.wechat.wechat.common.consts.WechatConsts;
@@ -48,7 +48,7 @@ public class QRCodeTicket implements Serializable {
      */
     @Setter
     @Getter
-    @JSONField(name = WechatConsts.ACTION_NAME)
+    @JsonProperty(WechatConsts.ACTION_NAME)
     private QRCODE_TYPE actionName;
 
     /**
@@ -56,7 +56,7 @@ public class QRCodeTicket implements Serializable {
      */
     @Setter
     @Getter
-    @JSONField(name = WechatConsts.EXPRICE_SECONDS)
+    @JsonProperty(WechatConsts.EXPRICE_SECONDS)
     private String expireSeconds;
 
     /**
@@ -64,7 +64,7 @@ public class QRCodeTicket implements Serializable {
      */
     @Setter
     @Getter
-    @JSONField(name = WechatConsts.ACTION_INFO)
+    @JsonProperty(WechatConsts.ACTION_INFO)
     private Map<String, Scene> actionInfo = new HashMap<>();
 
 
@@ -90,7 +90,7 @@ public class QRCodeTicket implements Serializable {
          */
         @Setter
         @Getter
-        @JSONField(name = WechatConsts.SCENE_ID)
+        @JsonProperty(WechatConsts.SCENE_ID)
         private String sceneId;
 
         /**
@@ -98,7 +98,7 @@ public class QRCodeTicket implements Serializable {
          */
         @Setter
         @Getter
-        @JSONField(name = WechatConsts.SCENE_STR)
+        @JsonProperty(WechatConsts.SCENE_STR)
         private String sceneStr;
     }
 }

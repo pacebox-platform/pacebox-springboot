@@ -1,6 +1,6 @@
 package tech.mhuang.pacebox.springboot.wechat.wechat.common.model.message.child;
 
-import com.alibaba.fastjson2.annotation.JSONField;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import tech.mhuang.pacebox.springboot.wechat.wechat.common.consts.WechatConsts;
 
 /**
@@ -11,7 +11,7 @@ import tech.mhuang.pacebox.springboot.wechat.wechat.common.consts.WechatConsts;
  */
 public class BaseOtherMessage {
 
-    @JSONField(name = WechatConsts.MEDIA_ID)
+    @JsonProperty(WechatConsts.MEDIA_ID)
     private String mediaId;
 
     public String getMediaId() {

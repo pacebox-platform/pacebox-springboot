@@ -1,9 +1,9 @@
 package tech.mhuang.pacebox.springboot.wechat.wechat.common.model.template;
 
-import com.alibaba.fastjson2.annotation.JSONField;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.Data;
 
+import java.io.Serial;
 import java.io.Serializable;
 import java.util.HashMap;
 import java.util.Map;
@@ -17,6 +17,7 @@ import java.util.Map;
 @Data
 public class Template implements Serializable {
 
+    @Serial
     private static final long serialVersionUID = 1L;
 
     /**
@@ -27,7 +28,6 @@ public class Template implements Serializable {
     /**
      * 模板id
      */
-    @JSONField(name = "template_id")
     @JsonProperty(value = "template_id")
     private String templateId = "";
 

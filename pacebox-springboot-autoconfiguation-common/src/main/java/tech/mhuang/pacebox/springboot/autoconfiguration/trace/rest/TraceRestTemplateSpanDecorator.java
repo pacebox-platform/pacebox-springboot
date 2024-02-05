@@ -4,11 +4,10 @@ import io.micrometer.tracing.Span;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpRequest;
 import org.springframework.http.client.ClientHttpResponse;
-import tech.mhuang.pacebox.core.exception.ExceptionUtil;
 import tech.mhuang.pacebox.core.io.IOUtil;
 
 import java.io.IOException;
-import java.util.Map;
+
 
 /**
  * restTemplate span埋点
@@ -17,7 +16,7 @@ import java.util.Map;
  * @since 1.0.0
  */
 @Slf4j
-public class TraceRestTemplateSpanDecorator  {
+public class TraceRestTemplateSpanDecorator {
 
 
     public void onRequest(HttpRequest request, Span span) {

@@ -6,6 +6,7 @@ import okhttp3.Request;
 import okhttp3.RequestBody;
 import okhttp3.Response;
 import tech.mhuang.pacebox.core.exception.BusinessException;
+import tech.mhuang.pacebox.core.charset.CharsetType;
 import tech.mhuang.pacebox.core.util.StringUtil;
 import tech.mhuang.pacebox.springboot.core.okhttp.OkHttpDataType;
 import tech.mhuang.pacebox.springboot.core.okhttp.OkhttpClientUtil;
@@ -91,7 +92,7 @@ public class WechatPayServer {
         }
 
         //密匙
-        String sign = PayCommonUtil.createSign("UTF-8", packageParams, dto.getApiKey());
+        String sign = PayCommonUtil.createSign(CharsetType.UTF_8_NAME, packageParams, dto.getApiKey());
         // 签名
         packageParams.put("sign", sign);
         String requestXml = PayCommonUtil.getRequestXml(packageParams);
@@ -161,7 +162,7 @@ public class WechatPayServer {
         if (JSAPI_MODE.equalsIgnoreCase(appMode)) {
             packageParams.put("openid", openid);
         }
-        String sign = PayCommonUtil.createSign("UTF-8", packageParams, apiKey);
+        String sign = PayCommonUtil.createSign(CharsetType.UTF_8_NAME, packageParams, apiKey);
         //密匙
         packageParams.put("sign", sign);
 

@@ -4,12 +4,12 @@ import org.jdom2.Document;
 import org.jdom2.Element;
 import org.jdom2.JDOMException;
 import org.jdom2.input.SAXBuilder;
+import tech.mhuang.pacebox.core.charset.CharsetType;
 import tech.mhuang.pacebox.core.util.CollectionUtil;
 
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStream;
-import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -25,23 +25,22 @@ public class XMLUtil {
     public static Map doXmlParse(String strxml) throws JDOMException, IOException {
         strxml = strxml.replaceFirst("encoding=\".*\"", "encoding=\"UTF-8\"");
 
-        if ("".equals(strxml)) {
+        if (strxml.isEmpty()) {
             return null;
         }
 
-        InputStream in = new ByteArrayInputStream(strxml.getBytes(StandardCharsets.UTF_8));
+        InputStream in = new ByteArrayInputStream(strxml.getBytes(CharsetType.UTF_8_NAME));
         SAXBuilder builder = new SAXBuilder();
         Document doc = builder.build(in);
         Element root = doc.getRootElement();
-        List list = root.getChildren();
+        List<Element> list = root.getChildren();
         Map m = CollectionUtil.capacity(HashMap.class, list.size());
-        for (Object o : list) {
-            Element e = (Element) o;
-            String k = e.getName();
+        for (Element o : list) {
+            String k = o.getName();
             String v;
-            List children = e.getChildren();
+            List<Element> children = o.getChildren();
             if (children.isEmpty()) {
-                v = e.getTextNormalize();
+                v = o.getTextNormalize();
             } else {
                 v = XMLUtil.getChildrenText(children);
             }

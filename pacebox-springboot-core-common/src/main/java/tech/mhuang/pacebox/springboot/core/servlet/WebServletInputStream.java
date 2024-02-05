@@ -2,8 +2,8 @@ package tech.mhuang.pacebox.springboot.core.servlet;
 
 import jakarta.servlet.ReadListener;
 import jakarta.servlet.ServletInputStream;
+
 import java.io.ByteArrayInputStream;
-import java.io.IOException;
 
 /**
  * input扩展支持重复读
@@ -13,11 +13,9 @@ import java.io.IOException;
  */
 public class WebServletInputStream extends ServletInputStream {
 
-    private final byte[] body;
     private final ByteArrayInputStream in;
 
     public WebServletInputStream(byte[] body) {
-        this.body = body;
         this.in = new ByteArrayInputStream(body);
     }
 

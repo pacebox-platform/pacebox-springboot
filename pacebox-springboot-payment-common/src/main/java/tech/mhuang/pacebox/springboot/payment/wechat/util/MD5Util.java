@@ -31,7 +31,7 @@ public class MD5Util {
         String resultString = origin;
         try {
             MessageDigest md = MessageDigest.getInstance("MD5");
-            if (charsetname == null || "".equals(charsetname)) {
+            if (charsetname == null || charsetname.isEmpty()) {
                 resultString = byteArrayToHexString(md.digest(resultString.getBytes()));
             } else {
                 resultString = byteArrayToHexString(md.digest(resultString.getBytes(charsetname)));

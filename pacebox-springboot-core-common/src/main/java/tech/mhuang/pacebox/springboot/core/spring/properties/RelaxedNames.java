@@ -225,14 +225,14 @@ public final class RelaxedNames implements Iterable<String> {
 
         private static String separatedToCamelCase(String value,
                                                    boolean caseInsensitive) {
-            if (value.length() == 0) {
+            if (value.isEmpty()) {
                 return value;
             }
             StringBuilder builder = new StringBuilder();
             for (String field : SEPARATED_TO_CAMEL_CASE_PATTERN.split(value)) {
                 field = (caseInsensitive ? field.toLowerCase() : field);
                 builder.append(
-                        builder.length() == 0 ? field : StringUtils.capitalize(field));
+                        builder.isEmpty() ? field : StringUtils.capitalize(field));
             }
             char lastChar = value.charAt(value.length() - 1);
             for (char suffix : SUFFIXES) {
@@ -255,7 +255,7 @@ public final class RelaxedNames implements Iterable<String> {
     public static RelaxedNames forCamelCase(String name) {
         StringBuilder result = new StringBuilder();
         for (char c : name.toCharArray()) {
-            result.append(Character.isUpperCase(c) && result.length() > 0
+            result.append(Character.isUpperCase(c) && !result.isEmpty()
                     && result.charAt(result.length() - 1) != '-'
                     ? "-" + Character.toLowerCase(c) : c);
         }

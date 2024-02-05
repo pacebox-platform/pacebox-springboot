@@ -1,11 +1,11 @@
 package tech.mhuang.pacebox.springboot.autoconfiguration.trace.okhttp;
 
-import com.alibaba.fastjson2.JSON;
 import io.micrometer.tracing.Span;
 import io.micrometer.tracing.Tracer;
 import okhttp3.Interceptor;
 import okhttp3.Request;
 import okhttp3.Response;
+import tech.mhuang.pacebox.springboot.core.jackson.JsonUtil;
 
 import java.io.IOException;
 import java.util.regex.Pattern;
@@ -47,14 +47,14 @@ public class TraceOkHttpInterceptor implements Interceptor {
             return chain.proceed(request);
         }
         Span span = tracer.nextSpan().name(COMPONENT_NAME).tag("request.method", request.method());
-        span.tag("request.header", JSON.toJSONString(request.headers()));
-        span.tag("request.body", JSON.toJSONString(request.body()));
+        span.tag("request.header", JsonUtil.toString(request.headers()));
+        span.tag("request.body", JsonUtil.toString(request.body()));
         span.tag("request.url", request.url().toString());
         span.tag("request.param", request.url().query());
         try (Tracer.SpanInScope ignored = this.tracer.withSpan(span.start())) {
             Response response = chain.proceed(request);
             span.tag("http.status", String.valueOf(response.code()));
-            span.tag("result", JSON.toJSONString(response.body()));
+            span.tag("result", JsonUtil.toString(response.body()));
             span.event("okhttpEnd");
             return response;
         } catch (IOException e) {

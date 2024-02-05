@@ -31,12 +31,7 @@ import java.util.Set;
 @ConditionalOnProperty(prefix = ConfigConsts.TRACE, name = ConfigConsts.ENABLE, havingValue = ConfigConsts.TRUE)
 public class TraceAutoConfiguration {
 
-    private final ObservationRegistry observationRegistry;
-    private final TraceProperties traceProperties;
-
     public TraceAutoConfiguration(ObservationRegistry observationRegistry, TraceProperties traceProperties) {
-        this.observationRegistry = observationRegistry;
-        this.traceProperties = traceProperties;
 
         Set<String> ignoreMethod = new HashSet<>();
 

@@ -23,12 +23,12 @@ public class XmlUtil {
         }
 
         Element root = doc.getRootElement();
-        Iterator iterator = root.elementIterator();
+        Iterator<Element> iterator = root.elementIterator();
         Map<String, Object> map = CollectionUtil.capacity(HashMap.class, 20);
         while (iterator.hasNext()) {
-            Element e = (Element) iterator.next();
-            List list = e.elements();
-            if (list.size() > 0) {
+            Element e = iterator.next();
+            List<Element> list = e.elements();
+            if (!list.isEmpty()) {
                 map.put(e.getName(), dom2Map(e));
             } else {
                 map.put(e.getName(), e.getText());
@@ -40,17 +40,16 @@ public class XmlUtil {
 
 
     public static Map dom2Map(Element e) {
-        List list = e.elements();
+        List<Element> list = e.elements();
         Map map = CollectionUtil.capacity(HashMap.class, list.size());
-        if (list.size() > 0) {
-            for (Object o : list) {
-                Element iter = (Element) o;
+        if (!list.isEmpty()) {
+            for (Element o : list) {
                 List mapList;
 
-                if (iter.elements().size() > 0) {
-                    Map m = dom2Map(iter);
-                    if (map.get(iter.getName()) != null) {
-                        Object obj = map.get(iter.getName());
+                if (!o.elements().isEmpty()) {
+                    Map m = dom2Map(o);
+                    if (map.get(o.getName()) != null) {
+                        Object obj = map.get(o.getName());
                         if (StringUtil.equals(obj.getClass().getName(), "java.util.ArrayList")) {
                             mapList = (List) obj;
                             mapList.add(m);
@@ -59,24 +58,24 @@ public class XmlUtil {
                             mapList.add(obj);
                             mapList.add(m);
                         }
-                        map.put(iter.getName(), mapList);
+                        map.put(o.getName(), mapList);
                     } else {
-                        map.put(iter.getName(), m);
+                        map.put(o.getName(), m);
                     }
                 } else {
-                    if (map.get(iter.getName()) != null) {
-                        Object obj = map.get(iter.getName());
+                    if (map.get(o.getName()) != null) {
+                        Object obj = map.get(o.getName());
                         if (StringUtil.equals(obj.getClass().getName(), "java.util.ArrayList")) {
                             mapList = (List) obj;
-                            mapList.add(iter.getText());
+                            mapList.add(o.getText());
                         } else {
                             mapList = new ArrayList();
                             mapList.add(obj);
-                            mapList.add(iter.getText());
+                            mapList.add(o.getText());
                         }
-                        map.put(iter.getName(), mapList);
+                        map.put(o.getName(), mapList);
                     } else {
-                        map.put(iter.getName(), iter.getText());
+                        map.put(o.getName(), o.getText());
                     }
                 }
             }

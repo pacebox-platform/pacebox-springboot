@@ -5,7 +5,7 @@
 
     <groupId>tech.mhuang.pacebox</groupId>
     <artifactId>pacebox-springboot</artifactId>
-    <version>2022.0.4.0</version>
+    <version>2023.0.0.0</version>
     <packaging>pom</packaging>
     <name>springboot component extension package</name>
     <url>https://gitee.com/pacebox/pacebox-springboot.git</url>
@@ -13,45 +13,46 @@
     <properties>
         <project.build.sourceEncoding>utf-8</project.build.sourceEncoding>
         <project.reporting.outputEncoding>utf-8</project.reporting.outputEncoding>
-        <java.version>17</java.version>
-        <pacebox.core.version>1.1.10-jdk17</pacebox.core.version>
-        <pacebox.jwt.version>1.0.11-jdk17</pacebox.jwt.version>
-        <pacebox.kafka.version>1.0.13-jdk17</pacebox.kafka.version>
-        <pacebox.elasticsearch.version>1.0.13-jdk17</pacebox.elasticsearch.version>
-        <knife4j.version>4.3.0</knife4j.version>
+        <java.version>21</java.version>
+        <pacebox.core.version>1.1.10-jdk21</pacebox.core.version>
+        <pacebox.jwt.version>1.0.11-jdk21</pacebox.jwt.version>
+        <pacebox.kafka.version>1.0.13-jdk21</pacebox.kafka.version>
+        <pacebox.elasticsearch.version>1.0.13-jdk21</pacebox.elasticsearch.version>
+        <knife4j.version>4.4.0</knife4j.version>
         <!-- Fix for CVE-2021-33813 -->
         <jdom.version>2.0.6.1</jdom.version>
         <dom4j.version>2.1.4</dom4j.version>
-        <mybatis.spring.boot.starter.version>3.0.2</mybatis.spring.boot.starter.version>
-        <alipay.sdk.java.version>4.38.50.ALL</alipay.sdk.java.version>
-        <zxing.core.version>3.5.2</zxing.core.version>
-        <fastjson.version>2.0.38</fastjson.version>
-        <netty.version>4.1.96.Final</netty.version>
-        <okhttp.version>4.11.0</okhttp.version>
-        <swagger.v3.version>2.2.15</swagger.v3.version>
+        <mybatis.spring.boot.starter.version>3.0.3</mybatis.spring.boot.starter.version>
+        <alipay.sdk.java.version>4.38.200.ALL</alipay.sdk.java.version>
+        <zxing.core.version>3.5.3</zxing.core.version>
+        <netty.version>4.1.106.Final</netty.version>
+        <okhttp.version>4.12.0</okhttp.version>
+        <swagger.v3.version>2.2.20</swagger.v3.version>
         <!-- sms begin -->
-        <pacebox.sms.version>1.0.11-jdk17</pacebox.sms.version>
-        <pacebox.sms.aliyun.version>1.0.5-jdk17</pacebox.sms.aliyun.version>
-        <pacebox.sms.jd.version>1.0.5-jdk17</pacebox.sms.jd.version>
-        <pacebox.sms.yunpian.version>1.0.5-jdk17</pacebox.sms.yunpian.version>
-        <pacebox.sms.qiniu.version>1.0.5-jdk17</pacebox.sms.qiniu.version>
-        <pacebox.sms.bdyun.version>1.0.5-jdk17</pacebox.sms.bdyun.version>
-        <pacebox.sms.tencent.version>1.0.5-jdk17</pacebox.sms.tencent.version>
+        <pacebox.sms.version>1.0.11-jdk21</pacebox.sms.version>
+        <pacebox.sms.aliyun.version>1.0.5-jdk21</pacebox.sms.aliyun.version>
+        <pacebox.sms.jd.version>1.0.5-jdk21</pacebox.sms.jd.version>
+        <pacebox.sms.yunpian.version>1.0.5-jdk21</pacebox.sms.yunpian.version>
+        <pacebox.sms.qiniu.version>1.0.5-jdk21</pacebox.sms.qiniu.version>
+        <pacebox.sms.bdyun.version>1.0.5-jdk21</pacebox.sms.bdyun.version>
+        <pacebox.sms.tencent.version>1.0.5-jdk21</pacebox.sms.tencent.version>
         <!-- sms end -->
         <!-- oss begin -->
-        <pacebox.oss.version>1.0.11-jdk17</pacebox.oss.version>
-        <pacebox.oss.aliyun.version>1.0.6-jdk17</pacebox.oss.aliyun.version>
-        <pacebox.oss.bdyun.version>1.0.6-jdk17</pacebox.oss.bdyun.version>
-        <pacebox.oss.ftp.version>1.0.6-jdk17</pacebox.oss.ftp.version>
-        <pacebox.oss.tencent.version>1.0.6-jdk17</pacebox.oss.tencent.version>
+        <pacebox.oss.version>1.0.11-jdk21</pacebox.oss.version>
+        <pacebox.oss.aliyun.version>1.0.6-jdk21</pacebox.oss.aliyun.version>
+        <pacebox.oss.bdyun.version>1.0.6-jdk21</pacebox.oss.bdyun.version>
+        <pacebox.oss.ftp.version>1.0.6-jdk21</pacebox.oss.ftp.version>
+        <pacebox.oss.tencent.version>1.0.6-jdk21</pacebox.oss.tencent.version>
         <!-- oss end -->
         <xstream.version>1.4.20</xstream.version>
         <p6spy.version>3.9.1</p6spy.version>
+        <pacebox.jackson.version>1.0.0-jdk21</pacebox.jackson.version>
+        <springcloud.version>2023.0.0</springcloud.version>
     </properties>
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>3.1.3</version>
+        <version>3.2.2</version>
     </parent>
     <dependencyManagement>
         <dependencies>
@@ -78,7 +79,7 @@
             <dependency>
                 <groupId>org.springframework.cloud</groupId>
                 <artifactId>spring-cloud-dependencies</artifactId>
-                <version>2022.0.3</version>
+                <version>${springcloud.version}</version>
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
@@ -127,11 +128,6 @@
                 <artifactId>knife4j-openapi3-jakarta-spring-boot-starter</artifactId>
                 <version>${knife4j.version}</version>
             </dependency>
-            <dependency>
-                <groupId>com.alibaba.fastjson2</groupId>
-                <artifactId>fastjson2</artifactId>
-                <version>${fastjson.version}</version>
-            </dependency>
             <!-- https://mvnrepository.com/artifact/com.thoughtworks.xstream/xstream -->
             <dependency>
                 <groupId>com.thoughtworks.xstream</groupId>
@@ -171,7 +167,11 @@
                 <version>${pacebox.oss.ftp.version}</version>
             </dependency>
             <!-- oss end -->
-
+            <dependency>
+                <groupId>tech.mhuang.pacebox</groupId>
+                <artifactId>pacebox-json-jackson</artifactId>
+                <version>${pacebox.jackson.version}</version>
+            </dependency>
             <!-- sms begin import -->
             <dependency>
                 <groupId>tech.mhuang.pacebox</groupId>
@@ -231,14 +231,14 @@
         </license>
     </licenses>
     <scm>
-        <url>http://gitee.com/pacebox/pacebox-springboot.git</url>
+        <url>https://gitee.com/pacebox/pacebox-springboot.git</url>
         <connection>scm:git:https://git@gitee.com/pacebox/pacebox-springboot.git</connection>
     </scm>
     <developers>
         <developer>
             <name>mhuang</name>
             <email>mhuang_email@163.com</email>
-            <url>http://mhuang.tech</url>
+            <url>https://mhuang.tech</url>
         </developer>
     </developers>
     <distributionManagement>

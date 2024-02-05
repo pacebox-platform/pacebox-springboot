@@ -1,5 +1,6 @@
 package tech.mhuang.pacebox.springboot.autoconfiguration.kafka;
 
+import tech.mhuang.pacebox.core.dict.BasicDict;
 import tech.mhuang.pacebox.kafka.admin.external.IKafkaConsumer;
 import tech.mhuang.pacebox.kafka.admin.external.IKafkaExternal;
 import tech.mhuang.pacebox.kafka.admin.external.IKafkaProducer;
@@ -35,7 +36,7 @@ public class SpringKafkaExternal implements IKafkaExternal {
      */
     @Override
     public IKafkaConsumer createConsumer(String key) {
-        IKafkaConsumer kafkaConsumer = SpringContextHolder.registerBean(key, DefaultKafkaConsumer.class);
+        IKafkaConsumer<BasicDict> kafkaConsumer = SpringContextHolder.registerBean(key, DefaultKafkaConsumer.class);
         kafkaConsumer.invoke(new SpringReflectInvoke());
         return kafkaConsumer;
     }

@@ -13,10 +13,9 @@ import tech.mhuang.pacebox.springboot.core.spring.pool.SpringThreadPool;
 @ConfigurationProperties(prefix = ConfigConsts.KAFKA_POOL)
 public class KafkaThreadPool extends SpringThreadPool {
 
-    private final String DEFAULT_NAME = "kafkaThreadPool";
-
     public KafkaThreadPool() {
         super();
+        String DEFAULT_NAME = "kafkaThreadPool";
         setBeanName(DEFAULT_NAME);
     }
 }

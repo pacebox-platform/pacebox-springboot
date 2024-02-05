@@ -1,6 +1,6 @@
 package tech.mhuang.pacebox.springboot.wechat.wechat.common.model.menu;
 
-import com.alibaba.fastjson2.annotation.JSONField;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.Data;
 import tech.mhuang.pacebox.springboot.wechat.wechat.common.consts.WechatConsts;
 
@@ -21,7 +21,7 @@ public class Menu implements Serializable {
     @Serial
     private static final long serialVersionUID = 1L;
 
-    @JSONField(name = WechatConsts.BUTTON)
+    @JsonProperty(WechatConsts.BUTTON)
     private List<Button> button = new LinkedList<>();
 
     public void buttonAdd(String type, String name, String key) {
@@ -39,6 +39,4 @@ public class Menu implements Serializable {
     public Button buttonAddSub(String subName, String type, String name, String key, String appId, String pagePath) {
         return Button.subButton(subName, type, name, key, appId, pagePath);
     }
-
-
 }

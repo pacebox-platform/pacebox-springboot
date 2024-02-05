@@ -45,15 +45,6 @@ public class RestProperties {
      * proxy type
      */
     private Proxy.Type proxyType = Proxy.Type.HTTP;
-    /**
-     * output streaming
-     */
-    private Boolean outputStreaming = false;
-
-    /**
-     * buffer req Body
-     */
-    private Boolean bufferRequestBody = true;
 
     /**
      * trunk size

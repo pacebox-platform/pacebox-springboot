@@ -1,26 +1,23 @@
 package tech.mhuang.pacebox.springboot.rediskafkamiddle;
 
-import com.alibaba.fastjson2.JSON;
 import org.aspectj.lang.JoinPoint;
 import org.aspectj.lang.annotation.Aspect;
 import org.aspectj.lang.annotation.Before;
 import org.aspectj.lang.annotation.Pointcut;
-import org.aspectj.lang.reflect.MethodSignature;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 import tech.mhuang.pacebox.core.util.StringUtil;
 import tech.mhuang.pacebox.kafka.global.exception.JkafkaException;
 import tech.mhuang.pacebox.kafka.producer.bean.KafkaMsg;
+import tech.mhuang.pacebox.springboot.core.jackson.JsonUtil;
+import tech.mhuang.pacebox.springboot.core.util.SpringAnnotationUtil;
 import tech.mhuang.pacebox.springboot.redis.commands.RedisExtCommands;
 import tech.mhuang.pacebox.springboot.redis.lock.DistributedLockHandler;
 import tech.mhuang.pacebox.springboot.redis.lock.Lock;
 import tech.mhuang.pacebox.springboot.rediskafkamiddle.annaotion.RedisKafka;
-
-import java.lang.reflect.Method;
 
 /**
  * 拦截Kafka进行处理
@@ -34,11 +31,6 @@ import java.lang.reflect.Method;
 public class RedisKafkaAspect {
 
     private final Logger logger = LoggerFactory.getLogger(getClass());
-
-
-    private final String CONSUMER = "-consumer";
-
-    private final String LOCK = "-lock-";
 
     private final RedisExtCommands redisExtCommands;
 
@@ -56,14 +48,7 @@ public class RedisKafkaAspect {
     }
 
     @Pointcut("@annotation(tech.mhuang.pacebox.springboot.rediskafkamiddle.annaotion.RedisKafka)")
-    private void kafkaMsgProcess() {
-    }
-
-    public static Boolean getMethodByRemark(MethodSignature methodSignature) {
-        Method method0 = methodSignature.getMethod();
-        RedisKafka rediksKafka = method0.getAnnotation(RedisKafka.class);
-        return rediksKafka.notRepeat();
-    }
+    private void kafkaMsgProcess() {}
 
     @Before("kafkaMsgProcess()")
     public void doBefore(JoinPoint joinPoint) {
@@ -71,8 +56,11 @@ public class RedisKafkaAspect {
         Object[] obj = joinPoint.getArgs();
         KafkaMsg kafkaMsg = (KafkaMsg) obj[0];
         Lock lock = new Lock();
+        String CONSUMER = "-consumer";
         try {
-            Boolean notRepeat = getMethodByRemark((MethodSignature) joinPoint.getSignature());
+            RedisKafka rediksKafka = SpringAnnotationUtil.getAnnotation(joinPoint, RedisKafka.class);
+            Boolean notRepeat = rediksKafka.notRepeat();
+            String LOCK = "-lock-";
             lock.setName(kafkaMsg.getTopic() + LOCK + kafkaMsg.getOffset());
             lock.setValue(kafkaMsg.getMsg().toString());
             if (distributedLockHandler.tryLock(lock, notRepeat)) {
@@ -80,7 +68,7 @@ public class RedisKafkaAspect {
                 if (StringUtil.isEmpty(value)) {
                     redisExtCommands.hset(redisKafkaDataBase, kafkaMsg.getTopic() + CONSUMER, "" + kafkaMsg.getOffset(), kafkaMsg.getMsg());
                 } else {
-                    logger.error("数据为：{}", JSON.toJSONString(kafkaMsg));
+                    logger.error("数据为：{}", JsonUtil.toString(kafkaMsg));
                     throw new JkafkaException("kafka这条消息已经处理过了！");
                 }
             }

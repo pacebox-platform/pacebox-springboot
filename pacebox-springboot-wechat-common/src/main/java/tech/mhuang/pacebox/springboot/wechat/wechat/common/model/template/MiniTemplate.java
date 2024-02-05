@@ -1,6 +1,6 @@
 package tech.mhuang.pacebox.springboot.wechat.wechat.common.model.template;
 
-import com.alibaba.fastjson2.annotation.JSONField;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.Data;
 
 import java.io.Serial;
@@ -28,7 +28,7 @@ public class MiniTemplate implements Serializable {
     /**
      * 模板id
      */
-    @JSONField(name = "template_id")
+    @JsonProperty("template_id")
     private String templateId = "";
 
     /**
@@ -39,14 +39,14 @@ public class MiniTemplate implements Serializable {
     /**
      * 表单场景
      */
-    @JSONField(name = "form_id")
+    @JsonProperty("form_id")
     private String formId;
 
 
     /**
      * 高亮文本
      */
-    @JSONField(name = "emphasis_keyword")
+    @JsonProperty("emphasis_keyword")
     private String emphasisKeyword;
 
     /**
