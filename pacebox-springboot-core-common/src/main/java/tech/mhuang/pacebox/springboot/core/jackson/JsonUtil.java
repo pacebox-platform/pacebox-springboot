@@ -16,7 +16,7 @@ public class JsonUtil {
     }
 
     public static <T> String toString(T data) {
-        return jsonConverter.toString();
+        return jsonConverter.toString(data);
     }
 
     public static <T> Map toMap(T data) {
