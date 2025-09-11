@@ -36,7 +36,7 @@ public class CommonExceptionHandler {
 
     @ResponseBody
     @ExceptionHandler(value = Exception.class)
-    public <T> Result<T>  defaultErrorHandler(HttpServletRequest request, Exception e) {
+    public <T> Result<T> defaultErrorHandler(HttpServletRequest request, Exception e) {
 
         logger.error("---Exception Handler---Host {} invokes url {} ERROR: {}",
                 request.getRemoteHost(), request.getRequestURL(), e.getMessage(), e);
@@ -53,8 +53,7 @@ public class CommonExceptionHandler {
                 field = bindException.getAllErrors().getFirst().getCode();
                 message = bindException.getAllErrors().getFirst().getDefaultMessage();
             }
-            case HttpRequestMethodNotSupportedException ignored ->
-                    message = notSupportedMessage + request.getMethod();
+            case HttpRequestMethodNotSupportedException ignored -> message = notSupportedMessage + request.getMethod();
             default -> message = systemErrorMessage;
         }
         result.setField(field);

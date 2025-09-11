@@ -1,7 +1,6 @@
 package tech.mhuang.pacebox.springboot.wechat.wechat.common.model.menu;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
-import lombok.Data;
 import tech.mhuang.pacebox.core.util.CollectionUtil;
 import tech.mhuang.pacebox.core.util.StringUtil;
 import tech.mhuang.pacebox.springboot.wechat.wechat.common.consts.WechatConsts;
@@ -18,7 +17,6 @@ import java.util.List;
  * @author mhuang
  * @since 1.0.0
  */
-@Data
 public class Button implements Serializable {
 
     @Serial
@@ -107,5 +105,69 @@ public class Button implements Serializable {
 
     public static Button add(String type, String name, String key, String appId, String pagePath) {
         return new Button(type, name, key, appId, pagePath);
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public String getType() {
+        return type;
+    }
+
+    public void setType(String type) {
+        this.type = type;
+    }
+
+    public String getKey() {
+        return key;
+    }
+
+    public void setKey(String key) {
+        this.key = key;
+    }
+
+    public String getUrl() {
+        return url;
+    }
+
+    public void setUrl(String url) {
+        this.url = url;
+    }
+
+    public String getMediaId() {
+        return mediaId;
+    }
+
+    public void setMediaId(String mediaId) {
+        this.mediaId = mediaId;
+    }
+
+    public List<Button> getSubButton() {
+        return subButton;
+    }
+
+    public void setSubButton(List<Button> subButton) {
+        this.subButton = subButton;
+    }
+
+    public String getAppid() {
+        return appid;
+    }
+
+    public void setAppid(String appid) {
+        this.appid = appid;
+    }
+
+    public String getPagepath() {
+        return pagepath;
+    }
+
+    public void setPagepath(String pagepath) {
+        this.pagepath = pagepath;
     }
 }

@@ -2,7 +2,8 @@ package tech.mhuang.pacebox.springboot.autoconfiguration.sms;
 
 
 import jakarta.annotation.PostConstruct;
-import lombok.extern.slf4j.Slf4j;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
@@ -30,9 +31,9 @@ import java.util.Set;
 @ConditionalOnClass(SmsOperation.class)
 @EnableConfigurationProperties(value = SmsProperties.class)
 @ConditionalOnProperty(prefix = ConfigConsts.SMS, name = ConfigConsts.ENABLE, havingValue = ConfigConsts.TRUE)
-@Slf4j
 public class SmsAutoConfiguration {
 
+    private static final Logger log = LoggerFactory.getLogger(SmsAutoConfiguration.class);
     private final SmsProperties properties;
 
     public SmsAutoConfiguration(SmsProperties properties) {

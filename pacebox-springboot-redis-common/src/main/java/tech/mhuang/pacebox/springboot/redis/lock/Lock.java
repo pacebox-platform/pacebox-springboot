@@ -1,6 +1,5 @@
 package tech.mhuang.pacebox.springboot.redis.lock;
 
-import lombok.Data;
 
 /**
  * 锁
@@ -8,8 +7,24 @@ import lombok.Data;
  * @author mhuang
  * @since 1.0.0
  */
-@Data
+
 public class Lock {
     private String name;
     private String value;
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public String getValue() {
+        return value;
+    }
+
+    public void setValue(String value) {
+        this.value = value;
+    }
 }

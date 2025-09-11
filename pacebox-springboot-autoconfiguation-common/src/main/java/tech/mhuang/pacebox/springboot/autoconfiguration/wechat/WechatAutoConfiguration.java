@@ -6,6 +6,7 @@ import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import tech.mhuang.pacebox.core.check.CheckAssert;
 import tech.mhuang.pacebox.springboot.autoconfiguration.ConfigConsts;
 import tech.mhuang.pacebox.springboot.wechat.wechat.common.pool.ExecutorEventWechat;
 
@@ -21,15 +22,23 @@ import tech.mhuang.pacebox.springboot.wechat.wechat.common.pool.ExecutorEventWec
 @ConditionalOnProperty(prefix = ConfigConsts.WECHAT, name = ConfigConsts.ENABLE, havingValue = ConfigConsts.TRUE)
 public class WechatAutoConfiguration {
 
+    private final WechatProperties wechatProperties;
     private final WechatThreadPool wechatThreadPool;
 
     public WechatAutoConfiguration(WechatProperties properties, WechatThreadPool wechatThreadPool) {
+        this.wechatProperties = properties;
         this.wechatThreadPool = wechatThreadPool;
     }
 
+    /**
+     * WeChat event pool
+     *
+     * @return pool
+     */
     @Bean
     @ConditionalOnMissingBean
     public ExecutorEventWechat executorEventWechat() {
+        CheckAssert.check(wechatProperties);
         ExecutorEventWechat executorEventWechat = new ExecutorEventWechat();
         wechatThreadPool.initialize();
         executorEventWechat.setEventService(wechatThreadPool);

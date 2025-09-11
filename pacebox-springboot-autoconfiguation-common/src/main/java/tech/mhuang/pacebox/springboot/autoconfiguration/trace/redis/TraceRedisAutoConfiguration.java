@@ -56,7 +56,7 @@ public class TraceRedisAutoConfiguration {
 //                .excludeCommandArgsFromSpanTags()
                 .serviceName("lettuce-redis")
                 .spanCustomizer((command, span) -> {
-                    String commandName = command.getType().name();
+                    String commandName = command.getType().toString();
                     if (ignoreCommand.contains(commandName)) {
                         //don`t report span
                         span.abandon();

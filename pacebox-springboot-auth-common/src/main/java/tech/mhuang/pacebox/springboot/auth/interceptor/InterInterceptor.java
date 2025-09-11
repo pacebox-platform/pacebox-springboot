@@ -1,7 +1,5 @@
 package tech.mhuang.pacebox.springboot.auth.interceptor;
 
-import lombok.Getter;
-import lombok.Setter;
 import org.springframework.web.servlet.config.annotation.InterceptorRegistration;
 import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
@@ -18,9 +16,16 @@ import java.util.List;
  */
 public class InterInterceptor implements WebMvcConfigurer {
 
-    @Setter
-    @Getter
+
     private InterceptorBean bean;
+
+    public InterceptorBean getBean() {
+        return bean;
+    }
+
+    public void setBean(InterceptorBean bean) {
+        this.bean = bean;
+    }
 
     @Override
     public void addInterceptors(InterceptorRegistry registry) {

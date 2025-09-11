@@ -35,10 +35,10 @@ public class TraceAutoConfiguration {
 
         Set<String> ignoreMethod = new HashSet<>();
 
-        if(CollectionUtil.isNotEmpty(traceProperties.getDefaultIgnoreRequestMethod())){
+        if (CollectionUtil.isNotEmpty(traceProperties.getDefaultIgnoreRequestMethod())) {
             ignoreMethod.addAll(traceProperties.getDefaultIgnoreRequestMethod());
         }
-        if(CollectionUtil.isNotEmpty(traceProperties.getIgnoreRequestMethod())){
+        if (CollectionUtil.isNotEmpty(traceProperties.getIgnoreRequestMethod())) {
             ignoreMethod.addAll(traceProperties.getIgnoreRequestMethod());
         }
         observationRegistry.observationConfig().observationPredicate((obName, context) -> {

@@ -14,8 +14,8 @@ import org.springframework.util.LinkedMultiValueMap;
 import org.springframework.util.MultiValueMap;
 import org.springframework.web.client.RestTemplate;
 import org.springframework.web.util.UriComponentsBuilder;
-import tech.mhuang.pacebox.core.file.FileUtil;
 import tech.mhuang.pacebox.core.charset.CharsetType;
+import tech.mhuang.pacebox.core.file.FileUtil;
 import tech.mhuang.pacebox.core.util.CollectionUtil;
 import tech.mhuang.pacebox.core.util.ObjectUtil;
 import tech.mhuang.pacebox.core.util.StringUtil;
@@ -72,7 +72,7 @@ public abstract class AbstractRestTemplate extends RestTemplate {
         if (method.equals(HttpMethod.GET) || method.equals(HttpMethod.DELETE)) {
             MultiValueMap<String, String> value = new LinkedMultiValueMap<>();
             if (ObjectUtil.isNotEmpty(params)) {
-                Map<String,Object> tempData;
+                Map tempData;
                 if (params instanceof Map map) {
                     tempData = map;
                 } else {
@@ -80,12 +80,12 @@ public abstract class AbstractRestTemplate extends RestTemplate {
                 }
                 if (CollectionUtil.isNotEmpty(tempData)) {
                     tempData.forEach((k, v) -> {
-                        String tempValue = v instanceof String || ObjectUtil.isEmpty(v) ? (String) v : JsonUtil.toString(v);
-                        value.add(k, tempValue);
+                        String tempValue = v instanceof String || ObjectUtil.isEmpty(v) ? String.valueOf(v == null ? "" : v) : JsonUtil.toString(v);
+                        value.add((String) k, tempValue);
                     });
                 }
             }
-            url = UriComponentsBuilder.fromHttpUrl(url).queryParams(value).build().toUriString();
+            url = UriComponentsBuilder.fromUriString(url).queryParams(value).build().toUriString();
             HttpEntity<T> entity = new HttpEntity<>(headers);
             response = exchange(url, method, entity, model.getTypeReference());
         } else if (method == HttpMethod.PUT || method == HttpMethod.POST) {

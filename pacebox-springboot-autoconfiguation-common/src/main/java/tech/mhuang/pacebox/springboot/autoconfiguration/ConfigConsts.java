@@ -17,7 +17,13 @@ public class ConfigConsts {
     public static final String ELASTICSEARCH = PROP + "elasticsearch";
     public static final String JWT = PROP + "jwt";
     public static final String KAFKA = PROP + "kafka";
+    public static final String PULSAR = PROP + "pulsar";
+    public static final String RABBITMQ = PROP + "rabbitmq";
+    public static final String ROCKETMQ = PROP + "rocketmq";
     public static final String KAFKA_POOL = KAFKA + ".pool";
+    public static final String PULSAR_POOL = PULSAR + ".pool";
+    public static final String RABBITMQ_POOL = RABBITMQ + ".pool";
+    public static final String ROCKETMQ_POOL = ROCKETMQ + ".pool";
     public static final String REDIS = PROP + "redis";
     public static final String SWAGGER = PROP + "swagger";
     public static final String TASK = PROP + "task";

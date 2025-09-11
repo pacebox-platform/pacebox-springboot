@@ -1,8 +1,5 @@
 package tech.mhuang.pacebox.springboot.autoconfiguration.datasecure;
 
-import lombok.Getter;
-import lombok.Setter;
-
 import java.nio.charset.Charset;
 
 /**
@@ -16,15 +13,11 @@ public abstract class AbstractDataSecure {
     /**
      * 加密编码
      */
-    @Setter
-    @Getter
     Charset encryptCoding = Charset.defaultCharset();
 
     /**
      * 解密编码
      */
-    @Setter
-    @Getter
     Charset decryptCoding = Charset.defaultCharset();
 
     /**
@@ -46,4 +39,20 @@ public abstract class AbstractDataSecure {
      * @throws Exception 异常
      */
     public abstract String decrypt(String content, String pwd) throws Exception;
+
+    public Charset getEncryptCoding() {
+        return encryptCoding;
+    }
+
+    public void setEncryptCoding(Charset encryptCoding) {
+        this.encryptCoding = encryptCoding;
+    }
+
+    public Charset getDecryptCoding() {
+        return decryptCoding;
+    }
+
+    public void setDecryptCoding(Charset decryptCoding) {
+        this.decryptCoding = decryptCoding;
+    }
 }

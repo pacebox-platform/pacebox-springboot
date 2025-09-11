@@ -1,7 +1,8 @@
 package tech.mhuang.pacebox.springboot.autoconfiguration.trace.rest;
 
 import io.micrometer.tracing.Span;
-import lombok.extern.slf4j.Slf4j;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpRequest;
 import org.springframework.http.client.ClientHttpResponse;
 import tech.mhuang.pacebox.core.io.IOUtil;
@@ -15,9 +16,10 @@ import java.io.IOException;
  * @author mhuang
  * @since 1.0.0
  */
-@Slf4j
 public class TraceRestTemplateSpanDecorator {
 
+
+    private static final Logger log = LoggerFactory.getLogger(TraceRestTemplateSpanDecorator.class);
 
     public void onRequest(HttpRequest request, Span span) {
         span.tag("http.url", request.getURI().toString());

@@ -1,6 +1,5 @@
 package tech.mhuang.pacebox.springboot.autoconfiguration.cors;
 
-import lombok.Data;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import tech.mhuang.pacebox.springboot.autoconfiguration.ConfigConsts;
 
@@ -10,7 +9,6 @@ import tech.mhuang.pacebox.springboot.autoconfiguration.ConfigConsts;
  * @author mhuang
  * @since 2020.0.0.2
  */
-@Data
 @ConfigurationProperties(prefix = ConfigConsts.CORS)
 public class CorsProperties {
 
@@ -27,4 +25,60 @@ public class CorsProperties {
     private String[] methods = new String[]{"*"};
 
     private long maxAge = 3600;
+
+    public boolean isEnable() {
+        return enable;
+    }
+
+    public void setEnable(boolean enable) {
+        this.enable = enable;
+    }
+
+    public String getMappings() {
+        return mappings;
+    }
+
+    public void setMappings(String mappings) {
+        this.mappings = mappings;
+    }
+
+    public String[] getAllowedOriginPatterns() {
+        return allowedOriginPatterns;
+    }
+
+    public void setAllowedOriginPatterns(String[] allowedOriginPatterns) {
+        this.allowedOriginPatterns = allowedOriginPatterns;
+    }
+
+    public boolean isAllowCredentials() {
+        return allowCredentials;
+    }
+
+    public void setAllowCredentials(boolean allowCredentials) {
+        this.allowCredentials = allowCredentials;
+    }
+
+    public String[] getHeaders() {
+        return headers;
+    }
+
+    public void setHeaders(String[] headers) {
+        this.headers = headers;
+    }
+
+    public String[] getMethods() {
+        return methods;
+    }
+
+    public void setMethods(String[] methods) {
+        this.methods = methods;
+    }
+
+    public long getMaxAge() {
+        return maxAge;
+    }
+
+    public void setMaxAge(long maxAge) {
+        this.maxAge = maxAge;
+    }
 }

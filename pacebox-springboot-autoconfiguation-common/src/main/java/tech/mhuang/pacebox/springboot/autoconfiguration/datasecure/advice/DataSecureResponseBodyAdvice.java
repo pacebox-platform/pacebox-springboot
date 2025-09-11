@@ -48,9 +48,9 @@ public class DataSecureResponseBodyAdvice implements ResponseBodyAdvice {
         if (ObjectUtil.isEmpty(o)) {
             return null;
         }
-        EncryptMapping encryptMapping = SpringAnnotationUtil.getAnnotation(methodParameter,EncryptMapping.class);
+        EncryptMapping encryptMapping = SpringAnnotationUtil.getAnnotation(methodParameter, EncryptMapping.class);
         if (ObjectUtil.isEmpty(encryptMapping)) {
-            encryptMapping = SpringAnnotationUtil.getAnnotation(methodParameter.getContainingClass(),EncryptMapping.class);
+            encryptMapping = SpringAnnotationUtil.getAnnotation(methodParameter.getContainingClass(), EncryptMapping.class);
         }
         DataSecureInfo dataSecureInfo;
         String httpBody;
@@ -91,7 +91,7 @@ public class DataSecureResponseBodyAdvice implements ResponseBodyAdvice {
     public void assignFieldProcess(Field field, Object o, DataSecureInfo dataSecureInfo) {
         //TODO 暂不支持对象参数里List、map、对象等转换
         if (field.isAnnotationPresent(DataSecureField.class)) {
-            DataSecureField dataSecureField = SpringAnnotationUtil.getAnnotation(field,DataSecureField.class);
+            DataSecureField dataSecureField = SpringAnnotationUtil.getAnnotation(field, DataSecureField.class);
             try {
                 Object proceeFieldValue = DataUtil.getValueByModelKey(o, field.getName(), field.getType());
                 if (dataSecureField.encode() && ObjectUtil.isNotEmpty(proceeFieldValue)) {

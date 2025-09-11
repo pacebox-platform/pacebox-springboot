@@ -44,18 +44,14 @@ public class RedisExtAutoConfiguration {
     @Bean
     @ConditionalOnBean(RedisTemplate.class)
     @ConditionalOnClass(RedisExtCommands.class)
-    public IRedisExtCommands redisExtCommands(RedisTemplate redisTemplate) {
-        RedisExtCommands redisExtCommands = new RedisExtCommands();
-        redisExtCommands.setRedisTemplate(redisTemplate);
-        return redisExtCommands;
+    public <V> IRedisExtCommands redisExtCommands(RedisTemplate<String, V> redisTemplate) {
+        return new RedisExtCommands(redisTemplate);
     }
 
     @Bean
     @ConditionalOnBean(StringRedisTemplate.class)
     @ConditionalOnClass(DistributedLockHandler.class)
     public DistributedLockHandler distributedLockHandler(StringRedisTemplate stringRedisTemplate) {
-        DistributedLockHandler distributedLockHandler = new DistributedLockHandler();
-        distributedLockHandler.setTemplate(stringRedisTemplate);
-        return distributedLockHandler;
+        return new DistributedLockHandler(stringRedisTemplate);
     }
 }

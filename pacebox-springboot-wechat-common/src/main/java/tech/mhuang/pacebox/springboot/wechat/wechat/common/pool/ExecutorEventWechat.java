@@ -18,6 +18,10 @@ import java.lang.reflect.InvocationTargetException;
  */
 public class ExecutorEventWechat {
 
+    public ExecutorEventWechat() {
+
+    }
+
     public BaseExecutor getEventService() {
         return eventService;
     }

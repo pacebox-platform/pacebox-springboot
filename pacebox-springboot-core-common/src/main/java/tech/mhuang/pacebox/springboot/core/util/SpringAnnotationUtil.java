@@ -8,7 +8,7 @@ import tech.mhuang.pacebox.core.annotation.AnnotationUtil;
 
 import java.lang.annotation.Annotation;
 
-public class SpringAnnotationUtil extends AnnotationUtil{
+public class SpringAnnotationUtil extends AnnotationUtil {
 
     public static <T extends Annotation> T getAnnotation(MethodInvocation methodInvocation, Class<T> clazz) {
         return AnnotationUtil.getAnnotation(methodInvocation.getMethod(), clazz);
@@ -19,7 +19,7 @@ public class SpringAnnotationUtil extends AnnotationUtil{
     }
 
     public static <T extends Annotation> T getAnnotation(JoinPoint joinPoint, Class<T> clazz) {
-        return getAnnotation((MethodSignature)joinPoint.getSignature(), clazz);
+        return getAnnotation((MethodSignature) joinPoint.getSignature(), clazz);
     }
 
     public static <T extends Annotation> T getAnnotation(MethodSignature methodSignature, Class<T> clazz) {

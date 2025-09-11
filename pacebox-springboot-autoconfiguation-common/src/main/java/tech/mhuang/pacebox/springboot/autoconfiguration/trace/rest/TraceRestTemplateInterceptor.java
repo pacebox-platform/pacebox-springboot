@@ -2,7 +2,8 @@ package tech.mhuang.pacebox.springboot.autoconfiguration.trace.rest;
 
 import io.micrometer.tracing.Span;
 import io.micrometer.tracing.Tracer;
-import lombok.extern.slf4j.Slf4j;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpRequest;
 import org.springframework.http.client.ClientHttpRequestExecution;
 import org.springframework.http.client.ClientHttpRequestInterceptor;
@@ -20,9 +21,9 @@ import java.util.regex.Pattern;
  * @author mhuang
  * @since 1.0.0
  */
-@Slf4j
 public class TraceRestTemplateInterceptor implements ClientHttpRequestInterceptor {
 
+    private static final Logger log = LoggerFactory.getLogger(TraceRestTemplateInterceptor.class);
     private final Tracer tracer;
     private final Pattern skipPattern;
     private final List<TraceRestTemplateSpanDecorator> spanDecorators;

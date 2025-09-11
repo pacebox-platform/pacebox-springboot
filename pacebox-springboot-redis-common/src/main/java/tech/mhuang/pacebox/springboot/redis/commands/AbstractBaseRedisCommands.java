@@ -41,7 +41,7 @@ public abstract class AbstractBaseRedisCommands implements IRedisExtCommands {
     }
 
     @Override
-    public <T>boolean hmset(String key, Map<String, T> params) {
+    public <T> boolean hmset(String key, Map<String, T> params) {
         return hmset(defaultDbIndex, key, params);
     }
 
@@ -100,14 +100,15 @@ public abstract class AbstractBaseRedisCommands implements IRedisExtCommands {
         return baseRedisTemplate.execute((RedisConnection connection) -> {
             connection.select(index);
             RedisSerializer<String> serializer = baseRedisTemplate.getStringSerializer();
-            return connection.stringCommands().append(Objects.requireNonNull(serializer.serialize(key)), Objects.requireNonNull(serializer.serialize(value instanceof String str? str : toString(value))));
+            return connection.stringCommands().append(Objects.requireNonNull(serializer.serialize(key)), Objects.requireNonNull(serializer.serialize(value instanceof String str ? str : toString(value))));
         });
     }
 
 
-    private String toString(Object value){
+    private String toString(Object value) {
         return JsonUtil.toString(value);
     }
+
     /**
      * 添加
      *
@@ -169,7 +170,7 @@ public abstract class AbstractBaseRedisCommands implements IRedisExtCommands {
             RedisSerializer<String> serializer = baseRedisTemplate.getStringSerializer();
             Map<byte[], byte[]> hmsetMap = new HashMap<>(params.size());
             params.forEach((field, value) -> {
-                String val = value instanceof String str? str : toString(value);
+                String val = value instanceof String str ? str : toString(value);
                 hmsetMap.put(
                         serializer.serialize(field),
                         serializer.serialize(val)
@@ -195,7 +196,7 @@ public abstract class AbstractBaseRedisCommands implements IRedisExtCommands {
             ).toList();
 
             List<byte[]> valueList = connection.hashCommands().hMGet(Objects.requireNonNull(serializer.serialize(key)), collector.toArray(byte[][]::new));
-            if(CollectionUtil.isEmpty(valueList)){
+            if (CollectionUtil.isEmpty(valueList)) {
                 return Collections.emptyList();
             }
             return valueList.parallelStream().map(
@@ -237,7 +238,7 @@ public abstract class AbstractBaseRedisCommands implements IRedisExtCommands {
 
             Set<byte[]> valueList = connection.hashCommands().hKeys(Objects.requireNonNull(serializer.serialize(key)));
 
-            if(CollectionUtil.isEmpty(valueList)){
+            if (CollectionUtil.isEmpty(valueList)) {
                 return Collections.emptyList();
             }
             return valueList.parallelStream().map(
@@ -252,7 +253,7 @@ public abstract class AbstractBaseRedisCommands implements IRedisExtCommands {
             connection.select(index);
             RedisSerializer<String> serializer = baseRedisTemplate.getStringSerializer();
             List<byte[]> datas = connection.hashCommands().hVals(Objects.requireNonNull(serializer.serialize(key)));
-            if(CollectionUtil.isEmpty(datas)){
+            if (CollectionUtil.isEmpty(datas)) {
                 return Collections.emptyList();
             }
             return datas.parallelStream().map(serializer::deserialize).collect(Collectors.toList());
@@ -264,7 +265,7 @@ public abstract class AbstractBaseRedisCommands implements IRedisExtCommands {
         return Boolean.TRUE.equals(baseRedisTemplate.execute((RedisConnection connection) -> {
             connection.select(index);
             RedisSerializer<String> serializer = baseRedisTemplate.getStringSerializer();
-            connection.stringCommands().set(Objects.requireNonNull(serializer.serialize(key)), Objects.requireNonNull(serializer.serialize(value instanceof String str? str : toString(value))));
+            connection.stringCommands().set(Objects.requireNonNull(serializer.serialize(key)), Objects.requireNonNull(serializer.serialize(value instanceof String str ? str : toString(value))));
             return true;
         }));
     }
@@ -313,7 +314,7 @@ public abstract class AbstractBaseRedisCommands implements IRedisExtCommands {
             Map<byte[], byte[]> result = new HashMap<>(map.size());
             map.forEach((key, value) -> result.put(
                     serializer.serialize(key),
-                    serializer.serialize(value instanceof String str? str : toString(value))
+                    serializer.serialize(value instanceof String str ? str : toString(value))
             ));
 
             connection.stringCommands().mSet(result);
@@ -331,11 +332,11 @@ public abstract class AbstractBaseRedisCommands implements IRedisExtCommands {
             RedisSerializer<String> serializer = baseRedisTemplate.getStringSerializer();
 
             List<byte[]> collector = keys.parallelStream().map(serializer::serialize).collect(Collectors.toList());
-            if(CollectionUtil.isEmpty(collector)){
+            if (CollectionUtil.isEmpty(collector)) {
                 return Collections.emptyList();
             }
             collector = connection.stringCommands().mGet(collector.toArray(new byte[collector.size()][]));
-            if(CollectionUtil.isEmpty(collector)){
+            if (CollectionUtil.isEmpty(collector)) {
                 return Collections.emptyList();
             }
             return collector.parallelStream().map(

@@ -1,9 +1,8 @@
 package tech.mhuang.pacebox.springboot.core.spring.start;
 
+import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.beans.factory.BeanFactory;
 import org.springframework.web.context.support.WebApplicationContextUtils;
-
-import jakarta.servlet.http.HttpServletRequest;
 
 /**
  * Spring servlet 使用工具

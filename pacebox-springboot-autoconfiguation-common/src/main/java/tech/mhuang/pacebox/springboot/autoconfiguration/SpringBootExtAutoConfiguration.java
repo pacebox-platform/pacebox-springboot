@@ -24,7 +24,10 @@ import tech.mhuang.pacebox.springboot.autoconfiguration.elasticsearch.ESAutoConf
 import tech.mhuang.pacebox.springboot.autoconfiguration.exception.ExceptionAutoConfiguration;
 import tech.mhuang.pacebox.springboot.autoconfiguration.jackson.InterJacksonAutoConfiguration;
 import tech.mhuang.pacebox.springboot.autoconfiguration.jwt.JwtAutoConfiguration;
-import tech.mhuang.pacebox.springboot.autoconfiguration.kafka.KafkaAutoConfiguration;
+import tech.mhuang.pacebox.springboot.autoconfiguration.mq.kafka.KafkaAutoConfiguration;
+import tech.mhuang.pacebox.springboot.autoconfiguration.mq.pulsar.PulsarAutoConfiguration;
+import tech.mhuang.pacebox.springboot.autoconfiguration.mq.rabbitmq.RabbitmqAutoConfiguration;
+import tech.mhuang.pacebox.springboot.autoconfiguration.mq.rocketmq.RocketmqAutoConfiguration;
 import tech.mhuang.pacebox.springboot.autoconfiguration.oss.OssAutoConfiguration;
 import tech.mhuang.pacebox.springboot.autoconfiguration.permission.PermissionAutoConfiguration;
 import tech.mhuang.pacebox.springboot.autoconfiguration.redis.RedisExtAutoConfiguration;
@@ -37,6 +40,7 @@ import tech.mhuang.pacebox.springboot.autoconfiguration.validate.ValidationAutoC
 import tech.mhuang.pacebox.springboot.autoconfiguration.web.UndertowServerFactoryCustomizer;
 import tech.mhuang.pacebox.springboot.autoconfiguration.wechat.WechatAutoConfiguration;
 import tech.mhuang.pacebox.springboot.core.event.ApplicationClosedEventListener;
+import tech.mhuang.pacebox.springboot.core.jackson.JsonUtil;
 import tech.mhuang.pacebox.springboot.core.servlet.RequestFilter;
 import tech.mhuang.pacebox.springboot.core.spring.start.SpringContextHolder;
 
@@ -55,7 +59,9 @@ import tech.mhuang.pacebox.springboot.core.spring.start.SpringContextHolder;
         TaskAutoConfiguration.class,
         InterJacksonAutoConfiguration.class, JwtAutoConfiguration.class,
         ESAutoConfiguration.class,
-        KafkaAutoConfiguration.class, TraceAutoConfiguration.class,
+        KafkaAutoConfiguration.class, RabbitmqAutoConfiguration.class,
+        PulsarAutoConfiguration.class, RocketmqAutoConfiguration.class,
+        TraceAutoConfiguration.class,
         SmsAutoConfiguration.class, OssAutoConfiguration.class,
         ValidationAutoConfiguration.class,
         ExceptionAutoConfiguration.class, WechatAutoConfiguration.class,
@@ -91,7 +97,9 @@ public class SpringBootExtAutoConfiguration {
     @Bean
     @ConditionalOnMissingBean
     public BaseJsonService jsonConverter() {
-        return new JacksonJsonService();
+        BaseJsonService jsonService = new JacksonJsonService();
+        JsonUtil.setJsonConverter(jsonService);
+        return jsonService;
     }
 
     /**

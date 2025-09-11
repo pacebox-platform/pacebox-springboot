@@ -4,7 +4,6 @@ import org.aopalliance.intercept.MethodInterceptor;
 import org.aopalliance.intercept.MethodInvocation;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-import tech.mhuang.pacebox.core.annotation.AnnotationUtil;
 import tech.mhuang.pacebox.core.exception.BusinessException;
 import tech.mhuang.pacebox.core.util.StringUtil;
 import tech.mhuang.pacebox.springboot.core.permission.annotation.Permission;
@@ -13,8 +12,6 @@ import tech.mhuang.pacebox.springboot.core.permission.extra.NoLoopPermissionMana
 import tech.mhuang.pacebox.springboot.core.spring.start.SpringContextHolder;
 import tech.mhuang.pacebox.springboot.core.util.SpringAnnotationUtil;
 import tech.mhuang.pacebox.springboot.protocol.Result;
-
-import java.lang.reflect.Method;
 
 /**
  * 权限拦截
@@ -36,7 +33,7 @@ public class PermissionInteceptor implements MethodInterceptor {
     @Nullable
     @Override
     public Object invoke(@NotNull MethodInvocation invocation) throws Throwable {
-        Permission permission = SpringAnnotationUtil.getAnnotation(invocation,Permission.class);
+        Permission permission = SpringAnnotationUtil.getAnnotation(invocation, Permission.class);
         IPermissionManager permissionManager = null;
         if (permission.manager() != NoLoopPermissionManager.class) {
             Class<? extends IPermissionManager> permissionManagerClass = permission.manager();

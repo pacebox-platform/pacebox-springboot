@@ -1,7 +1,8 @@
 package tech.mhuang.pacebox.springboot.redis.lock;
 
 import lombok.Setter;
-import lombok.extern.slf4j.Slf4j;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.data.redis.connection.RedisConnection;
 import org.springframework.data.redis.connection.ReturnType;
 import org.springframework.data.redis.core.StringRedisTemplate;
@@ -19,8 +20,9 @@ import java.util.concurrent.TimeUnit;
  * @author mhuang
  * @since 1.0.0
  */
-@Slf4j
 public class DistributedLockHandler {
+
+    private static final Logger log = LoggerFactory.getLogger(DistributedLockHandler.class);
 
     /**
      * 单个业务持有锁的时间30s，防止死锁
@@ -38,6 +40,14 @@ public class DistributedLockHandler {
     @Setter
     private StringRedisTemplate template;
 
+    public DistributedLockHandler() {
+
+    }
+
+    public DistributedLockHandler(StringRedisTemplate template) {
+        this.template = template;
+    }
+
     /**
      * 尝试获取全局锁
      *
@@ -45,7 +55,7 @@ public class DistributedLockHandler {
      * @return true 获取成功，false获取失败
      */
     public boolean tryLock(Lock lock) {
-        return getLock(lock, LOCK_TRY_TIMEOUT, LOCK_TRY_INTERVAL, LOCK_EXPIRE, false);
+        return getLock(lock, LOCK_TRY_INTERVAL, LOCK_EXPIRE, false);
     }
 
     /**
@@ -56,43 +66,31 @@ public class DistributedLockHandler {
      * @return true 获取成功，false获取失败
      */
     public boolean tryLock(Lock lock, boolean isOnly) {
-        return getLock(lock, LOCK_TRY_TIMEOUT, LOCK_TRY_INTERVAL, LOCK_EXPIRE, isOnly);
+        return getLock(lock, LOCK_TRY_INTERVAL, LOCK_EXPIRE, isOnly);
     }
 
-    /**
-     * 尝试获取全局锁
-     *
-     * @param lock    锁的名称
-     * @param timeout 获取超时时间 单位ms
-     * @return true 获取成功，false获取失败
-     */
-    public boolean tryLock(Lock lock, long timeout) {
-        return getLock(lock, timeout, LOCK_TRY_INTERVAL, LOCK_EXPIRE, false);
-    }
 
     /**
      * 尝试获取全局锁
      *
      * @param lock        锁的名称
-     * @param timeout     获取锁的超时时间
      * @param tryInterval 多少毫秒尝试获取一次
      * @return true 获取成功，false获取失败
      */
-    public boolean tryLock(Lock lock, long timeout, long tryInterval) {
-        return getLock(lock, timeout, tryInterval, LOCK_EXPIRE, false);
+    public boolean tryLock(Lock lock, long tryInterval) {
+        return getLock(lock, tryInterval, LOCK_EXPIRE, false);
     }
 
     /**
      * 尝试获取全局锁
      *
      * @param lock           锁的名称
-     * @param timeout        获取锁的超时时间
      * @param tryInterval    多少毫秒尝试获取一次
      * @param lockExpireTime 锁的过期
      * @return true 获取成功，false获取失败
      */
-    public boolean tryLock(Lock lock, long timeout, long tryInterval, long lockExpireTime) {
-        return getLock(lock, timeout, tryInterval, lockExpireTime, false);
+    public boolean tryLock(Lock lock, long tryInterval, long lockExpireTime) {
+        return getLock(lock, tryInterval, lockExpireTime, false);
     }
 
 
@@ -100,18 +98,17 @@ public class DistributedLockHandler {
      * 操作redis获取全局锁
      *
      * @param lock           锁的名称
-     * @param timeout        获取的超时时间
      * @param tryInterval    多少ms尝试一次
      * @param lockExpireTime 获取成功后锁的过期时间
      * @param isOnly         是否只能获取一次锁
      * @return true 获取成功，false获取失败
      */
-    public boolean getLock(Lock lock, long timeout, long tryInterval, long lockExpireTime, boolean isOnly) {
+    public boolean getLock(Lock lock, long tryInterval, long lockExpireTime, boolean isOnly) {
         if (StringUtil.isEmpty(lock.getName()) || StringUtil.isEmpty(lock.getValue())) {
             return false;
         }
         do {
-            if (Boolean.FALSE.equals(template.hasKey(lock.getName()))) {
+            if (!template.hasKey(lock.getName())) {
                 ValueOperations<String, String> ops = template.opsForValue();
                 ops.set(lock.getName(), lock.getValue(), lockExpireTime, TimeUnit.MILLISECONDS);
                 return true;
@@ -121,8 +118,7 @@ public class DistributedLockHandler {
                 log.debug("lock[{}] exist!！！", lock.getName());
             }
             ThreadUtil.sleep(tryInterval);
-        }
-        while (Boolean.TRUE.equals(template.hasKey(lock.getName())));
+        } while (template.hasKey(lock.getName()));
         return false;
     }
 

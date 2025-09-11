@@ -1,10 +1,5 @@
 package tech.mhuang.pacebox.springboot.protocol.data;
 
-import io.swagger.v3.oas.annotations.media.Schema;
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
-
 import java.util.Collections;
 import java.util.List;
 
@@ -14,23 +9,45 @@ import java.util.List;
  * @author mhuang
  * @since 1.0.0
  */
-@Data
-@AllArgsConstructor
-@NoArgsConstructor
-public class PageVO<T> {
+
+public class PageVO<Id, T> {
 
     /**
-     * 总行数
+     * 总条数
      */
-    @Schema(description = "总条数")
     private Integer totalSize;
 
-    @Schema(description = "最后id数（用于大数据进行分页查询时）")
-    private String lastId;
+    /**
+     * 最后id数（用于大数据进行分页查询时）
+     */
+    private Id lastId;
 
     /**
-     * 业务数据 <LIST>
+     * 业务数据
      */
-    @Schema(description = "业务数据")
     private List<T> result = Collections.emptyList();
+
+    public Integer getTotalSize() {
+        return totalSize;
+    }
+
+    public void setTotalSize(Integer totalSize) {
+        this.totalSize = totalSize;
+    }
+
+    public Id getLastId() {
+        return lastId;
+    }
+
+    public void setLastId(Id lastId) {
+        this.lastId = lastId;
+    }
+
+    public List<T> getResult() {
+        return result;
+    }
+
+    public void setResult(List<T> result) {
+        this.result = result;
+    }
 }

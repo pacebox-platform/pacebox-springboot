@@ -12,8 +12,8 @@ import com.google.zxing.common.BitMatrix;
 import com.google.zxing.common.HybridBinarizer;
 import com.google.zxing.qrcode.decoder.ErrorCorrectionLevel;
 import jakarta.servlet.http.HttpServletResponse;
-import tech.mhuang.pacebox.core.exception.BusinessException;
 import tech.mhuang.pacebox.core.charset.CharsetType;
+import tech.mhuang.pacebox.core.exception.BusinessException;
 import tech.mhuang.pacebox.core.util.CollectionUtil;
 import tech.mhuang.pacebox.core.util.StringUtil;
 

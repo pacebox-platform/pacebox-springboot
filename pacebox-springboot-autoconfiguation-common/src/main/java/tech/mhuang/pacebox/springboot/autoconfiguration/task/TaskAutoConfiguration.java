@@ -43,8 +43,8 @@ public class TaskAutoConfiguration {
         scheduler.setRemoveOnCancelPolicy(properties.getRemoveOnCancelPolicy());
         scheduler.setContinueExistingPeriodicTasksAfterShutdownPolicy(properties.getContinueExistingPeriodicTasksAfterShutdownPolicy());
         scheduler.setExecuteExistingDelayedTasksAfterShutdownPolicy(properties.getContinueExistingPeriodicTasksAfterShutdownPolicy());
-        if(ObjectUtil.isNotEmpty(properties.getErrorHandler())){
-            ErrorHandler errorHandler = Attempt.supply(()-> properties.getErrorHandler().getDeclaredConstructor().newInstance()).get();
+        if (ObjectUtil.isNotEmpty(properties.getErrorHandler())) {
+            ErrorHandler errorHandler = Attempt.supply(() -> properties.getErrorHandler().getDeclaredConstructor().newInstance()).get();
             scheduler.setErrorHandler(errorHandler);
         }
         scheduler.initialize();

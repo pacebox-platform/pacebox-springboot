@@ -7,10 +7,7 @@ import jakarta.servlet.FilterConfig;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.ServletRequest;
 import jakarta.servlet.ServletResponse;
-import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import lombok.Getter;
-import lombok.Setter;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import tech.mhuang.pacebox.core.exception.BusinessException;
@@ -29,7 +26,6 @@ import tech.mhuang.pacebox.springboot.core.spring.util.SpringServletUtil;
 import tech.mhuang.pacebox.springboot.protocol.GlobalHeader;
 import tech.mhuang.pacebox.springboot.protocol.Result;
 
-
 import java.io.IOException;
 import java.util.Enumeration;
 import java.util.Map;
@@ -44,10 +40,15 @@ public class AuthFilter implements Filter {
 
     private final Logger logger = LoggerFactory.getLogger(getClass());
 
-    @Setter
-    @Getter
     private String defaultAuthTypeValue;
 
+    public String getDefaultAuthTypeValue() {
+        return defaultAuthTypeValue;
+    }
+
+    public void setDefaultAuthTypeValue(String defaultAuthTypeValue) {
+        this.defaultAuthTypeValue = defaultAuthTypeValue;
+    }
 
     @Override
     public void init(FilterConfig filterConfig) {
@@ -58,7 +59,7 @@ public class AuthFilter implements Filter {
         if (req instanceof WebServletRequest request) {
             try {
                 logger.debug("请求的URL:{},请求类型:{}", request.getRequestURL().toString(), request.getMethod());
-                GlobalHeader globalHeader = new GlobalHeader();
+                GlobalHeader globalHeader = new GlobalHeader<>();
                 globalHeader.setIp(IpUtil.getIp(request));
                 globalHeader.setSource(request.getHeader(Global.SOURCE));
                 globalHeader.setVersion(request.getHeader(Global.VERSION));
@@ -68,7 +69,7 @@ public class AuthFilter implements Filter {
                 while (headerNames.hasMoreElements()) {
                     String headerName = headerNames.nextElement();
                     if (!Global.IGNORE_HEADER.contains(headerName)) {
-                        globalHeader.getExtraMap().put(headerName, request.getHeader(headerName).replaceAll("\"","'"));
+                        globalHeader.getExtraMap().put(headerName, request.getHeader(headerName).replaceAll("\"", "'"));
                     }
                 }
                 JwtFramework jwtFramework = SpringContextHolder.getBean(JwtFramework.class);
@@ -101,8 +102,8 @@ public class AuthFilter implements Filter {
                         if (claimMap != null) {
                             globalHeader.setToken(token.trim());
                             globalHeader.setType((String) claimMap.get(Global.TYPE));
-                            globalHeader.setCompanyId((String) claimMap.get(Global.COMPANY_ID));
-                            globalHeader.setUserId((String) claimMap.get(Global.USER_ID));
+                            globalHeader.setCompanyId(claimMap.get(Global.COMPANY_ID));
+                            globalHeader.setUserId(claimMap.get(Global.USER_ID));
                             GlobalHeaderThreadLocal.set(globalHeader);
                             request.putHeader(Global.GLOBAL_HEADER, JsonUtil.toString(globalHeader));
                         } else {

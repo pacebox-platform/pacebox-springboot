@@ -1,6 +1,5 @@
 package tech.mhuang.pacebox.springboot.autoconfiguration.oss;
 
-import lombok.Data;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import tech.mhuang.pacebox.oss.OssFieldProperties;
 import tech.mhuang.pacebox.springboot.autoconfiguration.ConfigConsts;
@@ -14,7 +13,6 @@ import java.util.Map;
  * @author mhuang
  * @since 1.0.7
  */
-@Data
 @ConfigurationProperties(prefix = ConfigConsts.OSS)
 public class OssProperties {
 
@@ -24,4 +22,20 @@ public class OssProperties {
      * 需要配置的bean
      */
     private Map<String, OssFieldProperties> beanMap = new HashMap<>();
+
+    public boolean isEnable() {
+        return enable;
+    }
+
+    public void setEnable(boolean enable) {
+        this.enable = enable;
+    }
+
+    public Map<String, OssFieldProperties> getBeanMap() {
+        return beanMap;
+    }
+
+    public void setBeanMap(Map<String, OssFieldProperties> beanMap) {
+        this.beanMap = beanMap;
+    }
 }

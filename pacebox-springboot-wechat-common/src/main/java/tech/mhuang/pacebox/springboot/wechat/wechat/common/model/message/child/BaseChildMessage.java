@@ -1,7 +1,5 @@
 package tech.mhuang.pacebox.springboot.wechat.wechat.common.model.message.child;
 
-import lombok.Data;
-import lombok.EqualsAndHashCode;
 
 import java.io.Serial;
 import java.io.Serializable;
@@ -12,8 +10,7 @@ import java.io.Serializable;
  * @author mhuang
  * @since 1.0.0
  */
-@Data
-@EqualsAndHashCode(callSuper = true)
+
 public class BaseChildMessage extends BaseOtherMessage implements Serializable {
 
     @Serial
@@ -29,5 +26,21 @@ public class BaseChildMessage extends BaseOtherMessage implements Serializable {
         baseChildMessage.setTitle(title);
         baseChildMessage.setDescption(descption);
         return baseChildMessage;
+    }
+
+    public String getTitle() {
+        return title;
+    }
+
+    public void setTitle(String title) {
+        this.title = title;
+    }
+
+    public String getDescption() {
+        return descption;
+    }
+
+    public void setDescption(String descption) {
+        this.descption = descption;
     }
 }

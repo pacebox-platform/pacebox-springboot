@@ -2,8 +2,6 @@ package tech.mhuang.pacebox.springboot.wechat.wechat.common.model.message;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import lombok.Data;
-import lombok.EqualsAndHashCode;
 import tech.mhuang.pacebox.springboot.wechat.wechat.common.consts.WechatConsts;
 import tech.mhuang.pacebox.springboot.wechat.wechat.common.model.message.child.Content;
 
@@ -16,8 +14,7 @@ import java.io.Serial;
  * @author mhuang
  * @since 1.0.0
  */
-@Data
-@EqualsAndHashCode(callSuper = true)
+
 public class TextResMessage extends BaseMessage {
 
     @Serial
@@ -50,5 +47,21 @@ public class TextResMessage extends BaseMessage {
             contentes = new Content();
         }
         contentes.setContent(content);
+    }
+
+    public String getContent() {
+        return content;
+    }
+
+    public void setContent(String content) {
+        this.content = content;
+    }
+
+    public Content getContentes() {
+        return contentes;
+    }
+
+    public void setContentes(Content contentes) {
+        this.contentes = contentes;
     }
 }

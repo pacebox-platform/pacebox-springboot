@@ -1,6 +1,5 @@
 package tech.mhuang.pacebox.springboot.autoconfiguration.permission;
 
-import lombok.Data;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import tech.mhuang.pacebox.springboot.autoconfiguration.ConfigConsts;
 import tech.mhuang.pacebox.springboot.core.permission.extra.IPermissionManager;
@@ -11,7 +10,6 @@ import tech.mhuang.pacebox.springboot.core.permission.extra.IPermissionManager;
  * @author mhuang
  * @since 2021.0.5.0
  */
-@Data
 @ConfigurationProperties(prefix = ConfigConsts.PERMISSION)
 public class PermissionProperties {
 
@@ -31,4 +29,36 @@ public class PermissionProperties {
      * 通用执行的类
      */
     private Class<? extends IPermissionManager> permissionClass;
+
+    public boolean isEnable() {
+        return enable;
+    }
+
+    public void setEnable(boolean enable) {
+        this.enable = enable;
+    }
+
+    public String getExpression() {
+        return expression;
+    }
+
+    public void setExpression(String expression) {
+        this.expression = expression;
+    }
+
+    public String getBeanName() {
+        return beanName;
+    }
+
+    public void setBeanName(String beanName) {
+        this.beanName = beanName;
+    }
+
+    public Class<? extends IPermissionManager> getPermissionClass() {
+        return permissionClass;
+    }
+
+    public void setPermissionClass(Class<? extends IPermissionManager> permissionClass) {
+        this.permissionClass = permissionClass;
+    }
 }

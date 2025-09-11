@@ -16,7 +16,7 @@ import java.util.List;
  */
 public abstract class BaseServiceImpl<T extends Serializable, Id> implements BaseService<T, Id> {
 
-    private  BaseMapper<T, Id> baseMapper;
+    private BaseMapper<T, Id> baseMapper;
 
     public void setBaseMapper(BaseMapper<T, Id> baseMapper) {
         this.baseMapper = baseMapper;
@@ -73,12 +73,12 @@ public abstract class BaseServiceImpl<T extends Serializable, Id> implements Bas
     }
 
     @Override
-    public List<T> page(Page<T> page) {
+    public List<T> page(Page<T, Id> page) {
         return baseMapper.page(page);
     }
 
     @Override
-    public int pageCount(Page<T> page) {
+    public int pageCount(Page<T, Id> page) {
         return baseMapper.pageCount(page);
     }
 

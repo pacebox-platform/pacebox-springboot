@@ -1,6 +1,5 @@
 package tech.mhuang.pacebox.springboot.autoconfiguration.trace;
 
-import lombok.Data;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import tech.mhuang.pacebox.springboot.autoconfiguration.ConfigConsts;
 
@@ -14,7 +13,6 @@ import java.util.stream.Stream;
  * @author mhuang
  * @since 1.0.0
  */
-@Data
 @ConfigurationProperties(prefix = ConfigConsts.TRACE)
 public class TraceProperties {
     private boolean enable;
@@ -22,4 +20,28 @@ public class TraceProperties {
     private Set<String> ignoreRequestMethod;
 
     private Set<String> defaultIgnoreRequestMethod = Stream.of("OPTIONS").collect(Collectors.toSet());
+
+    public boolean isEnable() {
+        return enable;
+    }
+
+    public void setEnable(boolean enable) {
+        this.enable = enable;
+    }
+
+    public Set<String> getIgnoreRequestMethod() {
+        return ignoreRequestMethod;
+    }
+
+    public void setIgnoreRequestMethod(Set<String> ignoreRequestMethod) {
+        this.ignoreRequestMethod = ignoreRequestMethod;
+    }
+
+    public Set<String> getDefaultIgnoreRequestMethod() {
+        return defaultIgnoreRequestMethod;
+    }
+
+    public void setDefaultIgnoreRequestMethod(Set<String> defaultIgnoreRequestMethod) {
+        this.defaultIgnoreRequestMethod = defaultIgnoreRequestMethod;
+    }
 }

@@ -1,8 +1,6 @@
 package tech.mhuang.pacebox.springboot.wechat.wechat.common.model.message.child;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
-import lombok.Data;
-import lombok.EqualsAndHashCode;
 import tech.mhuang.pacebox.springboot.wechat.wechat.common.consts.WechatConsts;
 
 import java.io.Serial;
@@ -15,8 +13,7 @@ import java.io.Serializable;
  * @author mhuang
  * @since 1.0.0
  */
-@Data
-@EqualsAndHashCode(callSuper = true)
+
 public class Music extends BaseChildMessage implements Serializable {
 
     @Serial
@@ -39,5 +36,29 @@ public class Music extends BaseChildMessage implements Serializable {
         music.setHqMusicUrl(hqMusicUrl);
         music.setThumbMediaId(thumbMediaId);
         return music;
+    }
+
+    public String getMusicUrl() {
+        return musicUrl;
+    }
+
+    public void setMusicUrl(String musicUrl) {
+        this.musicUrl = musicUrl;
+    }
+
+    public String getHqMusicUrl() {
+        return hqMusicUrl;
+    }
+
+    public void setHqMusicUrl(String hqMusicUrl) {
+        this.hqMusicUrl = hqMusicUrl;
+    }
+
+    public String getThumbMediaId() {
+        return thumbMediaId;
+    }
+
+    public void setThumbMediaId(String thumbMediaId) {
+        this.thumbMediaId = thumbMediaId;
     }
 }

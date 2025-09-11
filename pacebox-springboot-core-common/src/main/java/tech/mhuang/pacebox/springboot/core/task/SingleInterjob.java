@@ -1,9 +1,5 @@
 package tech.mhuang.pacebox.springboot.core.task;
 
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
-
 import java.util.concurrent.ScheduledFuture;
 
 /**
@@ -12,10 +8,19 @@ import java.util.concurrent.ScheduledFuture;
  * @author mhuang
  * @since 1.0.0
  */
-@Data
-@AllArgsConstructor
-@NoArgsConstructor
+
 public class SingleInterjob {
+
+    public SingleInterjob() {
+
+    }
+
+    public SingleInterjob(ScheduledFuture<?> future, Runnable runnable, String cron, Long period) {
+        this.future = future;
+        this.runnable = runnable;
+        this.cron = cron;
+        this.period = period;
+    }
 
     /**
      * 回调的信息
@@ -36,4 +41,36 @@ public class SingleInterjob {
      * 间隔秒数
      */
     private Long period;
+
+    public ScheduledFuture<?> getFuture() {
+        return future;
+    }
+
+    public void setFuture(ScheduledFuture<?> future) {
+        this.future = future;
+    }
+
+    public Runnable getRunnable() {
+        return runnable;
+    }
+
+    public void setRunnable(Runnable runnable) {
+        this.runnable = runnable;
+    }
+
+    public String getCron() {
+        return cron;
+    }
+
+    public void setCron(String cron) {
+        this.cron = cron;
+    }
+
+    public Long getPeriod() {
+        return period;
+    }
+
+    public void setPeriod(Long period) {
+        this.period = period;
+    }
 }

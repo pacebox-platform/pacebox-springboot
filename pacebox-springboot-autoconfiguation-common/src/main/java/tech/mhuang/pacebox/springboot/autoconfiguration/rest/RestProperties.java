@@ -1,7 +1,5 @@
 package tech.mhuang.pacebox.springboot.autoconfiguration.rest;
 
-import lombok.Data;
-import lombok.EqualsAndHashCode;
 
 import java.net.Proxy;
 
@@ -11,8 +9,6 @@ import java.net.Proxy;
  * @author mhuang
  * @since 1.0.0
  */
-@Data
-@EqualsAndHashCode(callSuper = false)
 public class RestProperties {
 
     /**
@@ -50,4 +46,60 @@ public class RestProperties {
      * trunk size
      */
     private Integer chunkSize = 4096;
+
+    public Integer getReadTimeOut() {
+        return readTimeOut;
+    }
+
+    public void setReadTimeOut(Integer readTimeOut) {
+        this.readTimeOut = readTimeOut;
+    }
+
+    public Integer getConnectTimeOut() {
+        return connectTimeOut;
+    }
+
+    public void setConnectTimeOut(Integer connectTimeOut) {
+        this.connectTimeOut = connectTimeOut;
+    }
+
+    public boolean isUseProxy() {
+        return useProxy;
+    }
+
+    public void setUseProxy(boolean useProxy) {
+        this.useProxy = useProxy;
+    }
+
+    public String getProxyHost() {
+        return proxyHost;
+    }
+
+    public void setProxyHost(String proxyHost) {
+        this.proxyHost = proxyHost;
+    }
+
+    public Integer getProxyPort() {
+        return proxyPort;
+    }
+
+    public void setProxyPort(Integer proxyPort) {
+        this.proxyPort = proxyPort;
+    }
+
+    public Proxy.Type getProxyType() {
+        return proxyType;
+    }
+
+    public void setProxyType(Proxy.Type proxyType) {
+        this.proxyType = proxyType;
+    }
+
+    public Integer getChunkSize() {
+        return chunkSize;
+    }
+
+    public void setChunkSize(Integer chunkSize) {
+        this.chunkSize = chunkSize;
+    }
 }

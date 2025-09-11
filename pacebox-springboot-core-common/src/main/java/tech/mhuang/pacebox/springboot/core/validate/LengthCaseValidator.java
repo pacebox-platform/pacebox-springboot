@@ -1,9 +1,8 @@
 package tech.mhuang.pacebox.springboot.core.validate;
 
-import tech.mhuang.pacebox.core.util.StringUtil;
-
 import jakarta.validation.ConstraintValidator;
 import jakarta.validation.ConstraintValidatorContext;
+import tech.mhuang.pacebox.core.util.StringUtil;
 
 /**
  * 长度检查方法

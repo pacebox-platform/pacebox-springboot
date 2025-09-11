@@ -1,6 +1,7 @@
 package tech.mhuang.pacebox.springboot.core.event;
 
-import lombok.extern.slf4j.Slf4j;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.context.ApplicationListener;
 import org.springframework.context.event.ContextClosedEvent;
 
@@ -10,10 +11,12 @@ import org.springframework.context.event.ContextClosedEvent;
  * @author mhuang
  * @since 2022.0.0.2
  */
-@Slf4j
 public class ApplicationClosedEventListener implements ApplicationListener<ContextClosedEvent> {
+
+    private static final Logger logger = LoggerFactory.getLogger(ApplicationClosedEventListener.class);
+
     @Override
     public void onApplicationEvent(ContextClosedEvent event) {
-        log.debug("{} service stop", event.getApplicationContext().getId());
+        logger.debug("{} service stop", event.getApplicationContext().getId());
     }
 }

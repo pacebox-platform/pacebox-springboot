@@ -1,12 +1,11 @@
 package tech.mhuang.pacebox.springboot.core.entity;
 
-import lombok.AllArgsConstructor;
-import lombok.Data;
 import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
 import tech.mhuang.pacebox.core.util.ObjectUtil;
 
+import java.io.Serializable;
 import java.lang.reflect.ParameterizedType;
 import java.lang.reflect.Type;
 import java.util.Collections;
@@ -18,9 +17,7 @@ import java.util.Map;
  * @author zhangxh, mhuang
  * @since 1.0.0
  */
-@Data
-@AllArgsConstructor
-public class RequestModel<T> {
+public class RequestModel<T> implements Serializable {
 
     private Type type;
 
@@ -33,7 +30,6 @@ public class RequestModel<T> {
 
     /**
      * 返回类型.
-     * 支持Result<UserDTO<HeadDTO>>此方式
      *
      * @since 1.0.0
      */
@@ -74,5 +70,69 @@ public class RequestModel<T> {
             typeReference = new ParameterizedTypeReference<>() {
             };
         }
+    }
+
+    public Type getType() {
+        return type;
+    }
+
+    public void setType(Type type) {
+        this.type = type;
+    }
+
+    public HttpMethod getMethod() {
+        return method;
+    }
+
+    public void setMethod(HttpMethod method) {
+        this.method = method;
+    }
+
+    public ParameterizedTypeReference<T> getTypeReference() {
+        return typeReference;
+    }
+
+    public void setTypeReference(ParameterizedTypeReference<T> typeReference) {
+        this.typeReference = typeReference;
+    }
+
+    public MediaType getMediaType() {
+        return mediaType;
+    }
+
+    public void setMediaType(MediaType mediaType) {
+        this.mediaType = mediaType;
+    }
+
+    public String getUrl() {
+        return url;
+    }
+
+    public void setUrl(String url) {
+        this.url = url;
+    }
+
+    public String getSufUrl() {
+        return sufUrl;
+    }
+
+    public void setSufUrl(String sufUrl) {
+        this.sufUrl = sufUrl;
+    }
+
+    public Map<String, String> getHeaderParamMap() {
+        return headerParamMap;
+    }
+
+    public void setHeaderParamMap(Map<String, String> headerParamMap) {
+        this.headerParamMap = headerParamMap;
+    }
+
+    public Object getParams() {
+        return params;
+    }
+
+    public void setParams(Object params) {
+        this.params = params;
     }
 }

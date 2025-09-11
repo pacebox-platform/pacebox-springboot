@@ -5,10 +5,13 @@
     <parent>
         <groupId>tech.mhuang.pacebox</groupId>
         <artifactId>pacebox-springboot</artifactId>
-        <version>2023.0.0.0</version>
+        <version>2025.0.0.0</version>
     </parent>
     <modelVersion>4.0.0</modelVersion>
     <artifactId>pacebox-springboot-autoconfiguation-common</artifactId>
+    <name>pacebox-springboot-autoconfiguation-common</name>
+    <description>pacebox-springboot-autoconfiguation-common</description>
+    <url>https://gitee.com/pacebox/pacebox-springboot.git</url>
     <dependencies>
         <dependency>
             <groupId>org.springframework.cloud</groupId>
@@ -35,7 +38,7 @@
             <scope>provided</scope>
         </dependency>
         <dependency>
-            <groupId>com.github.xiaoymin</groupId>
+            <groupId>com.github.xingfudeshi</groupId>
             <artifactId>knife4j-openapi3-jakarta-spring-boot-starter</artifactId>
             <scope>provided</scope>
         </dependency>
@@ -46,7 +49,27 @@
         </dependency>
         <dependency>
             <groupId>tech.mhuang.pacebox</groupId>
-            <artifactId>pacebox-kafka</artifactId>
+            <artifactId>pacebox-mq</artifactId>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>tech.mhuang.pacebox</groupId>
+            <artifactId>pacebox-mq-kafka</artifactId>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>tech.mhuang.pacebox</groupId>
+            <artifactId>pacebox-mq-rocketmq</artifactId>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>tech.mhuang.pacebox</groupId>
+            <artifactId>pacebox-mq-rabbitmq</artifactId>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>tech.mhuang.pacebox</groupId>
+            <artifactId>pacebox-mq-pulsar</artifactId>
             <scope>provided</scope>
         </dependency>
         <dependency>
@@ -148,7 +171,22 @@
         </dependency>
         <dependency>
             <groupId>tech.mhuang.pacebox</groupId>
+            <artifactId>pacebox-json</artifactId>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>tech.mhuang.pacebox</groupId>
             <artifactId>pacebox-json-jackson</artifactId>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>tech.mhuang.pacebox</groupId>
+            <artifactId>pacebox-json-fastjson</artifactId>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>tech.mhuang.pacebox</groupId>
+            <artifactId>pacebox-json-gson</artifactId>
             <scope>provided</scope>
         </dependency>
     </dependencies>

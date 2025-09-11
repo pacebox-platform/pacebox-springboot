@@ -2,7 +2,8 @@ package tech.mhuang.pacebox.springboot.autoconfiguration.oss;
 
 
 import jakarta.annotation.PostConstruct;
-import lombok.extern.slf4j.Slf4j;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
@@ -20,7 +21,6 @@ import tech.mhuang.pacebox.springboot.autoconfiguration.ConfigConsts;
 
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 
 /**
  * oss配置
@@ -32,9 +32,9 @@ import java.util.Set;
 @ConditionalOnClass(SmsOperation.class)
 @EnableConfigurationProperties(value = OssProperties.class)
 @ConditionalOnProperty(prefix = ConfigConsts.OSS, name = ConfigConsts.ENABLE, havingValue = ConfigConsts.TRUE)
-@Slf4j
 public class OssAutoConfiguration {
 
+    private static final Logger log = LoggerFactory.getLogger(OssAutoConfiguration.class);
     private final OssProperties properties;
 
     public OssAutoConfiguration(OssProperties properties) {
@@ -56,7 +56,7 @@ public class OssAutoConfiguration {
      */
     private void configure(OssTemplate ossTemplate) {
         Map<String, OssFieldProperties> handlerMap = properties.getBeanMap();
-        handlerMap.forEach((key,fieldProperties)->{
+        handlerMap.forEach((key, fieldProperties) -> {
             try {
                 BaseOssHandler handler = fieldProperties.getDriver().getDeclaredConstructor().newInstance();
                 handler.setProperties(fieldProperties);

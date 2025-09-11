@@ -6,9 +6,12 @@
     <parent>
         <groupId>tech.mhuang.pacebox</groupId>
         <artifactId>pacebox-springboot</artifactId>
-        <version>2023.0.0.0</version>
+        <version>2025.0.0.0</version>
     </parent>
-    <artifactId>pacebox-springboot-redis-kafka-middle-common</artifactId>
+    <artifactId>pacebox-springboot-redis-mq-middle-common</artifactId>
+    <name>pacebox-springboot-redis-mq-middle-common</name>
+    <description>pacebox-springboot-redis-mq-middle-common</description>
+    <url>https://gitee.com/pacebox/pacebox-springboot.git</url>
     <dependencies>
         <dependency>
             <groupId>org.springframework</groupId>
@@ -25,7 +28,7 @@
         </dependency>
         <dependency>
             <groupId>tech.mhuang.pacebox</groupId>
-            <artifactId>pacebox-kafka</artifactId>
+            <artifactId>pacebox-mq</artifactId>
         </dependency>
         <dependency>
             <groupId>tech.mhuang.pacebox</groupId>

@@ -115,7 +115,7 @@ public interface BaseMapper<T extends Serializable, Id> {
      * @param page 分页条件
      * @return 分页查询出的结果
      */
-    List<T> page(Page<T> page);
+    List<T> page(Page<T, Id> page);
 
     /**
      * 分页查询个数
@@ -123,7 +123,7 @@ public interface BaseMapper<T extends Serializable, Id> {
      * @param page 分页条件
      * @return 查询的个数
      */
-    int pageCount(Page<T> page);
+    int pageCount(Page<T, Id> page);
 
     /**
      * 历史表记录

@@ -6,7 +6,7 @@ import java.util.Arrays;
 
 public class CorsConfigurationUtil {
 
-    public static CorsConfiguration build(CorsProperties properties){
+    public static CorsConfiguration build(CorsProperties properties) {
         CorsConfiguration corsConfiguration = new CorsConfiguration();
         corsConfiguration.setAllowCredentials(properties.isAllowCredentials());
         corsConfiguration.setAllowedOriginPatterns(Arrays.asList(properties.getAllowedOriginPatterns()));

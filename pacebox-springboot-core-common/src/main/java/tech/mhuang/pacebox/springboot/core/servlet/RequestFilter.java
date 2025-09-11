@@ -27,7 +27,8 @@ public class RequestFilter extends OncePerRequestFilter {
             httpResponse = new WebResponseHeader(response);
         } else {
             httpRequest = new WebRequestStreamHeader(request);
-            httpResponse = new WebResponseStreamHeader(response);
+            httpResponse = new WebResponseStreamHeader
+                    (response);
         }
         try {
             filterChain.doFilter(httpRequest, httpResponse);

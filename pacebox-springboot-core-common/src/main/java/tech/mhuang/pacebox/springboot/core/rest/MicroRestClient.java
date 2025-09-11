@@ -6,11 +6,11 @@ import org.springframework.web.client.RestClient;
  * 微服务RestTemplate
  *
  * @author mhuang
- * @since 2023.0.0.0
+ * @since 2025.0.0.0
  */
-public class MicroRestClient extends AbstractRestClient{
+public class MicroRestClient extends AbstractRestClient {
 
-    public MicroRestClient(RestClient restClient){
+    public MicroRestClient(RestClient restClient) {
         super(restClient);
     }
 }

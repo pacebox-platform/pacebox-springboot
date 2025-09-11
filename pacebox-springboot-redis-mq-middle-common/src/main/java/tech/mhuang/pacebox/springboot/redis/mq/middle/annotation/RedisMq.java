@@ -1,4 +1,4 @@
-package tech.mhuang.pacebox.springboot.rediskafkamiddle.annaotion;
+package tech.mhuang.pacebox.springboot.redis.mq.middle.annotation;
 
 import java.lang.annotation.Documented;
 import java.lang.annotation.Retention;
@@ -16,7 +16,7 @@ import static java.lang.annotation.RetentionPolicy.RUNTIME;
 @Documented
 @Retention(RUNTIME)
 @Target(METHOD)
-public @interface RedisKafka {
+public @interface RedisMq {
 
     /**
      * 是否不能重复执行（业务处理）

@@ -22,7 +22,7 @@ public class PageUtil {
      * @param pageDTO    分页条件
      * @return true满足 false不满足
      */
-    public static boolean checkPage(Integer totalCount, PageDTO pageDTO) {
+    public static <Id> boolean checkPage(Integer totalCount, PageDTO<Id> pageDTO) {
         boolean result = false;
         if (totalCount > 0) {
             result = totalCount >= ((pageDTO.getStart() - 1) * pageDTO.getRows()) + 1;
@@ -35,8 +35,8 @@ public class PageUtil {
      *
      * @return 分页
      */
-    public static Page buildPage() {
-        Page page = new Page();
+    public static <T, Id> Page<T, Id> buildPage() {
+        Page<T, Id> page = new Page<>();
         page.setStart(SpringServletUtil.getParameterAsType(START, Integer.class));
         page.setRows(SpringServletUtil.getParameterAsType(ROWS, Integer.class));
         return page;

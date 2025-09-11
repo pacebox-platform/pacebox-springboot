@@ -1,7 +1,7 @@
 package tech.mhuang.pacebox.springboot.core.local;
 
 import tech.mhuang.pacebox.core.exception.BusinessException;
-import tech.mhuang.pacebox.core.util.StringUtil;
+import tech.mhuang.pacebox.core.util.ObjectUtil;
 import tech.mhuang.pacebox.springboot.protocol.GlobalHeader;
 import tech.mhuang.pacebox.springboot.protocol.Result;
 
@@ -13,21 +13,21 @@ import tech.mhuang.pacebox.springboot.protocol.Result;
  */
 public class GlobalHeaderThreadLocal {
 
-    private static final ThreadLocal<GlobalHeader> globalUser = ThreadLocal.withInitial(() -> null);
+    private static final ThreadLocal<GlobalHeader<?, ?>> globalUser = ThreadLocal.withInitial(() -> null);
 
-    public static GlobalHeader get() {
+    public static GlobalHeader<?, ?> get() {
         return globalUser.get();
     }
 
-    public static GlobalHeader getOrException() {
-        GlobalHeader globalHeader = get();
-        if (globalHeader == null || StringUtil.isBlank(globalHeader.getUserId())) {
+    public static GlobalHeader<?, ?> getOrException() {
+        GlobalHeader<?, ?> globalHeader = get();
+        if (globalHeader == null || ObjectUtil.isEmpty(globalHeader.getUserId())) {
             throw new BusinessException(Result.TOKEN_EXPIRED, Result.TOKEN_IS_VALID_MSG);
         }
         return globalHeader;
     }
 
-    public static void set(GlobalHeader value) {
+    public static <Id, V> void set(GlobalHeader<Id, V> value) {
         globalUser.set(value);
     }
 

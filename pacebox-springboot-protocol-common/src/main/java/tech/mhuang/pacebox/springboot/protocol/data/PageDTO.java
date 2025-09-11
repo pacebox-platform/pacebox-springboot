@@ -1,23 +1,49 @@
 package tech.mhuang.pacebox.springboot.protocol.data;
 
-import io.swagger.v3.oas.annotations.media.Schema;
-import lombok.Data;
-
 /**
  * 分页DTO
  *
  * @author mhuang
  * @since 1.0.0
  */
-@Data
-public class PageDTO {
+public class PageDTO<Id> {
 
-    @Schema(description = "每页行数,默认10行", example = "10")
+    /**
+     * 每页行数,默认10行
+     */
     Integer rows = 10;
 
-    @Schema(description = "开始页数,默认从第一页开始",example = "1")
+    /**
+     * 开始页数,默认从第一页开始
+     */
     Integer start = 1;
 
-    @Schema(description = "最后id数")
-    private String lastId;
+    /**
+     * 最后id数
+     */
+    private Id lastId;
+
+    public Integer getRows() {
+        return rows;
+    }
+
+    public void setRows(Integer rows) {
+        this.rows = rows;
+    }
+
+    public Integer getStart() {
+        return start;
+    }
+
+    public void setStart(Integer start) {
+        this.start = start;
+    }
+
+    public Id getLastId() {
+        return lastId;
+    }
+
+    public void setLastId(Id lastId) {
+        this.lastId = lastId;
+    }
 }

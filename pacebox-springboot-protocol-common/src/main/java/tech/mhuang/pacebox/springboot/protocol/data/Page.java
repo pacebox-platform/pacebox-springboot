@@ -1,8 +1,5 @@
 package tech.mhuang.pacebox.springboot.protocol.data;
 
-import lombok.Data;
-import lombok.EqualsAndHashCode;
-
 import java.io.Serial;
 import java.io.Serializable;
 
@@ -12,12 +9,22 @@ import java.io.Serializable;
  * @author mhuang
  * @since 1.0.0
  */
-@Data
-@EqualsAndHashCode(callSuper = false)
-public class Page<T> extends PageDTO implements Serializable {
+
+public class Page<T, Id> extends PageDTO<Id> implements Serializable {
 
     @Serial
     private static final long serialVersionUID = 1L;
 
+    /**
+     * 记录
+     */
     private T record;
+
+    public T getRecord() {
+        return record;
+    }
+
+    public void setRecord(T record) {
+        this.record = record;
+    }
 }

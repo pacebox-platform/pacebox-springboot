@@ -1,7 +1,5 @@
 package tech.mhuang.pacebox.springboot.autoconfiguration.task;
 
-import lombok.Data;
-import lombok.EqualsAndHashCode;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.util.ErrorHandler;
 import tech.mhuang.pacebox.springboot.autoconfiguration.ConfigConsts;
@@ -12,8 +10,6 @@ import tech.mhuang.pacebox.springboot.autoconfiguration.ConfigConsts;
  * @author mhuang
  * @since 1.0.0
  */
-@Data
-@EqualsAndHashCode(callSuper = false)
 @ConfigurationProperties(prefix = ConfigConsts.TASK)
 public class TaskProperties {
 
@@ -38,4 +34,60 @@ public class TaskProperties {
      * default pool is <code>50</code>
      */
     private int poolSize = 50;
+
+    public boolean isEnable() {
+        return enable;
+    }
+
+    public void setEnable(boolean enable) {
+        this.enable = enable;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public Boolean getRemoveOnCancelPolicy() {
+        return removeOnCancelPolicy;
+    }
+
+    public void setRemoveOnCancelPolicy(Boolean removeOnCancelPolicy) {
+        this.removeOnCancelPolicy = removeOnCancelPolicy;
+    }
+
+    public Boolean getContinueExistingPeriodicTasksAfterShutdownPolicy() {
+        return continueExistingPeriodicTasksAfterShutdownPolicy;
+    }
+
+    public void setContinueExistingPeriodicTasksAfterShutdownPolicy(Boolean continueExistingPeriodicTasksAfterShutdownPolicy) {
+        this.continueExistingPeriodicTasksAfterShutdownPolicy = continueExistingPeriodicTasksAfterShutdownPolicy;
+    }
+
+    public Boolean getExecuteExistingDelayedTasksAfterShutdownPolicy() {
+        return executeExistingDelayedTasksAfterShutdownPolicy;
+    }
+
+    public void setExecuteExistingDelayedTasksAfterShutdownPolicy(Boolean executeExistingDelayedTasksAfterShutdownPolicy) {
+        this.executeExistingDelayedTasksAfterShutdownPolicy = executeExistingDelayedTasksAfterShutdownPolicy;
+    }
+
+    public Class<ErrorHandler> getErrorHandler() {
+        return errorHandler;
+    }
+
+    public void setErrorHandler(Class<ErrorHandler> errorHandler) {
+        this.errorHandler = errorHandler;
+    }
+
+    public int getPoolSize() {
+        return poolSize;
+    }
+
+    public void setPoolSize(int poolSize) {
+        this.poolSize = poolSize;
+    }
 }

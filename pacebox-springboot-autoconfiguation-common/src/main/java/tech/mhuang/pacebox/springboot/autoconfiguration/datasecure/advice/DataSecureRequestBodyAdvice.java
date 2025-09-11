@@ -1,7 +1,5 @@
 package tech.mhuang.pacebox.springboot.autoconfiguration.datasecure.advice;
 
-import lombok.AllArgsConstructor;
-import lombok.Data;
 import org.springframework.core.MethodParameter;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpInputMessage;
@@ -53,9 +51,9 @@ public class DataSecureRequestBodyAdvice extends RequestBodyAdviceAdapter {
 
     @Override
     public HttpInputMessage beforeBodyRead(HttpInputMessage httpInputMessage, MethodParameter methodParameter, Type type, Class<? extends HttpMessageConverter<?>> aClass) throws IOException {
-        DecryptMapping decryptMapping = SpringAnnotationUtil.getAnnotation(methodParameter,DecryptMapping.class);
+        DecryptMapping decryptMapping = SpringAnnotationUtil.getAnnotation(methodParameter, DecryptMapping.class);
         if (ObjectUtil.isEmpty(decryptMapping)) {
-            decryptMapping = SpringAnnotationUtil.getAnnotation(methodParameter.getContainingClass(),DecryptMapping.class);
+            decryptMapping = SpringAnnotationUtil.getAnnotation(methodParameter.getContainingClass(), DecryptMapping.class);
         }
 
         //获取配置项
@@ -118,12 +116,19 @@ public class DataSecureRequestBodyAdvice extends RequestBodyAdviceAdapter {
         }
     }
 
-    @Data
-    @AllArgsConstructor
-    static
-    class DataSecureHttpMessage implements HttpInputMessage {
+
+    static class DataSecureHttpMessage implements HttpInputMessage {
         private InputStream body;
         private HttpHeaders httpHeaders;
+
+        public DataSecureHttpMessage() {
+
+        }
+
+        public DataSecureHttpMessage(InputStream body, HttpHeaders httpHeaders) {
+            this.body = body;
+            this.httpHeaders = httpHeaders;
+        }
 
         @Override
         public InputStream getBody() {
@@ -133,6 +138,18 @@ public class DataSecureRequestBodyAdvice extends RequestBodyAdviceAdapter {
         @Override
         public HttpHeaders getHeaders() {
             return this.httpHeaders;
+        }
+
+        public void setBody(InputStream body) {
+            this.body = body;
+        }
+
+        public HttpHeaders getHttpHeaders() {
+            return httpHeaders;
+        }
+
+        public void setHttpHeaders(HttpHeaders httpHeaders) {
+            this.httpHeaders = httpHeaders;
         }
     }
 }

@@ -2,8 +2,8 @@ package tech.mhuang.pacebox.springboot.auth.interceptor;
 
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import lombok.Setter;
-import lombok.extern.slf4j.Slf4j;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.web.servlet.HandlerInterceptor;
 import org.springframework.web.servlet.resource.ResourceHttpRequestHandler;
 import tech.mhuang.pacebox.core.exception.BusinessException;
@@ -28,14 +28,21 @@ import java.util.Objects;
  * @author mhuang
  * @since 1.0.0
  */
-@Slf4j
 public class OpAuthInterceptor implements HandlerInterceptor {
 
-    @Setter
+    private static final Logger log = LoggerFactory.getLogger(OpAuthInterceptor.class);
+
     private int redisDataBase;
 
-    @Setter
     private boolean checkUrl;
+
+    public void setRedisDataBase(int redisDataBase) {
+        this.redisDataBase = redisDataBase;
+    }
+
+    public void setCheckUrl(boolean checkUrl) {
+        this.checkUrl = checkUrl;
+    }
 
     @Override
     public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) {
@@ -108,7 +115,7 @@ public class OpAuthInterceptor implements HandlerInterceptor {
      */
     private void writeJson(int code, String message, HttpServletResponse response) {
         try {
-            Result result = Result.status(code,message);
+            Result result = Result.status(code, message);
             response.setContentType("application/json;charset=utf-8");
             response.setStatus(403);
             response.getWriter().write(JsonUtil.toString(result));
@@ -124,7 +131,7 @@ public class OpAuthInterceptor implements HandlerInterceptor {
      * @param httpRequest http请求
      */
     @SuppressWarnings("unchecked")
-    private boolean checkUrlPower(String userId, HttpServletRequest httpRequest) {
+    private <Id> boolean checkUrlPower(Id userId, HttpServletRequest httpRequest) {
         //检查权限排除路径地址
         String url = getUri(httpRequest);
         log.debug("开始检查请求的URI:{}是否具有访问权限", url);
@@ -134,7 +141,7 @@ public class OpAuthInterceptor implements HandlerInterceptor {
         boolean filterFlag = isFilterFlag(url, repository, false, cacheExcludeKey);
         if (!filterFlag) {
             String cacheKey = AuthConstant.USER_VIST_URL_CACHEKEY;
-            AuthUrl authUrl = repository.hget(redisDataBase, cacheKey, userId.concat("-").concat(url), AuthUrl.class);
+            AuthUrl authUrl = repository.hget(redisDataBase, cacheKey, String.valueOf(userId).concat("-").concat(url), AuthUrl.class);
             if (authUrl != null) {
                 filterFlag = true;
             }

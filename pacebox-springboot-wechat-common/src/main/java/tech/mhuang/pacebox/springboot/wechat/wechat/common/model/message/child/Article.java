@@ -2,8 +2,6 @@ package tech.mhuang.pacebox.springboot.wechat.wechat.common.model.message.child;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.thoughtworks.xstream.annotations.XStreamAlias;
-import lombok.Data;
-import lombok.EqualsAndHashCode;
 import tech.mhuang.pacebox.springboot.wechat.wechat.common.consts.WechatConsts;
 
 import java.io.Serial;
@@ -16,8 +14,7 @@ import java.io.Serializable;
  * @author mhuang
  * @since 1.0.0
  */
-@Data
-@EqualsAndHashCode(callSuper = true)
+
 @XStreamAlias(WechatConsts.ITEM)
 public class Article extends BaseChildMessage implements Serializable {
 
@@ -36,5 +33,21 @@ public class Article extends BaseChildMessage implements Serializable {
         article.setPicUrl(picUrl);
         article.setUrl(url);
         return article;
+    }
+
+    public String getPicUrl() {
+        return picUrl;
+    }
+
+    public void setPicUrl(String picUrl) {
+        this.picUrl = picUrl;
+    }
+
+    public String getUrl() {
+        return url;
+    }
+
+    public void setUrl(String url) {
+        this.url = url;
     }
 }

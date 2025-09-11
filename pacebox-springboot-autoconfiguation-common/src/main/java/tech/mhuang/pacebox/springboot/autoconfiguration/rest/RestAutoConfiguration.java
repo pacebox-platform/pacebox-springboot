@@ -1,6 +1,5 @@
 package tech.mhuang.pacebox.springboot.autoconfiguration.rest;
 
-import lombok.AllArgsConstructor;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
@@ -42,36 +41,43 @@ public class RestAutoConfiguration {
         requestFactory.setChunkSize(properties.getChunkSize());
         return requestFactory;
     }
-    @AllArgsConstructor
+
     @Configuration
     @ConditionalOnProperty(prefix = ConfigConsts.REST_SINGLE, name = ConfigConsts.ENABLE, havingValue = ConfigConsts.TRUE)
     @EnableConfigurationProperties(RestSingleProperties.class)
     @ConditionalOnBean(SingleRestTemplate.class)
-    static class SingleRestClientConfiguration{
+    static class SingleRestClientConfiguration {
 
         private final SingleRestTemplate singleRestTemplate;
 
+        SingleRestClientConfiguration(SingleRestTemplate singleRestTemplate) {
+            this.singleRestTemplate = singleRestTemplate;
+        }
+
         @Bean
-        SingleRestClient singleRestClient(){
+        SingleRestClient singleRestClient() {
             return new SingleRestClient(RestClient.builder(singleRestTemplate).build());
         }
     }
 
-    @AllArgsConstructor
     @Configuration
     @ConditionalOnProperty(prefix = ConfigConsts.REST_MICRO, name = ConfigConsts.ENABLE, havingValue = ConfigConsts.TRUE)
     @EnableConfigurationProperties(RestSingleProperties.class)
     @ConditionalOnBean(MicroRestTemplate.class)
-    static class MicroRestClientConfiguration{
+    static class MicroRestClientConfiguration {
 
         private final MicroRestTemplate microRestTemplate;
 
+        MicroRestClientConfiguration(MicroRestTemplate microRestTemplate) {
+            this.microRestTemplate = microRestTemplate;
+        }
+
         @Bean
-        MicroRestClient microRestClient(){
+        MicroRestClient microRestClient() {
             return new MicroRestClient(RestClient.builder(microRestTemplate).build());
         }
     }
-    @AllArgsConstructor
+
     @Configuration
     @ConditionalOnProperty(prefix = ConfigConsts.REST_SINGLE, name = ConfigConsts.ENABLE, havingValue = ConfigConsts.TRUE)
     @EnableConfigurationProperties(RestSingleProperties.class)
@@ -79,19 +85,26 @@ public class RestAutoConfiguration {
 
         private final RestSingleProperties properties;
 
+        SingeRestTemplateConfiguration(RestSingleProperties properties) {
+            this.properties = properties;
+        }
+
         @Bean
         SingleRestTemplate singleRestTemplate() {
             return new SingleRestTemplate(generatorRequestFactory(this.properties));
         }
     }
 
-    @AllArgsConstructor
     @Configuration
     @ConditionalOnProperty(prefix = ConfigConsts.REST_MICRO, name = ConfigConsts.ENABLE, havingValue = ConfigConsts.TRUE)
     @EnableConfigurationProperties(RestMicroProperties.class)
     static class MicroRestTemplateConfiguration {
 
         private final RestMicroProperties properties;
+
+        MicroRestTemplateConfiguration(RestMicroProperties properties) {
+            this.properties = properties;
+        }
 
         @LoadBalanced
         @Bean

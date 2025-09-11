@@ -23,8 +23,8 @@ public class Global {
     public static final String COMPANY_ID = "companyId";
 
     public static final Set<String> IGNORE_HEADER = Stream.of(
-            SOURCE,VERSION,TENANT_ID,LANGUAGE,
-            TYPE,AUTH_TYPE,GLOBAL_HEADER,USER_ID,COMPANY_ID
+            SOURCE, VERSION, TENANT_ID, LANGUAGE,
+            TYPE, AUTH_TYPE, GLOBAL_HEADER, USER_ID, COMPANY_ID
     ).collect(Collectors.toSet());
     /**
      * 1分钟

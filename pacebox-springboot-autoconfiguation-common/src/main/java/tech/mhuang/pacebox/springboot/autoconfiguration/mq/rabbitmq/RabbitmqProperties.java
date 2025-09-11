@@ -1,24 +1,24 @@
-package tech.mhuang.pacebox.springboot.autoconfiguration.kafka;
+package tech.mhuang.pacebox.springboot.autoconfiguration.mq.rabbitmq;
 
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import org.springframework.boot.context.properties.ConfigurationProperties;
-import tech.mhuang.pacebox.kafka.admin.bean.KafkaInfo;
+import tech.mhuang.pacebox.mq.admin.bean.MqInfo;
 import tech.mhuang.pacebox.springboot.autoconfiguration.ConfigConsts;
 
 /**
- * kafka配置信息
+ * rabbitmq配置信息
  *
  * @author mhuang
  * @since 1.0.0
  */
-@ConfigurationProperties(prefix = ConfigConsts.KAFKA)
+@ConfigurationProperties(prefix = ConfigConsts.RABBITMQ)
 @Data
 @EqualsAndHashCode(callSuper = false)
-public class KafkaProperties extends KafkaInfo {
+public class RabbitmqProperties extends MqInfo {
 
     /**
-     * open kafka property..
+     * open rabbitmq property..
      */
     private boolean enable;
 }

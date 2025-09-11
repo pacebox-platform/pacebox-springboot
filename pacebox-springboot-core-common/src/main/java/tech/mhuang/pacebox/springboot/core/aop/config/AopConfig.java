@@ -1,12 +1,13 @@
 package tech.mhuang.pacebox.springboot.core.aop.config;
 
-import lombok.Data;
 
 /**
+ * aop config.
+ *
  * @author yuanhang.huang
  * @since 1.0.0
  */
-@Data
+
 public class AopConfig {
 
     public String name;
@@ -15,4 +16,27 @@ public class AopConfig {
 
     public String expression;
 
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public String getAdvice() {
+        return advice;
+    }
+
+    public void setAdvice(String advice) {
+        this.advice = advice;
+    }
+
+    public String getExpression() {
+        return expression;
+    }
+
+    public void setExpression(String expression) {
+        this.expression = expression;
+    }
 }

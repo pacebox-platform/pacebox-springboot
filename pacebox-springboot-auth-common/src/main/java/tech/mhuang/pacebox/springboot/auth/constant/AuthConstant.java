@@ -21,11 +21,6 @@ public class AuthConstant {
 
 
     /**
-     * 用户可访问地址
-     */
-    public static final String USER_VIST_ONLY_URL_CACHEKEY = "user_vist_only_url";
-
-    /**
      * 排除访问的地址
      */
     public static final String EXCLUDE_VIST_URLS_CACHEKEY = "exclude_vist_url";

@@ -2,7 +2,6 @@ package tech.mhuang.pacebox.springboot.wechat.wechat.common.model.message;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import lombok.Data;
 import tech.mhuang.pacebox.core.timer.SystemClock;
 import tech.mhuang.pacebox.springboot.wechat.wechat.common.consts.WechatConsts;
 
@@ -15,7 +14,6 @@ import java.io.Serializable;
  * @author mhuang
  * @since 1.0.0
  */
-@Data
 public abstract class BaseMessage implements Serializable {
 
     @Serial
@@ -45,5 +43,37 @@ public abstract class BaseMessage implements Serializable {
         setToUserName(toUserName);
         setFromUserName(fromUserName);
         setCreateTime(SystemClock.now());
+    }
+
+    public String getToUserName() {
+        return toUserName;
+    }
+
+    public void setToUserName(String toUserName) {
+        this.toUserName = toUserName;
+    }
+
+    public String getFromUserName() {
+        return fromUserName;
+    }
+
+    public void setFromUserName(String fromUserName) {
+        this.fromUserName = fromUserName;
+    }
+
+    public Long getCreateTime() {
+        return createTime;
+    }
+
+    public void setCreateTime(Long createTime) {
+        this.createTime = createTime;
+    }
+
+    public String getMsgType() {
+        return msgType;
+    }
+
+    public void setMsgType(String msgType) {
+        this.msgType = msgType;
     }
 }

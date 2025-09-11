@@ -1,8 +1,6 @@
 package tech.mhuang.pacebox.springboot.wechat.wechat.common.model.qrcode;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
-import lombok.Getter;
-import lombok.Setter;
 import tech.mhuang.pacebox.springboot.wechat.wechat.common.consts.WechatConsts;
 
 import java.io.Serial;
@@ -46,24 +44,18 @@ public class QRCodeTicket implements Serializable {
     /**
      * 二维码类型
      */
-    @Setter
-    @Getter
     @JsonProperty(WechatConsts.ACTION_NAME)
     private QRCODE_TYPE actionName;
 
     /**
      * 只有临时二维码有效。该二维码有效时间，以秒为单位。 最大不超过604800（即7天）。
      */
-    @Setter
-    @Getter
     @JsonProperty(WechatConsts.EXPRICE_SECONDS)
     private String expireSeconds;
 
     /**
      * 二维码详细信息
      */
-    @Setter
-    @Getter
     @JsonProperty(WechatConsts.ACTION_INFO)
     private Map<String, Scene> actionInfo = new HashMap<>();
 
@@ -88,17 +80,53 @@ public class QRCodeTicket implements Serializable {
         /**
          * 临时/永久二维码采用（数字）
          */
-        @Setter
-        @Getter
         @JsonProperty(WechatConsts.SCENE_ID)
         private String sceneId;
 
         /**
          * 永久二维码采用
          */
-        @Setter
-        @Getter
         @JsonProperty(WechatConsts.SCENE_STR)
         private String sceneStr;
+
+        public String getSceneId() {
+            return sceneId;
+        }
+
+        public void setSceneId(String sceneId) {
+            this.sceneId = sceneId;
+        }
+
+        public String getSceneStr() {
+            return sceneStr;
+        }
+
+        public void setSceneStr(String sceneStr) {
+            this.sceneStr = sceneStr;
+        }
+    }
+
+    public QRCODE_TYPE getActionName() {
+        return actionName;
+    }
+
+    public void setActionName(QRCODE_TYPE actionName) {
+        this.actionName = actionName;
+    }
+
+    public String getExpireSeconds() {
+        return expireSeconds;
+    }
+
+    public void setExpireSeconds(String expireSeconds) {
+        this.expireSeconds = expireSeconds;
+    }
+
+    public Map<String, Scene> getActionInfo() {
+        return actionInfo;
+    }
+
+    public void setActionInfo(Map<String, Scene> actionInfo) {
+        this.actionInfo = actionInfo;
     }
 }

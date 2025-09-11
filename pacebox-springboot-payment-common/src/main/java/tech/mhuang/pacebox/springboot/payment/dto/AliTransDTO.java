@@ -1,6 +1,5 @@
 package tech.mhuang.pacebox.springboot.payment.dto;
 
-import lombok.Data;
 
 /**
  * 阿里转账
@@ -8,7 +7,6 @@ import lombok.Data;
  * @author mhuang
  * @since 1.0.0
  */
-@Data
 public class AliTransDTO {
 
 
@@ -61,4 +59,100 @@ public class AliTransDTO {
     private String proxyIp;
 
     private Integer proxyPort;
+
+    public String getMchId() {
+        return mchId;
+    }
+
+    public void setMchId(String mchId) {
+        this.mchId = mchId;
+    }
+
+    public String getRsaPublicKey() {
+        return rsaPublicKey;
+    }
+
+    public void setRsaPublicKey(String rsaPublicKey) {
+        this.rsaPublicKey = rsaPublicKey;
+    }
+
+    public String getRsaPrivateKey() {
+        return rsaPrivateKey;
+    }
+
+    public void setRsaPrivateKey(String rsaPrivateKey) {
+        this.rsaPrivateKey = rsaPrivateKey;
+    }
+
+    public String getTradeNo() {
+        return tradeNo;
+    }
+
+    public void setTradeNo(String tradeNo) {
+        this.tradeNo = tradeNo;
+    }
+
+    public String getPayeeType() {
+        return payeeType;
+    }
+
+    public void setPayeeType(String payeeType) {
+        this.payeeType = payeeType;
+    }
+
+    public String getPayeeAcoount() {
+        return payeeAcoount;
+    }
+
+    public void setPayeeAcoount(String payeeAcoount) {
+        this.payeeAcoount = payeeAcoount;
+    }
+
+    public String getAmount() {
+        return amount;
+    }
+
+    public void setAmount(String amount) {
+        this.amount = amount;
+    }
+
+    public String getShowName() {
+        return showName;
+    }
+
+    public void setShowName(String showName) {
+        this.showName = showName;
+    }
+
+    public String getRealName() {
+        return realName;
+    }
+
+    public void setRealName(String realName) {
+        this.realName = realName;
+    }
+
+    public String getRemark() {
+        return remark;
+    }
+
+    public void setRemark(String remark) {
+        this.remark = remark;
+    }
+
+    public String getProxyIp() {
+        return proxyIp;
+    }
+
+    public void setProxyIp(String proxyIp) {
+        this.proxyIp = proxyIp;
+    }
+
+    public Integer getProxyPort() {
+        return proxyPort;
+    }
+
+    public void setProxyPort(Integer proxyPort) {
+        this.proxyPort = proxyPort;
+    }
 }

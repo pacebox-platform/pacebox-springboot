@@ -21,6 +21,14 @@ import java.util.stream.Collectors;
  */
 public class RedisExtCommands extends AbstractBaseRedisCommands {
 
+    public RedisExtCommands() {
+
+    }
+
+    public RedisExtCommands(RedisTemplate<String, ?> redisTemplate) {
+        this.baseRedisTemplate = redisTemplate;
+    }
+
     public void setRedisTemplate(RedisTemplate<String, ?> redisTemplate) {
         this.baseRedisTemplate = redisTemplate;
     }

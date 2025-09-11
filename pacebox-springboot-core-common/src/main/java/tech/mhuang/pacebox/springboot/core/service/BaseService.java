@@ -77,7 +77,7 @@ public interface BaseService<T extends Serializable, Id> {
      * @param page 分页条件
      * @return 结果集
      */
-    List<T> page(Page<T> page);
+    List<T> page(Page<T, Id> page);
 
     /**
      * 总数查询
@@ -85,7 +85,7 @@ public interface BaseService<T extends Serializable, Id> {
      * @param page 条件
      * @return 结果
      */
-    int pageCount(Page<T> page);
+    int pageCount(Page<T, Id> page);
 
     /**
      * 查询全部

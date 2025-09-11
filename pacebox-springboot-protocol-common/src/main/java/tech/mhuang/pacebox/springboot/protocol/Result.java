@@ -3,10 +3,6 @@ package tech.mhuang.pacebox.springboot.protocol;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonInclude.Include;
-import io.swagger.v3.oas.annotations.media.Schema;
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
 
 /**
  * 通用应答
@@ -14,9 +10,7 @@ import lombok.NoArgsConstructor;
  * @author mhuang
  * @since 1.0.0
  */
-@Data
-@AllArgsConstructor
-@NoArgsConstructor
+
 public class Result<T> {
 
     public static final int SUCCESS = 200;
@@ -31,21 +25,32 @@ public class Result<T> {
     public static final String TOKEN_IS_VALID_MSG = "非法访问,请重新登录";
     public static final String SERVICE_UNAVAILABLE_MSG = "服务不可用";
 
-    @Schema(description  = "返回状态")
+    /**
+     * b
+     * 返回状态
+     */
     private int code;
 
-    @Schema(description = "提示出错的字段")
+    /**
+     * 提示出错的字段
+     */
     @JsonInclude(Include.NON_NULL)
     private String field;
 
-    @Schema(description = "返回信息")
+    /**
+     * 返回信息
+     */
     private String message;
 
-    @Schema(description = "返回的对象")
+    /**
+     * 返回的对象
+     */
     @JsonInclude(Include.NON_NULL)
     private T data;
 
-    @Schema(description = "异常信息")
+    /**
+     * 异常信息
+     */
     @JsonInclude(Include.NON_NULL)
     private Object exceptionMsg;
 
@@ -58,6 +63,10 @@ public class Result<T> {
         this.code = code;
         this.message = message;
         this.data = data;
+    }
+
+    public Result() {
+
     }
 
     public Result<T> success(T data) {
@@ -73,13 +82,14 @@ public class Result<T> {
 
     /**
      * 状态应答
-     * @param code 状态码
+     *
+     * @param code    状态码
      * @param message 消息
      * @return 结果集
      * @since 2021.0.5.0
      */
-    public static Result status(int code, String message) {
-        return new Result(code, message);
+    public static <T> Result<T> status(int code, String message) {
+        return new Result<>(code, message);
     }
 
     public static <T> Result<T> ok() {
@@ -120,5 +130,45 @@ public class Result<T> {
     @JsonIgnore
     public boolean isFaild(int successCode) {
         return !isOk(successCode);
+    }
+
+    public int getCode() {
+        return code;
+    }
+
+    public void setCode(int code) {
+        this.code = code;
+    }
+
+    public String getField() {
+        return field;
+    }
+
+    public void setField(String field) {
+        this.field = field;
+    }
+
+    public String getMessage() {
+        return message;
+    }
+
+    public void setMessage(String message) {
+        this.message = message;
+    }
+
+    public T getData() {
+        return data;
+    }
+
+    public void setData(T data) {
+        this.data = data;
+    }
+
+    public Object getExceptionMsg() {
+        return exceptionMsg;
+    }
+
+    public void setExceptionMsg(Object exceptionMsg) {
+        this.exceptionMsg = exceptionMsg;
     }
 }

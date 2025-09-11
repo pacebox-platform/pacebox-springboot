@@ -5,10 +5,13 @@
     <parent>
         <artifactId>pacebox-springboot</artifactId>
         <groupId>tech.mhuang.pacebox</groupId>
-        <version>2023.0.0.0</version>
+        <version>2025.0.0.0</version>
     </parent>
     <modelVersion>4.0.0</modelVersion>
     <artifactId>pacebox-springboot-starter-common</artifactId>
+    <name>pacebox-springboot-starter-common</name>
+    <description>pacebox-springboot-starter-common</description>
+    <url>https://gitee.com/pacebox/pacebox-springboot.git</url>
     <dependencies>
 
         <dependency>

@@ -1,6 +1,7 @@
 package tech.mhuang.pacebox.springboot.autoconfiguration.permission;
 
-import lombok.extern.slf4j.Slf4j;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.aop.aspectj.AspectJExpressionPointcutAdvisor;
 import org.springframework.boot.autoconfigure.AutoConfigureAfter;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
@@ -28,9 +29,9 @@ import tech.mhuang.pacebox.springboot.core.spring.start.SpringContextHolder;
 @ConditionalOnProperty(prefix = ConfigConsts.PERMISSION, name = ConfigConsts.ENABLE, havingValue = ConfigConsts.TRUE)
 @EnableConfigurationProperties(PermissionProperties.class)
 @AutoConfigureAfter({SpringBootExtAutoConfiguration.class})
-@Slf4j
 public class PermissionAutoConfiguration {
 
+    private static final Logger log = LoggerFactory.getLogger(PermissionAutoConfiguration.class);
     private final PermissionProperties permissionProperties;
 
     public PermissionAutoConfiguration(PermissionProperties permissionProperties) {
@@ -52,7 +53,7 @@ public class PermissionAutoConfiguration {
         if (permissionProperties.getBeanName() != null) {
             permissionManager = SpringContextHolder.getBean(permissionProperties.getBeanName(), IPermissionManager.class);
         }
-        if(permissionManager == null){
+        if (permissionManager == null) {
             log.warn("permission未配置默认权限处理器,调用权限时会出现异常");
         }
         AspectJExpressionPointcutAdvisor advisor = new AspectJExpressionPointcutAdvisor();

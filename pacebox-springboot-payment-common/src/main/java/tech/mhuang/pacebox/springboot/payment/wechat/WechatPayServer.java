@@ -1,12 +1,13 @@
 package tech.mhuang.pacebox.springboot.payment.wechat;
 
-import lombok.extern.slf4j.Slf4j;
 import okhttp3.OkHttpClient;
 import okhttp3.Request;
 import okhttp3.RequestBody;
 import okhttp3.Response;
-import tech.mhuang.pacebox.core.exception.BusinessException;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import tech.mhuang.pacebox.core.charset.CharsetType;
+import tech.mhuang.pacebox.core.exception.BusinessException;
 import tech.mhuang.pacebox.core.util.StringUtil;
 import tech.mhuang.pacebox.springboot.core.okhttp.OkHttpDataType;
 import tech.mhuang.pacebox.springboot.core.okhttp.OkhttpClientUtil;
@@ -30,9 +31,9 @@ import java.util.stream.Stream;
  * @author mhuang
  * @since 1.0.0
  */
-@Slf4j
 public class WechatPayServer {
 
+    private static Logger log = LoggerFactory.getLogger(WechatPayServer.class);
     private final static String APP_MODE = "APP";
     /**
      * 小程序、微信H5
@@ -41,6 +42,7 @@ public class WechatPayServer {
     private final static List<String> SUPPORT_MODE_LIST = Stream.of(APP_MODE, JSAPI_MODE).toList();
 
     private final static String OK = "OK";
+
     /**
      * 微信支付
      *
@@ -98,7 +100,7 @@ public class WechatPayServer {
         String requestXml = PayCommonUtil.getRequestXml(packageParams);
         OkHttpClient okHttpClient = OkhttpClientUtil.genOkHttpClient(dto.getProxyHost(), dto.getProxyPort(), dto.getCertPath(), dto.getMchId()).build();
         Request request = new Request.Builder().url(WechatConfigUtil.REFUND_URL)
-                .post(RequestBody.create(requestXml,OkHttpDataType.XML_DATA_TYPE))
+                .post(RequestBody.create(requestXml, OkHttpDataType.XML_DATA_TYPE))
                 .build();
         Response response = okHttpClient.newCall(request).execute();
         if (response.isSuccessful()) {
@@ -172,9 +174,9 @@ public class WechatPayServer {
         OkHttpClient okHttpClient = OkhttpClientUtil.genOkHttpClient(proxyIp, proxyPort).build();
 
         Request request = new Request.Builder().url(WechatConfigUtil.UNIFIED_ORDER_URL)
-                .post(RequestBody.create(requestXml,OkHttpDataType.XML_DATA_TYPE))
+                .post(RequestBody.create(requestXml, OkHttpDataType.XML_DATA_TYPE))
                 .build();
-        try(Response response = okHttpClient.newCall(request).execute()){
+        try (Response response = okHttpClient.newCall(request).execute()) {
             if (response.isSuccessful() || StringUtil.equals(response.message(), OK)) {
                 assert response.body() != null;
                 return XMLUtil.doXmlParse(response.body().string());

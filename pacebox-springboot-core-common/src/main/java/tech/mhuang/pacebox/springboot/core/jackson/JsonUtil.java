@@ -2,16 +2,25 @@ package tech.mhuang.pacebox.springboot.core.jackson;
 
 import tech.mhuang.pacebox.core.dict.BasicDict;
 import tech.mhuang.pacebox.json.BaseJsonService;
-import tech.mhuang.pacebox.json.jackson.JacksonJsonService;
 
 import java.util.List;
 import java.util.Map;
 
+/**
+ * json tool
+ *
+ * @author mhuang
+ * @since 1.0.0
+ */
 public class JsonUtil {
 
-    private static BaseJsonService jsonConverter = new JacksonJsonService();
+    private static BaseJsonService jsonConverter;
 
-    public static void changeJson(BaseJsonService jsonService){
+    public static void setJsonConverter(BaseJsonService jsonService) {
+        JsonUtil.jsonConverter = jsonService;
+    }
+
+    public static void changeJson(BaseJsonService jsonService) {
         jsonConverter = jsonService;
     }
 
@@ -28,11 +37,11 @@ public class JsonUtil {
     }
 
     public static <T> T toData(String data, Class<T> clazz) {
-        return jsonConverter.toData(data,clazz);
+        return jsonConverter.toData(data, clazz);
     }
 
     public static <T> List<T> toList(String data, Class<T> clazz) {
-        return jsonConverter.toList(data,clazz);
+        return jsonConverter.toList(data, clazz);
     }
 
     public static <T> List<Map> toListMap(List<T> data) {

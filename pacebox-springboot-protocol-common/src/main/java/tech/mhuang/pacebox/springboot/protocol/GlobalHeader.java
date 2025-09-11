@@ -1,9 +1,5 @@
 package tech.mhuang.pacebox.springboot.protocol;
 
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
-
 import java.util.HashMap;
 import java.util.Map;
 
@@ -13,15 +9,13 @@ import java.util.Map;
  * @author mhuang
  * @since 1.0.0
  */
-@Data
-@AllArgsConstructor
-@NoArgsConstructor
-public class GlobalHeader {
+
+public class GlobalHeader<Id, V> {
 
     /**
      * 用户id
      */
-    private String userId;
+    private Id userId;
 
     /**
      * 用户类型
@@ -35,7 +29,7 @@ public class GlobalHeader {
     /**
      * 公司id
      */
-    private String companyId;
+    private Id companyId;
 
     /**
      * 用户token
@@ -60,15 +54,103 @@ public class GlobalHeader {
     /**
      * 租户Id
      */
-    private String tenantId;
+    private Id tenantId;
 
     /**
      * 版本号
      */
-    private String version;
+    private V version;
 
     /**
      * 状态
      */
     private String stated;
+
+    public Id getUserId() {
+        return userId;
+    }
+
+    public void setUserId(Id userId) {
+        this.userId = userId;
+    }
+
+    public String getType() {
+        return type;
+    }
+
+    public void setType(String type) {
+        this.type = type;
+    }
+
+    public String getLang() {
+        return lang;
+    }
+
+    public void setLang(String lang) {
+        this.lang = lang;
+    }
+
+    public Id getCompanyId() {
+        return companyId;
+    }
+
+    public void setCompanyId(Id companyId) {
+        this.companyId = companyId;
+    }
+
+    public String getToken() {
+        return token;
+    }
+
+    public void setToken(String token) {
+        this.token = token;
+    }
+
+    public String getIp() {
+        return ip;
+    }
+
+    public void setIp(String ip) {
+        this.ip = ip;
+    }
+
+    public String getSource() {
+        return source;
+    }
+
+    public void setSource(String source) {
+        this.source = source;
+    }
+
+    public Map<String, Object> getExtraMap() {
+        return extraMap;
+    }
+
+    public void setExtraMap(Map<String, Object> extraMap) {
+        this.extraMap = extraMap;
+    }
+
+    public Id getTenantId() {
+        return tenantId;
+    }
+
+    public void setTenantId(Id tenantId) {
+        this.tenantId = tenantId;
+    }
+
+    public V getVersion() {
+        return version;
+    }
+
+    public void setVersion(V version) {
+        this.version = version;
+    }
+
+    public String getStated() {
+        return stated;
+    }
+
+    public void setStated(String stated) {
+        this.stated = stated;
+    }
 }

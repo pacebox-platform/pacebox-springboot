@@ -6,9 +6,12 @@
     <parent>
         <groupId>tech.mhuang.pacebox</groupId>
         <artifactId>pacebox-springboot</artifactId>
-        <version>2023.0.0.0</version>
+        <version>2025.0.0.0</version>
     </parent>
     <artifactId>pacebox-springboot-payment-common</artifactId>
+    <name>pacebox-springboot-payment-common</name>
+    <description>pacebox-springboot-payment-common</description>
+    <url>https://gitee.com/pacebox/pacebox-springboot.git</url>
     <dependencies>
         <dependency>
             <groupId>com.alipay.sdk</groupId>
