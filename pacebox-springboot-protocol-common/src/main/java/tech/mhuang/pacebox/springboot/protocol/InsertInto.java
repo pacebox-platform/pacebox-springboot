@@ -1,6 +1,5 @@
 package tech.mhuang.pacebox.springboot.protocol;
 
-import lombok.Data;
 
 import java.io.Serial;
 import java.io.Serializable;
@@ -12,7 +11,6 @@ import java.util.Date;
  * @author mhuang
  * @since 1.0.0
  */
-@Data
 public class InsertInto<Id> implements Serializable {
 
     @Serial
@@ -31,4 +29,44 @@ public class InsertInto<Id> implements Serializable {
     private String userId;
 
     private Date opDate;
+
+    public Id getId() {
+        return id;
+    }
+
+    public void setId(Id id) {
+        this.id = id;
+    }
+
+    public String getReqNo() {
+        return reqNo;
+    }
+
+    public void setReqNo(String reqNo) {
+        this.reqNo = reqNo;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
+    }
+
+    public String getUserId() {
+        return userId;
+    }
+
+    public void setUserId(String userId) {
+        this.userId = userId;
+    }
+
+    public Date getOpDate() {
+        return opDate;
+    }
+
+    public void setOpDate(Date opDate) {
+        this.opDate = opDate;
+    }
 }

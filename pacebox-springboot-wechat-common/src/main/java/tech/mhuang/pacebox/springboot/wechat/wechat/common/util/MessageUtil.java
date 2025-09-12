@@ -9,8 +9,6 @@ import com.thoughtworks.xstream.io.HierarchicalStreamReader;
 import com.thoughtworks.xstream.io.HierarchicalStreamWriter;
 import com.thoughtworks.xstream.io.xml.PrettyPrintWriter;
 import com.thoughtworks.xstream.io.xml.XppDriver;
-import lombok.Getter;
-import lombok.Setter;
 import tech.mhuang.pacebox.core.dict.BasicDict;
 import tech.mhuang.pacebox.core.util.CollectionUtil;
 import tech.mhuang.pacebox.core.util.StringUtil;
@@ -81,9 +79,15 @@ public class MessageUtil<T> {
         return retStr;
     }
 
-    @Setter
-    @Getter
     private static boolean upret = true;
+
+    public static boolean isUpret() {
+        return upret;
+    }
+
+    public static void setUpret(boolean upret) {
+        MessageUtil.upret = upret;
+    }
 
     /**
      * 扩展xstream，使其支持CDATA块

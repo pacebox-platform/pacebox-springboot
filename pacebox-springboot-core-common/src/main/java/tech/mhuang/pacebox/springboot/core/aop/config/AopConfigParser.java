@@ -1,6 +1,5 @@
 package tech.mhuang.pacebox.springboot.core.aop.config;
 
-import lombok.Data;
 import tech.mhuang.pacebox.core.util.CollectionUtil;
 
 import java.io.BufferedInputStream;
@@ -18,7 +17,6 @@ import java.util.Set;
  * @author yuanhang.huang
  * @since 1.0.0
  */
-@Data
 public class AopConfigParser {
 
     /**
@@ -118,5 +116,27 @@ public class AopConfigParser {
         return parseConfig(this.configPath);
     }
 
+    public String getConfigPath() {
+        return configPath;
+    }
 
+    public void setConfigPath(String configPath) {
+        this.configPath = configPath;
+    }
+
+    public Properties getProperties() {
+        return properties;
+    }
+
+    public void setProperties(Properties properties) {
+        this.properties = properties;
+    }
+
+    public List<AopConfig> getConfigList() {
+        return configList;
+    }
+
+    public void setConfigList(List<AopConfig> configList) {
+        this.configList = configList;
+    }
 }

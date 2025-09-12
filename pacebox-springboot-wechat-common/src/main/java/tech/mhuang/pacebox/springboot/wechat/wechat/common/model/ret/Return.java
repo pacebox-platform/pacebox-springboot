@@ -2,7 +2,6 @@ package tech.mhuang.pacebox.springboot.wechat.wechat.common.model.ret;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.thoughtworks.xstream.annotations.XStreamAlias;
-import lombok.Data;
 import tech.mhuang.pacebox.springboot.wechat.wechat.common.consts.WechatConsts;
 
 import java.io.Serial;
@@ -14,7 +13,6 @@ import java.io.Serializable;
  * @author mhuang
  * @since 1.0.0
  */
-@Data
 public class Return implements Serializable {
 
     @Serial
@@ -34,6 +32,22 @@ public class Return implements Serializable {
 
     public Return(String returnCode, String returnMsg) {
         this.returnCode = returnCode;
+        this.returnMsg = returnMsg;
+    }
+
+    public String getReturnCode() {
+        return returnCode;
+    }
+
+    public void setReturnCode(String returnCode) {
+        this.returnCode = returnCode;
+    }
+
+    public String getReturnMsg() {
+        return returnMsg;
+    }
+
+    public void setReturnMsg(String returnMsg) {
         this.returnMsg = returnMsg;
     }
 }

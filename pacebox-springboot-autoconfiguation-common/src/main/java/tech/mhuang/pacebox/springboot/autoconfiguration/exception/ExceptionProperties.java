@@ -1,6 +1,5 @@
 package tech.mhuang.pacebox.springboot.autoconfiguration.exception;
 
-import lombok.Data;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import tech.mhuang.pacebox.springboot.autoconfiguration.ConfigConsts;
 
@@ -10,7 +9,6 @@ import tech.mhuang.pacebox.springboot.autoconfiguration.ConfigConsts;
  * @author mhuang
  * @since 1.0.0
  */
-@Data
 @ConfigurationProperties(prefix = ConfigConsts.EXCEPTION)
 public class ExceptionProperties {
 
@@ -20,4 +18,20 @@ public class ExceptionProperties {
      * 开启debug则会输出异常到前端
      */
     private boolean debug;
+
+    public boolean isEnable() {
+        return enable;
+    }
+
+    public void setEnable(boolean enable) {
+        this.enable = enable;
+    }
+
+    public boolean isDebug() {
+        return debug;
+    }
+
+    public void setDebug(boolean debug) {
+        this.debug = debug;
+    }
 }

@@ -1,7 +1,6 @@
 package tech.mhuang.pacebox.springboot.wechat.wechat.common.model.template;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
-import lombok.Data;
 
 import java.io.Serial;
 import java.io.Serializable;
@@ -14,7 +13,6 @@ import java.util.Map;
  * @author mhuang
  * @since 1.0.0
  */
-@Data
 public class Template implements Serializable {
 
     @Serial
@@ -82,5 +80,37 @@ public class Template implements Serializable {
         map.put(VALUE, value);
         map.put(COLOR, color);
         data.put(type, map);
+    }
+
+    public String getTouser() {
+        return touser;
+    }
+
+    public void setTouser(String touser) {
+        this.touser = touser;
+    }
+
+    public String getTemplateId() {
+        return templateId;
+    }
+
+    public void setTemplateId(String templateId) {
+        this.templateId = templateId;
+    }
+
+    public String getUrl() {
+        return url;
+    }
+
+    public void setUrl(String url) {
+        this.url = url;
+    }
+
+    public Map<String, Map<String, String>> getData() {
+        return data;
+    }
+
+    public void setData(Map<String, Map<String, String>> data) {
+        this.data = data;
     }
 }

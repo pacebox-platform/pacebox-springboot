@@ -1,6 +1,5 @@
 package tech.mhuang.pacebox.springboot.redis.commands;
 
-import lombok.Setter;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.redis.connection.RedisConnection;
 import org.springframework.data.redis.core.Cursor;
@@ -29,8 +28,11 @@ import java.util.stream.Collectors;
  */
 public abstract class AbstractBaseRedisCommands implements IRedisExtCommands {
 
-    @Setter
     RedisTemplate<String, ?> baseRedisTemplate;
+
+    public void setBaseRedisTemplate(RedisTemplate<String, ?> baseRedisTemplate) {
+        this.baseRedisTemplate = baseRedisTemplate;
+    }
 
     @Value("${spring.data.redis.database:0}")
     int defaultDbIndex;

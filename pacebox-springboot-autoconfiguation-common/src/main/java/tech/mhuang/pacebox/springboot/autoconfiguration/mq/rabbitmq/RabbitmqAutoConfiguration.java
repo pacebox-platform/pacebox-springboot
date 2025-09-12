@@ -1,6 +1,5 @@
 package tech.mhuang.pacebox.springboot.autoconfiguration.mq.rabbitmq;
 
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
@@ -26,7 +25,6 @@ import tech.mhuang.pacebox.springboot.core.spring.start.SpringContextHolder;
 @ConditionalOnClass({MqFramework.class, RabbitmqGlobal.class})
 @EnableConfigurationProperties(value = {RabbitmqProperties.class, RabbitmqThreadPool.class})
 @ConditionalOnProperty(prefix = ConfigConsts.RABBITMQ, name = ConfigConsts.ENABLE, havingValue = ConfigConsts.TRUE)
-@Slf4j
 public class RabbitmqAutoConfiguration {
 
     private final RabbitmqProperties rabbitmqProperties;

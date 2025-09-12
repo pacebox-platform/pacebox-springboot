@@ -1,6 +1,5 @@
 package tech.mhuang.pacebox.springboot.core.aop;
 
-import lombok.Data;
 import org.aopalliance.aop.Advice;
 import org.springframework.aop.aspectj.AspectJExpressionPointcut;
 import org.springframework.aop.framework.AdvisedSupport;
@@ -15,7 +14,6 @@ import org.springframework.aop.support.DefaultPointcutAdvisor;
  * @author yuanhang.huang
  * @since 1.0.0
  */
-@Data
 public class AopProxyFactoryBean {
 
     private Object target;
@@ -45,5 +43,27 @@ public class AopProxyFactoryBean {
         return (T) getProxy(this.target, this.advice, this.expression);
     }
 
+    public Object getTarget() {
+        return target;
+    }
 
+    public void setTarget(Object target) {
+        this.target = target;
+    }
+
+    public Advice getAdvice() {
+        return advice;
+    }
+
+    public void setAdvice(Advice advice) {
+        this.advice = advice;
+    }
+
+    public String getExpression() {
+        return expression;
+    }
+
+    public void setExpression(String expression) {
+        this.expression = expression;
+    }
 }

@@ -2,9 +2,6 @@ package tech.mhuang.pacebox.springboot.wechat.wechat.common.model.template;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.thoughtworks.xstream.annotations.XStreamAlias;
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
 import tech.mhuang.pacebox.springboot.wechat.wechat.common.consts.WechatConsts;
 
 import java.io.Serializable;
@@ -15,9 +12,6 @@ import java.io.Serializable;
  * @author mhuang
  * @since 1.0.0
  */
-@Data
-@AllArgsConstructor
-@NoArgsConstructor
 public class TemplateReturn implements Serializable {
 
     @XStreamAlias(WechatConsts.ERROR_CODE)
@@ -31,4 +25,37 @@ public class TemplateReturn implements Serializable {
     @XStreamAlias(WechatConsts.MSG_ID)
     @JsonProperty(value = WechatConsts.MSG_ID)
     private String msgId;
+
+    public TemplateReturn() {
+    }
+
+    public TemplateReturn(String errorCode, String errorMsg, String msgId) {
+        this.errorCode = errorCode;
+        this.errorMsg = errorMsg;
+        this.msgId = msgId;
+    }
+
+    public String getErrorCode() {
+        return errorCode;
+    }
+
+    public void setErrorCode(String errorCode) {
+        this.errorCode = errorCode;
+    }
+
+    public String getErrorMsg() {
+        return errorMsg;
+    }
+
+    public void setErrorMsg(String errorMsg) {
+        this.errorMsg = errorMsg;
+    }
+
+    public String getMsgId() {
+        return msgId;
+    }
+
+    public void setMsgId(String msgId) {
+        this.msgId = msgId;
+    }
 }

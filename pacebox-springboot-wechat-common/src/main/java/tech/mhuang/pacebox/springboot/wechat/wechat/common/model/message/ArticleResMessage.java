@@ -3,8 +3,6 @@ package tech.mhuang.pacebox.springboot.wechat.wechat.common.model.message;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.thoughtworks.xstream.annotations.XStreamOmitField;
-import lombok.Data;
-import lombok.EqualsAndHashCode;
 import tech.mhuang.pacebox.springboot.wechat.wechat.common.consts.WechatConsts;
 import tech.mhuang.pacebox.springboot.wechat.wechat.common.model.message.child.Article;
 
@@ -19,8 +17,6 @@ import java.util.List;
  * @author mhuang
  * @since 1.0.0
  */
-@Data
-@EqualsAndHashCode(callSuper = true)
 public class ArticleResMessage extends BaseMessage implements Serializable {
 
     @Serial
@@ -62,9 +58,39 @@ public class ArticleResMessage extends BaseMessage implements Serializable {
         addJsonArticle(Article.getArticle(title, descption, picUrl, url));
     }
 
-    @Data
-    static
-    class ArticleList {
+    public Integer getArticleCount() {
+        return articleCount;
+    }
+
+    public void setArticleCount(Integer articleCount) {
+        this.articleCount = articleCount;
+    }
+
+    public List<Article> getArticles() {
+        return articles;
+    }
+
+    public void setArticles(List<Article> articles) {
+        this.articles = articles;
+    }
+
+    public ArticleList getArticleList() {
+        return articleList;
+    }
+
+    public void setArticleList(ArticleList articleList) {
+        this.articleList = articleList;
+    }
+
+    static class ArticleList {
         private List<Article> articles = new ArrayList<>();
+
+        public List<Article> getArticles() {
+            return articles;
+        }
+
+        public void setArticles(List<Article> articles) {
+            this.articles = articles;
+        }
     }
 }

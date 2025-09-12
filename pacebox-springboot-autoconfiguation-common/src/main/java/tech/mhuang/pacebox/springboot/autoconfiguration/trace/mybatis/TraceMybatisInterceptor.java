@@ -3,7 +3,6 @@ package tech.mhuang.pacebox.springboot.autoconfiguration.trace.mybatis;
 import com.zaxxer.hikari.HikariDataSource;
 import io.micrometer.tracing.Span;
 import io.micrometer.tracing.Tracer;
-import lombok.extern.slf4j.Slf4j;
 import org.apache.ibatis.executor.Executor;
 import org.apache.ibatis.mapping.BoundSql;
 import org.apache.ibatis.mapping.MappedStatement;
@@ -40,7 +39,6 @@ import java.util.regex.Matcher;
  * @author mhuang
  * @since 1.0.0
  */
-@Slf4j
 @Intercepts({@Signature(type = Executor.class, method = "update", args = {MappedStatement.class, Object.class}),
         @Signature(type = Executor.class, method = "query", args = {MappedStatement.class, Object.class, RowBounds.class, ResultHandler.class})})
 public class TraceMybatisInterceptor implements Interceptor {

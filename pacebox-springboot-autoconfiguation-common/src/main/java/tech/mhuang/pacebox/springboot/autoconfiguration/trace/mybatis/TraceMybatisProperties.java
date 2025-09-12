@@ -1,7 +1,6 @@
 package tech.mhuang.pacebox.springboot.autoconfiguration.trace.mybatis;
 
 
-import lombok.Data;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import tech.mhuang.pacebox.springboot.autoconfiguration.ConfigConsts;
 
@@ -11,8 +10,15 @@ import tech.mhuang.pacebox.springboot.autoconfiguration.ConfigConsts;
  * @author mhuang
  * @since 1.0.0
  */
-@Data
 @ConfigurationProperties(prefix = ConfigConsts.TRACE_MYBATIS)
 public class TraceMybatisProperties {
     private boolean enable = Boolean.TRUE;
+
+    public boolean isEnable() {
+        return enable;
+    }
+
+    public void setEnable(boolean enable) {
+        this.enable = enable;
+    }
 }

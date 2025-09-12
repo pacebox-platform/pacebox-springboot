@@ -1,6 +1,5 @@
 package tech.mhuang.pacebox.springboot.autoconfiguration.auth;
 
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
@@ -25,7 +24,6 @@ import tech.mhuang.pacebox.springboot.autoconfiguration.ConfigConsts;
 @ConditionalOnProperty(prefix = ConfigConsts.AUTH, name = ConfigConsts.ENABLE, havingValue = ConfigConsts.TRUE)
 @EnableConfigurationProperties(value = {AuthProperties.class})
 @ConditionalOnWebApplication(type = ConditionalOnWebApplication.Type.SERVLET)
-@Slf4j
 public class AuthAutoConfiguration {
 
     private final AuthProperties properties;

@@ -1,6 +1,5 @@
 package tech.mhuang.pacebox.springboot.autoconfiguration.jwt;
 
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.autoconfigure.AutoConfigureAfter;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
@@ -26,7 +25,6 @@ import tech.mhuang.pacebox.springboot.core.spring.start.SpringContextHolder;
 @EnableConfigurationProperties(JwtProperties.class)
 @ConditionalOnProperty(prefix = ConfigConsts.JWT, name = ConfigConsts.ENABLE, havingValue = ConfigConsts.TRUE)
 @AutoConfigureAfter({SpringBootExtAutoConfiguration.class})
-@Slf4j
 public class JwtAutoConfiguration {
 
     private final JwtProperties properties;

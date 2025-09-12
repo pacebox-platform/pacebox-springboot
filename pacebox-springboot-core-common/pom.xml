@@ -6,7 +6,7 @@
     <parent>
         <groupId>tech.mhuang.pacebox</groupId>
         <artifactId>pacebox-springboot</artifactId>
-        <version>2025.0.0.0</version>
+        <version>2025.0.0.1</version>
     </parent>
     <artifactId>pacebox-springboot-core-common</artifactId>
     <name>pacebox-springboot-core-common</name>
@@ -58,5 +58,6 @@
             <groupId>org.mapstruct.extensions.spring</groupId>
             <artifactId>mapstruct-spring-annotations</artifactId>
         </dependency>
+
     </dependencies>
 </project>

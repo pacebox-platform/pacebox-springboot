@@ -2,7 +2,6 @@ package tech.mhuang.pacebox.springboot.autoconfiguration.trace.sms;
 
 import io.micrometer.tracing.Span;
 import io.micrometer.tracing.Tracer;
-import lombok.extern.slf4j.Slf4j;
 import tech.mhuang.pacebox.core.chain.BaseChain;
 import tech.mhuang.pacebox.core.util.ObjectUtil;
 import tech.mhuang.pacebox.sms.domain.SmsSendRequest;
@@ -16,7 +15,6 @@ import tech.mhuang.pacebox.springboot.core.jackson.JsonUtil;
  * @author mhuang
  * @since 1.0.0
  */
-@Slf4j
 public class TraceSmsTemplateInteceptor implements SmsSendInterceptor {
 
     private final Tracer tracer;

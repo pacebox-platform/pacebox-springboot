@@ -1,6 +1,5 @@
 package tech.mhuang.pacebox.springboot.protocol.auth;
 
-import lombok.Data;
 
 import java.io.Serial;
 import java.io.Serializable;
@@ -11,7 +10,6 @@ import java.io.Serializable;
  * @author mhuang
  * @since 1.0.0
  */
-@Data
 public class AuthUrl implements Serializable {
 
     @Serial
@@ -21,4 +19,11 @@ public class AuthUrl implements Serializable {
      */
     private String url;
 
+    public String getUrl() {
+        return url;
+    }
+
+    public void setUrl(String url) {
+        this.url = url;
+    }
 }

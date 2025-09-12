@@ -1,6 +1,5 @@
 package tech.mhuang.pacebox.springboot.redis.lock;
 
-import lombok.Setter;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.data.redis.connection.RedisConnection;
@@ -37,8 +36,11 @@ public class DistributedLockHandler {
      */
     private final static long LOCK_TRY_TIMEOUT = 20 * 1000L;
 
-    @Setter
     private StringRedisTemplate template;
+
+    public void setTemplate(StringRedisTemplate template) {
+        this.template = template;
+    }
 
     public DistributedLockHandler() {
 

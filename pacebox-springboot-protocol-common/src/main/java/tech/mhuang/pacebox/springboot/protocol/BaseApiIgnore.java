@@ -1,6 +1,5 @@
 package tech.mhuang.pacebox.springboot.protocol;
 
-import lombok.Data;
 
 /**
  * 通用API忽略
@@ -8,7 +7,6 @@ import lombok.Data;
  * @author mhuang
  * @since 1.0.0
  */
-@Data
 public class BaseApiIgnore {
 
     /**
@@ -17,4 +15,12 @@ public class BaseApiIgnore {
      * @hidden
      */
     private String userId;
+
+    public String getUserId() {
+        return userId;
+    }
+
+    public void setUserId(String userId) {
+        this.userId = userId;
+    }
 }

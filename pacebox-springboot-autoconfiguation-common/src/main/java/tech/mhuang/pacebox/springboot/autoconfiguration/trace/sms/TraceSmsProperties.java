@@ -1,6 +1,5 @@
 package tech.mhuang.pacebox.springboot.autoconfiguration.trace.sms;
 
-import lombok.Data;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import tech.mhuang.pacebox.springboot.autoconfiguration.ConfigConsts;
 
@@ -10,8 +9,15 @@ import tech.mhuang.pacebox.springboot.autoconfiguration.ConfigConsts;
  * @author mhuang
  * @since 1.0.0
  */
-@Data
 @ConfigurationProperties(prefix = ConfigConsts.TRACE_SMS)
 public class TraceSmsProperties {
     private boolean enable;
+
+    public boolean isEnable() {
+        return enable;
+    }
+
+    public void setEnable(boolean enable) {
+        this.enable = enable;
+    }
 }

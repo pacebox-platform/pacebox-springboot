@@ -1,6 +1,5 @@
 package tech.mhuang.pacebox.springboot.autoconfiguration;
 
-import lombok.Data;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 
 /**
@@ -9,7 +8,6 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
  * @author mhuang
  * @since 1.0.0
  */
-@Data
 @ConfigurationProperties(prefix = ConfigConsts.SPRINGBOOT)
 public class SpringBootExtProperties {
 
@@ -19,4 +17,28 @@ public class SpringBootExtProperties {
     private boolean cross;
 
     private boolean stopEnable = true;
+
+    public boolean isEnable() {
+        return enable;
+    }
+
+    public void setEnable(boolean enable) {
+        this.enable = enable;
+    }
+
+    public boolean isCross() {
+        return cross;
+    }
+
+    public void setCross(boolean cross) {
+        this.cross = cross;
+    }
+
+    public boolean isStopEnable() {
+        return stopEnable;
+    }
+
+    public void setStopEnable(boolean stopEnable) {
+        this.stopEnable = stopEnable;
+    }
 }

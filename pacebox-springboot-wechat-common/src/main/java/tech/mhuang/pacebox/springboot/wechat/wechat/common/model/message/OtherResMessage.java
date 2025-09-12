@@ -1,7 +1,5 @@
 package tech.mhuang.pacebox.springboot.wechat.wechat.common.model.message;
 
-import lombok.Data;
-import lombok.EqualsAndHashCode;
 import tech.mhuang.pacebox.springboot.wechat.wechat.common.consts.WechatConsts;
 import tech.mhuang.pacebox.springboot.wechat.wechat.common.model.message.child.BaseChildMessage;
 import tech.mhuang.pacebox.springboot.wechat.wechat.common.model.message.child.BaseOtherMessage;
@@ -16,8 +14,6 @@ import java.io.Serializable;
  * @author mhuang
  * @since 1.0.0
  */
-@Data
-@EqualsAndHashCode(callSuper = true)
 public class OtherResMessage<T> extends BaseMessage implements Serializable {
 
     @Serial
@@ -99,5 +95,13 @@ public class OtherResMessage<T> extends BaseMessage implements Serializable {
     private void baseSaveTitle(String mediaId, String title, String descption, String msgType) {
         setMsgType(msgType);
         otherMessage = (T) BaseChildMessage.setChildMessage(mediaId, title, descption);
+    }
+
+    public T getOtherMessage() {
+        return otherMessage;
+    }
+
+    public void setOtherMessage(T otherMessage) {
+        this.otherMessage = otherMessage;
     }
 }
