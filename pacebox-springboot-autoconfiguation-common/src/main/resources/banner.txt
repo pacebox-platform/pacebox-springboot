@@ -1,4 +1,4 @@
->>@framework version：2025.0.0.1
+>>@framework version：2025.0.0.2
 >>@project name：${spring.application.name}
 >>@project active：${spring.profiles.active}
 >>@project port： ${server.port}
