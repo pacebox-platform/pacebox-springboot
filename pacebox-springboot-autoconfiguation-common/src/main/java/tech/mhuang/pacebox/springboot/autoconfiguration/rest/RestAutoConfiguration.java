@@ -1,7 +1,6 @@
 package tech.mhuang.pacebox.springboot.autoconfiguration.rest;
 
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean;
-import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.cloud.client.loadbalancer.LoadBalanced;
@@ -9,7 +8,6 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.client.SimpleClientHttpRequestFactory;
 import org.springframework.web.client.RestClient;
-import org.springframework.web.client.RestTemplate;
 import tech.mhuang.pacebox.springboot.autoconfiguration.ConfigConsts;
 import tech.mhuang.pacebox.springboot.core.rest.MicroRestClient;
 import tech.mhuang.pacebox.springboot.core.rest.MicroRestTemplate;
@@ -26,7 +24,6 @@ import java.net.Proxy;
  * @since 1.0.0
  */
 @Configuration
-@ConditionalOnClass(RestTemplate.class)
 public class RestAutoConfiguration {
 
     static SimpleClientHttpRequestFactory generatorRequestFactory(RestProperties properties) {
@@ -62,7 +59,7 @@ public class RestAutoConfiguration {
 
     @Configuration
     @ConditionalOnProperty(prefix = ConfigConsts.REST_MICRO, name = ConfigConsts.ENABLE, havingValue = ConfigConsts.TRUE)
-    @EnableConfigurationProperties(RestSingleProperties.class)
+    @EnableConfigurationProperties(RestMicroProperties.class)
     @ConditionalOnBean(MicroRestTemplate.class)
     static class MicroRestClientConfiguration {
 
@@ -110,6 +107,25 @@ public class RestAutoConfiguration {
         @Bean
         MicroRestTemplate microRestTemplate() {
             return new MicroRestTemplate(generatorRequestFactory(this.properties));
+        }
+    }
+
+    @Configuration
+    @ConditionalOnProperty(prefix = ConfigConsts.RESTCLIENT, name = ConfigConsts.ENABLE, havingValue = ConfigConsts.TRUE)
+    @EnableConfigurationProperties(RestClientProperties.class)
+    static class RestClientConfiguration {
+
+        private final RestClientProperties properties;
+
+        RestClientConfiguration(RestClientProperties properties) {
+            this.properties = properties;
+        }
+
+        @Bean
+        RestClient restClient() {
+            return RestClient.builder()
+                    .requestFactory(generatorRequestFactory(this.properties))
+                    .build();
         }
     }
 }

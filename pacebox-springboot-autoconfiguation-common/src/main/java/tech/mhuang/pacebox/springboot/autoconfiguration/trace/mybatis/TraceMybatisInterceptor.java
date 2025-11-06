@@ -23,7 +23,7 @@ import tech.mhuang.pacebox.core.util.CollectionUtil;
 import tech.mhuang.pacebox.core.util.ObjectUtil;
 import tech.mhuang.pacebox.core.util.StringUtil;
 import tech.mhuang.pacebox.springboot.autoconfiguration.trace.annoation.IgnoreTrace;
-import tech.mhuang.pacebox.springboot.core.jackson.JsonUtil;
+import tech.mhuang.pacebox.springboot.core.json.JsonUtil;
 import tech.mhuang.pacebox.springboot.core.util.SpringAnnotationUtil;
 
 import javax.sql.DataSource;

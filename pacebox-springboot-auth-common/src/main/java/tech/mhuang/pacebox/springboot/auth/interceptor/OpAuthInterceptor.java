@@ -11,7 +11,7 @@ import tech.mhuang.pacebox.core.util.CollectionUtil;
 import tech.mhuang.pacebox.core.util.StringUtil;
 import tech.mhuang.pacebox.springboot.auth.constant.AuthConstant;
 import tech.mhuang.pacebox.springboot.core.constans.Global;
-import tech.mhuang.pacebox.springboot.core.jackson.JsonUtil;
+import tech.mhuang.pacebox.springboot.core.json.JsonUtil;
 import tech.mhuang.pacebox.springboot.core.spring.start.SpringContextHolder;
 import tech.mhuang.pacebox.springboot.protocol.GlobalHeader;
 import tech.mhuang.pacebox.springboot.protocol.Result;
@@ -95,15 +95,15 @@ public class OpAuthInterceptor implements HandlerInterceptor {
         //检查路径权限
         IRedisExtCommands repository = SpringContextHolder.getBean(IRedisExtCommands.class);
         log.debug("开始检查请求的URI:{}是否不需要登录", uri);
-        return isFilterFlag(uri, repository, false, AuthConstant.NOT_LOGIN_VIST_URLS_CACHEKEY);
+        return isFilterFlag(uri, repository, AuthConstant.NOT_LOGIN_VIST_URLS_CACHEKEY);
     }
 
-    private boolean isFilterFlag(String uri, IRedisExtCommands repository, boolean filterFlag, String cacheExcludeKey) {
+    private boolean isFilterFlag(String uri, IRedisExtCommands repository, String cacheExcludeKey) {
         List<AuthExcludeUrl> vos = repository.hgetList(redisDataBase, AuthConstant.AUTH_DICT_KEY, cacheExcludeKey, AuthExcludeUrl.class);
         if (CollectionUtil.isNotEmpty(vos)) {
-            filterFlag = vos.parallelStream().anyMatch(vo -> (StringUtil.isNotBlank(vo.getUrl()) && (uri.startsWith(vo.getUrl()) || "*".equals(vo.getUrl()))));
+            return vos.parallelStream().anyMatch(vo -> (StringUtil.isNotBlank(vo.getUrl()) && (uri.startsWith(vo.getUrl()) || "*".equals(vo.getUrl()))));
         }
-        return filterFlag;
+        return false;
     }
 
     /**
@@ -115,7 +115,7 @@ public class OpAuthInterceptor implements HandlerInterceptor {
      */
     private void writeJson(int code, String message, HttpServletResponse response) {
         try {
-            Result result = Result.status(code, message);
+            Result<Void> result = Result.status(code, message);
             response.setContentType("application/json;charset=utf-8");
             response.setStatus(403);
             response.getWriter().write(JsonUtil.toString(result));
@@ -130,7 +130,6 @@ public class OpAuthInterceptor implements HandlerInterceptor {
      * @param userId      用户id
      * @param httpRequest http请求
      */
-    @SuppressWarnings("unchecked")
     private <Id> boolean checkUrlPower(Id userId, HttpServletRequest httpRequest) {
         //检查权限排除路径地址
         String url = getUri(httpRequest);
@@ -138,7 +137,7 @@ public class OpAuthInterceptor implements HandlerInterceptor {
         //检查路径权限
         IRedisExtCommands repository = SpringContextHolder.getBean(IRedisExtCommands.class);
         String cacheExcludeKey = AuthConstant.EXCLUDE_VIST_URLS_CACHEKEY;
-        boolean filterFlag = isFilterFlag(url, repository, false, cacheExcludeKey);
+        boolean filterFlag = isFilterFlag(url, repository, cacheExcludeKey);
         if (!filterFlag) {
             String cacheKey = AuthConstant.USER_VIST_URL_CACHEKEY;
             AuthUrl authUrl = repository.hget(redisDataBase, cacheKey, String.valueOf(userId).concat("-").concat(url), AuthUrl.class);

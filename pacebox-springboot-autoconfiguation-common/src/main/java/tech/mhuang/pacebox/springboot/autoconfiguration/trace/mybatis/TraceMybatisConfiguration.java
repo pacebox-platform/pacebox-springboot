@@ -15,7 +15,7 @@ import tech.mhuang.pacebox.springboot.autoconfiguration.ConfigConsts;
  */
 @Configuration
 @EnableConfigurationProperties(value = TraceMybatisProperties.class)
-@ConditionalOnProperty(prefix = ConfigConsts.TRACE_MYBATIS, name = ConfigConsts.ENABLE, havingValue = ConfigConsts.TRUE, matchIfMissing = true)
+@ConditionalOnProperty(prefix = ConfigConsts.TRACE_MYBATIS, name = ConfigConsts.ENABLE, havingValue = ConfigConsts.TRUE)
 public class TraceMybatisConfiguration {
     public final Tracer tracer;
 

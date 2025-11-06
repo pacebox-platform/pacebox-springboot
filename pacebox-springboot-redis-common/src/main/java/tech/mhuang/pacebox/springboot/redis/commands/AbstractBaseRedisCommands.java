@@ -7,7 +7,7 @@ import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.data.redis.core.ScanOptions;
 import org.springframework.data.redis.serializer.RedisSerializer;
 import tech.mhuang.pacebox.core.util.CollectionUtil;
-import tech.mhuang.pacebox.springboot.core.jackson.JsonUtil;
+import tech.mhuang.pacebox.springboot.core.json.JsonUtil;
 
 import java.util.ArrayList;
 import java.util.Collection;

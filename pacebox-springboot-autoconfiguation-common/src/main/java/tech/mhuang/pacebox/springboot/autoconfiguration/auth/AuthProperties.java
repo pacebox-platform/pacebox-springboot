@@ -5,7 +5,6 @@ import tech.mhuang.pacebox.springboot.autoconfiguration.ConfigConsts;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.stream.Stream;
 
 /**
  * 权限校验
@@ -45,7 +44,7 @@ public class AuthProperties {
     /**
      * filter include url
      */
-    private List<String> filterIncludeUrl = Stream.of("/*").toList();
+    private List<String> filterIncludeUrl = List.of("/**");
 
     /**
      * filter default authType
@@ -55,7 +54,7 @@ public class AuthProperties {
     /**
      * security include url
      */
-    private List<String> securityIncludeUrl = Stream.of("/monitor/**").toList();
+    private List<String> securityIncludeUrl = List.of("/monitor/**");
 
     public boolean isEnable() {
         return enable;

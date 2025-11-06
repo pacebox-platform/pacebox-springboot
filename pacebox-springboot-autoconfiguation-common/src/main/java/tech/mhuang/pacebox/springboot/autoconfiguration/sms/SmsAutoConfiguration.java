@@ -75,6 +75,7 @@ public class SmsAutoConfiguration {
      * @since 1.0.0
      */
     @Configuration
+    @ConditionalOnClass(SmsTemplate.class)
     public static class SmsTemplatePostProcessingConfiguration {
 
         private final SmsTemplate smsTemplate;

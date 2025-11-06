@@ -100,13 +100,12 @@ public class BufferedImageLuminanceSource extends LuminanceSource {
         int sourceHeight = image.getHeight();
         AffineTransform transform = new AffineTransform(0.0, -1.0, 1.0,
                 0.0, 0.0, sourceWidth);
-        BufferedImage rotatedImage = new BufferedImage(sourceHeight,
-                sourceWidth, BufferedImage.TYPE_BYTE_GRAY);
+        BufferedImage rotatedImage = new BufferedImage(image.getHeight(),
+                image.getWidth(), BufferedImage.TYPE_BYTE_GRAY);
         Graphics2D g = rotatedImage.createGraphics();
         g.drawImage(image, transform, null);
         g.dispose();
-        int width = getWidth();
         return new BufferedImageLuminanceSource(rotatedImage, top,
-                sourceWidth - (left + width), getHeight(), width);
+                sourceWidth - (left + getWidth()), getHeight(), getWidth());
     }
 }

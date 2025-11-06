@@ -13,7 +13,7 @@ public class SortField implements Serializable {
     public static final String ORDER_ASC = "asc";
     public static final String ORDER_DESC = "desc";
 
-    public SortField(){
+    public SortField() {
 
     }
 

@@ -6,7 +6,7 @@
     <parent>
         <groupId>tech.mhuang.pacebox</groupId>
         <artifactId>pacebox-springboot</artifactId>
-        <version>2025.0.0.2</version>
+        <version>2025.1.0.0-M4</version>
     </parent>
     <artifactId>pacebox-springboot-auth-common</artifactId>
     <name>pacebox-springboot-auth-common</name>
@@ -31,14 +31,26 @@
             <groupId>tech.mhuang.pacebox</groupId>
             <artifactId>pacebox-springboot-redis-common</artifactId>
             <version>${project.version}</version>
+            <scope>provided</scope>
         </dependency>
         <dependency>
             <groupId>org.springframework</groupId>
             <artifactId>spring-webmvc</artifactId>
+            <scope>provided</scope>
         </dependency>
         <dependency>
             <groupId>jakarta.servlet</groupId>
             <artifactId>jakarta.servlet-api</artifactId>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>io.projectreactor</groupId>
+            <artifactId>reactor-core</artifactId>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework</groupId>
+            <artifactId>spring-webflux</artifactId>
             <scope>provided</scope>
         </dependency>
     </dependencies>

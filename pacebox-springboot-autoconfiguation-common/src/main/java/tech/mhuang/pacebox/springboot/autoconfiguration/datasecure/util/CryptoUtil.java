@@ -17,7 +17,18 @@ import java.security.SecureRandom;
  */
 public class CryptoUtil {
 
+    private CryptoUtil() {
+
+    }
+
+    /**
+     * AES
+     */
     public final static String AES = "AES";
+
+    /**
+     * DES
+     */
     public final static String DES = "DES";
 
     /**

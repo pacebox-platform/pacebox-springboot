@@ -5,8 +5,9 @@ import org.springframework.boot.autoconfigure.AutoConfigureAfter;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
-import org.springframework.boot.autoconfigure.data.redis.RedisAutoConfiguration;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnWebApplication;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
+import org.springframework.boot.data.redis.autoconfigure.DataRedisAutoConfiguration;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.data.redis.connection.lettuce.LettuceConnectionFactory;
@@ -24,10 +25,10 @@ import tech.mhuang.pacebox.springboot.redis.lock.DistributedLockHandler;
  * @since 1.0.0
  */
 @Configuration
-@ConditionalOnClass(RedisTemplate.class)
-@AutoConfigureAfter(RedisAutoConfiguration.class)
+@AutoConfigureAfter(DataRedisAutoConfiguration.class)
 @EnableConfigurationProperties(value = RedisExtProperties.class)
 @ConditionalOnProperty(prefix = ConfigConsts.REDIS, name = ConfigConsts.ENABLE, havingValue = ConfigConsts.TRUE)
+@ConditionalOnWebApplication(type = ConditionalOnWebApplication.Type.SERVLET)
 public class RedisExtAutoConfiguration {
 
     @Bean
@@ -40,6 +41,7 @@ public class RedisExtAutoConfiguration {
         redisTemplate.setConnectionFactory(lettuceConnectionFactory);
         return redisTemplate;
     }
+
 
     @Bean
     @ConditionalOnBean(RedisTemplate.class)
@@ -54,4 +56,5 @@ public class RedisExtAutoConfiguration {
     public DistributedLockHandler distributedLockHandler(StringRedisTemplate stringRedisTemplate) {
         return new DistributedLockHandler(stringRedisTemplate);
     }
+
 }

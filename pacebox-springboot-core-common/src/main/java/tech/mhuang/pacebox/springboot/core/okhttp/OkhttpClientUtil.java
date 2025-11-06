@@ -26,6 +26,13 @@ import java.security.SecureRandom;
 public class OkhttpClientUtil {
 
     /**
+     * 留空
+     */
+    private OkhttpClientUtil() {
+
+    }
+
+    /**
      * 生成OkhttpClient
      *
      * @return okhttpClient

@@ -24,9 +24,7 @@ public class TraceRestTemplateSpanDecorator {
     public void onRequest(HttpRequest request, Span span) {
         span.tag("http.url", request.getURI().toString());
         span.tag("http.method", request.getMethod().toString());
-        if (request.getURI().getPort() != -1) {
-            span.tag("http.port", String.valueOf(request.getURI().getPort()));
-        }
+        span.tag("http.port", String.valueOf(request.getURI().getPort()));
     }
 
     public void onResponse(ClientHttpResponse response, Span span) {

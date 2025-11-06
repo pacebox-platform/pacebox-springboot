@@ -21,8 +21,9 @@ import java.util.regex.Pattern;
  * @since 1.0.0
  */
 @Configuration
+@ConditionalOnBean(Tracer.class)
 @EnableConfigurationProperties(value = TraceRestTemplateProperties.class)
-@ConditionalOnProperty(prefix = ConfigConsts.TRACE_REST, name = ConfigConsts.ENABLE, havingValue = ConfigConsts.TRUE, matchIfMissing = true)
+@ConditionalOnProperty(prefix = ConfigConsts.TRACE_REST, name = ConfigConsts.ENABLE, havingValue = ConfigConsts.TRUE)
 public class TraceRestTemplateConfiguration {
 
     public final Tracer tracer;

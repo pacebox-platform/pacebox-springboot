@@ -4,8 +4,6 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 import tech.mhuang.pacebox.springboot.autoconfiguration.ConfigConsts;
 
 import java.util.Set;
-import java.util.stream.Collectors;
-import java.util.stream.Stream;
 
 /**
  * redis埋点
@@ -20,7 +18,7 @@ public class TraceRedisProperties {
 
     private Set<String> ignoreCommand;
 
-    private Set<String> defaultIgnoreCommand = Stream.of("PING", "HELLO", "INFO").collect(Collectors.toSet());
+    private Set<String> defaultIgnoreCommand = Set.of("PING", "HELLO", "INFO");
 
     public boolean isEnable() {
         return enable;

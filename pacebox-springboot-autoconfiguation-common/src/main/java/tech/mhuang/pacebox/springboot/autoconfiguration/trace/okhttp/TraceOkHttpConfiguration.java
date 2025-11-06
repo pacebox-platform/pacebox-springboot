@@ -20,7 +20,7 @@ import java.util.regex.Pattern;
  */
 @Configuration
 @EnableConfigurationProperties(value = TraceOkHttpProperties.class)
-@ConditionalOnProperty(prefix = ConfigConsts.TRACE_OKHTTP, name = ConfigConsts.ENABLE, havingValue = ConfigConsts.TRUE, matchIfMissing = true)
+@ConditionalOnProperty(prefix = ConfigConsts.TRACE_OKHTTP, name = ConfigConsts.ENABLE, havingValue = ConfigConsts.TRUE)
 public class TraceOkHttpConfiguration {
 
     public final Tracer tracer;

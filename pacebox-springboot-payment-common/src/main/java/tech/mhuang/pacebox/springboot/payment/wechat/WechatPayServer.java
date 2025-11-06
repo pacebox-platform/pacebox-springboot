@@ -23,7 +23,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.SortedMap;
 import java.util.TreeMap;
-import java.util.stream.Stream;
 
 /**
  * 微信支付服务
@@ -39,7 +38,7 @@ public class WechatPayServer {
      * 小程序、微信H5
      */
     private final static String JSAPI_MODE = "JSAPI";
-    private final static List<String> SUPPORT_MODE_LIST = Stream.of(APP_MODE, JSAPI_MODE).toList();
+    private final static List<String> SUPPORT_MODE_LIST = List.of(APP_MODE, JSAPI_MODE);
 
     private final static String OK = "OK";
 

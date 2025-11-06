@@ -19,6 +19,9 @@ import java.util.Map;
  */
 public class RequestModel<T> implements Serializable {
 
+    /**
+     * 类型
+     */
     private Type type;
 
     /**

@@ -1,5 +1,6 @@
 package tech.mhuang.pacebox.springboot.autoconfiguration.datasecure;
 
+import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
@@ -19,25 +20,36 @@ import tech.mhuang.pacebox.springboot.autoconfiguration.datasecure.advice.DataSe
 @EnableConfigurationProperties(DataSecureProperties.class)
 public class DataSecureAutoConfiguration {
 
+    private final DataSecureProperties properties;
+
+    /**
+     * 构造
+     *
+     * @param properties properties
+     */
+    public DataSecureAutoConfiguration(DataSecureProperties properties) {
+        this.properties = properties;
+    }
+
     /**
      * 请求解密
      *
-     * @param properties 参数
      * @return 解密类
      */
     @Bean
-    public DataSecureRequestBodyAdvice dataSecureRequestBodyAdvice(DataSecureProperties properties) {
+    @ConditionalOnMissingBean
+    public DataSecureRequestBodyAdvice dataSecureRequestBodyAdvice() {
         return new DataSecureRequestBodyAdvice(properties);
     }
 
     /**
      * 请求加密
      *
-     * @param properties 参数
      * @return 加密类
      */
     @Bean
-    public DataSecureResponseBodyAdvice dataSecureResponseBodyAdvice(DataSecureProperties properties) {
+    @ConditionalOnMissingBean
+    public DataSecureResponseBodyAdvice dataSecureResponseBodyAdvice() {
         return new DataSecureResponseBodyAdvice(properties);
     }
 }

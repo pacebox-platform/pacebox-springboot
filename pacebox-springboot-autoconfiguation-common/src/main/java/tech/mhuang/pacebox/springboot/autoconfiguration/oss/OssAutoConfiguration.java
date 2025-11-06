@@ -12,11 +12,11 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import tech.mhuang.pacebox.oss.BaseOssHandler;
 import tech.mhuang.pacebox.oss.OssFieldProperties;
+import tech.mhuang.pacebox.oss.OssOperation;
 import tech.mhuang.pacebox.oss.OssTemplate;
 import tech.mhuang.pacebox.oss.interceptor.OssDeleteInteceptor;
 import tech.mhuang.pacebox.oss.interceptor.OssDownloadInterceptor;
 import tech.mhuang.pacebox.oss.interceptor.OssUploadInterceptor;
-import tech.mhuang.pacebox.sms.SmsOperation;
 import tech.mhuang.pacebox.springboot.autoconfiguration.ConfigConsts;
 
 import java.util.List;
@@ -29,7 +29,7 @@ import java.util.Map;
  * @since 1.1.3
  */
 @Configuration
-@ConditionalOnClass(SmsOperation.class)
+@ConditionalOnClass(OssOperation.class)
 @EnableConfigurationProperties(value = OssProperties.class)
 @ConditionalOnProperty(prefix = ConfigConsts.OSS, name = ConfigConsts.ENABLE, havingValue = ConfigConsts.TRUE)
 public class OssAutoConfiguration {
@@ -74,6 +74,7 @@ public class OssAutoConfiguration {
      * @since 1.1.2
      */
     @Configuration
+    @ConditionalOnClass(OssTemplate.class)
     public static class OssTemplatePostProcessingConfiguration {
 
         private final OssTemplate ossTemplate;
@@ -94,6 +95,7 @@ public class OssAutoConfiguration {
          */
         @PostConstruct
         public void init() {
+            log.debug("OssTemplatePostProcessingConfiguration 初始化，拦截器已注册");
             ossTemplate.setUploadInterceptors(ossUploadInterceptorList);
             ossTemplate.setDownloadInterceptors(ossDownloadInterceptorList);
             ossTemplate.setDeleteInteceptors(ossDeleteInteceptorList);

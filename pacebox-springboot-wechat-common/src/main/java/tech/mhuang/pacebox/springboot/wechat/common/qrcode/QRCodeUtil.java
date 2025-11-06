@@ -14,6 +14,7 @@ import com.google.zxing.qrcode.decoder.ErrorCorrectionLevel;
 import jakarta.servlet.http.HttpServletResponse;
 import tech.mhuang.pacebox.core.charset.CharsetType;
 import tech.mhuang.pacebox.core.exception.BusinessException;
+import tech.mhuang.pacebox.core.file.FileUtil;
 import tech.mhuang.pacebox.core.util.CollectionUtil;
 import tech.mhuang.pacebox.core.util.StringUtil;
 
@@ -53,22 +54,18 @@ public class QRCodeUtil {
     private static final int BLACK = 0xFF000000;
     private static final int WHITE = 0xFFFFFFFF;
 
-    private static BufferedImage createImage(String content, String imgPath,
-                                             boolean needCompress) throws Exception {
+    private static BufferedImage createImage(String content, String imgPath, boolean needCompress) throws Exception {
         Hashtable<EncodeHintType, Object> hints = new Hashtable<>();
         hints.put(EncodeHintType.ERROR_CORRECTION, ErrorCorrectionLevel.H);
         hints.put(EncodeHintType.CHARACTER_SET, CharsetType.UTF_8_NAME);
         hints.put(EncodeHintType.MARGIN, 0);
-        BitMatrix bitMatrix = new MultiFormatWriter().encode(content,
-                BarcodeFormat.QR_CODE, QRCODE_SIZE, QRCODE_SIZE, hints);
+        BitMatrix bitMatrix = new MultiFormatWriter().encode(content, BarcodeFormat.QR_CODE, QRCODE_SIZE, QRCODE_SIZE, hints);
         int width = bitMatrix.getWidth();
         int height = bitMatrix.getHeight();
-        BufferedImage image = new BufferedImage(width, height,
-                BufferedImage.TYPE_INT_RGB);
+        BufferedImage image = new BufferedImage(width, height, BufferedImage.TYPE_INT_RGB);
         for (int x = 0; x < width; x++) {
             for (int y = 0; y < height; y++) {
-                image.setRGB(x, y, bitMatrix.get(x, y) ? 0xFF000000
-                        : 0xFFFFFFFF);
+                image.setRGB(x, y, bitMatrix.get(x, y) ? 0xFF000000 : 0xFFFFFFFF);
             }
         }
         if (imgPath == null || imgPath.isEmpty()) {
@@ -87,8 +84,7 @@ public class QRCodeUtil {
      * @param needCompress 是否压缩
      * @throws Exception 异常
      */
-    private static void insertImage(BufferedImage source, String imgPath,
-                                    boolean needCompress) throws Exception {
+    private static void insertImage(BufferedImage source, String imgPath, boolean needCompress) throws Exception {
         File file = new File(imgPath);
         if (!file.exists()) {
             System.err.println(imgPath + "   该文件不存在！");
@@ -105,10 +101,8 @@ public class QRCodeUtil {
             if (height > HEIGHT) {
                 height = HEIGHT;
             }
-            Image image = src.getScaledInstance(width, height,
-                    Image.SCALE_SMOOTH);
-            BufferedImage tag = new BufferedImage(width, height,
-                    BufferedImage.TYPE_INT_RGB);
+            Image image = src.getScaledInstance(width, height, Image.SCALE_SMOOTH);
+            BufferedImage tag = new BufferedImage(width, height, BufferedImage.TYPE_INT_RGB);
             Graphics g = tag.getGraphics();
             //绘制缩小后的图
             g.drawImage(image, 0, 0, null);
@@ -135,30 +129,14 @@ public class QRCodeUtil {
      * @param needCompress 是否压缩LOGO
      * @throws Exception 异常
      */
-    public static void encode(String content, String imgPath, String destUrl,
-                              boolean needCompress) throws Exception {
-        BufferedImage image = QRCodeUtil.createImage(content, imgPath,
-                needCompress);
+    public static void encode(String content, String imgPath, String destUrl, boolean needCompress) throws Exception {
+        BufferedImage image = QRCodeUtil.createImage(content, imgPath, needCompress);
         File file = new File(destUrl);
         if (!file.exists()) {
-            mkdirs(destUrl);
+            FileUtil.createFile(file);
             ImageIO.write(image, FORMAT_NAME, file);
         }
 
-    }
-
-
-    /**
-     * 当文件夹不存在时，mkdirs会自动创建多层目录，区别于mkdir．(mkdir如果父目录不存在则会抛出异常)
-     *
-     * @param destPath 存放目录
-     */
-    public static void mkdirs(String destPath) {
-        File file = new File(destPath);
-        //当文件夹不存在时，mkdirs会自动创建多层目录，区别于mkdir．(mkdir如果父目录不存在则会抛出异常)  
-        if (!file.exists() && !file.isDirectory()) {
-            file.mkdirs();
-        }
     }
 
     /**
@@ -169,8 +147,7 @@ public class QRCodeUtil {
      * @param destPath 存储地址
      * @throws Exception 异常
      */
-    public static void encode(String content, String imgPath, String destPath)
-            throws Exception {
+    public static void encode(String content, String imgPath, String destPath) throws Exception {
         QRCodeUtil.encode(content, imgPath, destPath, false);
     }
 
@@ -182,8 +159,7 @@ public class QRCodeUtil {
      * @param needCompress 是否压缩LOGO
      * @throws Exception 异常
      */
-    public static void encode(String content, String destPath,
-                              boolean needCompress) throws Exception {
+    public static void encode(String content, String destPath, boolean needCompress) throws Exception {
         QRCodeUtil.encode(content, null, destPath, needCompress);
     }
 
@@ -207,10 +183,8 @@ public class QRCodeUtil {
      * @param needCompress 是否压缩LOGO
      * @throws Exception 异常
      */
-    public static void encode(String content, String imgPath,
-                              OutputStream output, boolean needCompress) throws Exception {
-        BufferedImage image = QRCodeUtil.createImage(content, imgPath,
-                needCompress);
+    public static void encode(String content, String imgPath, OutputStream output, boolean needCompress) throws Exception {
+        BufferedImage image = QRCodeUtil.createImage(content, imgPath, needCompress);
         ImageIO.write(image, FORMAT_NAME, output);
     }
 
@@ -221,8 +195,7 @@ public class QRCodeUtil {
      * @param output  输出流
      * @throws Exception 异常
      */
-    public static void encode(String content, OutputStream output)
-            throws Exception {
+    public static void encode(String content, OutputStream output) throws Exception {
         QRCodeUtil.encode(content, null, output, false);
     }
 
@@ -239,8 +212,7 @@ public class QRCodeUtil {
         if (image == null) {
             return null;
         }
-        BufferedImageLuminanceSource source = new BufferedImageLuminanceSource(
-                image);
+        BufferedImageLuminanceSource source = new BufferedImageLuminanceSource(image);
         BinaryBitmap bitmap = new BinaryBitmap(new HybridBinarizer(source));
         Result result;
         Hashtable<DecodeHintType, Object> hints = new Hashtable<>();
@@ -260,16 +232,14 @@ public class QRCodeUtil {
         return QRCodeUtil.decode(new File(path));
     }
 
-    public static void writeToFile(BitMatrix matrix, String format, File file)
-            throws IOException {
+    public static void writeToFile(BitMatrix matrix, String format, File file) throws IOException {
         BufferedImage image = toBufferedImage(matrix);
         if (!ImageIO.write(image, format, file)) {
             throw new IOException("Could not write an image of format " + format + " to " + file);
         }
     }
 
-    public static void writeToStream(BitMatrix matrix, String format, OutputStream stream)
-            throws IOException {
+    public static void writeToStream(BitMatrix matrix, String format, OutputStream stream) throws IOException {
         BufferedImage image = toBufferedImage(matrix);
         if (!ImageIO.write(image, format, stream)) {
             throw new IOException("Could not write an image of format " + format);

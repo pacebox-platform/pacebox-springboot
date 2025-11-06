@@ -5,7 +5,7 @@
 
     <groupId>tech.mhuang.pacebox</groupId>
     <artifactId>pacebox-springboot</artifactId>
-    <version>2025.0.0.2</version>
+    <version>2025.1.0.0-M4</version>
     <packaging>pom</packaging>
     <name>springboot component extension package</name>
     <url>https://gitee.com/pacebox/pacebox-springboot.git</url>
@@ -14,61 +14,56 @@
         <project.build.sourceEncoding>utf-8</project.build.sourceEncoding>
         <project.reporting.outputEncoding>utf-8</project.reporting.outputEncoding>
         <java.version>25</java.version>
-        <pacebox.core.version>1.0.0-jdk25</pacebox.core.version>
-        <pacebox.jwt.version>1.0.0-jdk25</pacebox.jwt.version>
-        <pacebox.mq.version>1.0.0-jdk25</pacebox.mq.version>
-        <pacebox.mq.kafka.version>1.0.0-jdk25</pacebox.mq.kafka.version>
-        <pacebox.mq.rocketmq.version>1.0.0-jdk25</pacebox.mq.rocketmq.version>
-        <pacebox.mq.rabbitmq.version>1.0.0-jdk25</pacebox.mq.rabbitmq.version>
-        <pacebox.mq.pulsar.version>1.0.0-jdk25</pacebox.mq.pulsar.version>
-        <pacebox.elasticsearch.version>1.0.0-jdk25</pacebox.elasticsearch.version>
+        <pacebox.core.version>1.0.1-jdk25</pacebox.core.version>
+        <pacebox.jwt.version>1.0.1-jdk25</pacebox.jwt.version>
+        <pacebox.mq.version>1.0.1-jdk25</pacebox.mq.version>
+        <pacebox.mq.kafka.version>1.0.1-jdk25</pacebox.mq.kafka.version>
+        <pacebox.mq.rocketmq.version>1.0.1-jdk25</pacebox.mq.rocketmq.version>
+        <pacebox.mq.rabbitmq.version>1.0.1-jdk25</pacebox.mq.rabbitmq.version>
+        <pacebox.mq.pulsar.version>1.0.1-jdk25</pacebox.mq.pulsar.version>
+        <pacebox.elasticsearch.version>1.0.1-jdk25</pacebox.elasticsearch.version>
         <knife4j.version>4.6.0</knife4j.version>
+        <knife4j.webflux.version>4.8.0</knife4j.webflux.version>
         <!-- Fix for CVE-2021-33813 -->
         <jdom.version>2.0.6.1</jdom.version>
-        <elasticsearch.version>9.1.4</elasticsearch.version>
+        <elasticsearch.version>9.2.0</elasticsearch.version>
         <dom4j.version>2.2.0</dom4j.version>
         <mybatis.spring.boot.starter.version>3.0.5</mybatis.spring.boot.starter.version>
-        <alipay.sdk.java.version>4.40.440.ALL</alipay.sdk.java.version>
+        <alipay.sdk.java.version>4.40.498.ALL</alipay.sdk.java.version>
         <zxing.core.version>3.5.3</zxing.core.version>
-        <netty.version>4.2.6.Final</netty.version>
-        <okhttp.version>4.12.0</okhttp.version>
+        <netty.version>4.2.7.Final</netty.version>
+        <okhttp.version>5.3.0</okhttp.version>
         <!-- sms begin -->
-        <pacebox.sms.version>1.0.0-jdk25</pacebox.sms.version>
-        <pacebox.sms.aliyun.version>1.0.0-jdk25</pacebox.sms.aliyun.version>
-        <pacebox.sms.jd.version>1.0.0-jdk25</pacebox.sms.jd.version>
-        <pacebox.sms.yunpian.version>1.0.0-jdk25</pacebox.sms.yunpian.version>
-        <pacebox.sms.qiniu.version>1.0.0-jdk25</pacebox.sms.qiniu.version>
-        <pacebox.sms.bdyun.version>1.0.0-jdk25</pacebox.sms.bdyun.version>
-        <pacebox.sms.tencent.version>1.0.0-jdk25</pacebox.sms.tencent.version>
+        <pacebox.sms.version>1.0.1-jdk25</pacebox.sms.version>
+        <pacebox.sms.aliyun.version>1.0.1-jdk25</pacebox.sms.aliyun.version>
+        <pacebox.sms.jd.version>1.0.1-jdk25</pacebox.sms.jd.version>
+        <pacebox.sms.yunpian.version>1.0.1-jdk25</pacebox.sms.yunpian.version>
+        <pacebox.sms.qiniu.version>1.0.1-jdk25</pacebox.sms.qiniu.version>
+        <pacebox.sms.bdyun.version>1.0.1-jdk25</pacebox.sms.bdyun.version>
+        <pacebox.sms.tencent.version>1.0.1-jdk25</pacebox.sms.tencent.version>
         <!-- sms end -->
         <!-- oss begin -->
-        <pacebox.oss.version>1.0.0-jdk25</pacebox.oss.version>
-        <pacebox.oss.aliyun.version>1.0.0-jdk25</pacebox.oss.aliyun.version>
-        <pacebox.oss.bdyun.version>1.0.0-jdk25</pacebox.oss.bdyun.version>
-        <pacebox.oss.ftp.version>1.0.0-jdk25</pacebox.oss.ftp.version>
-        <pacebox.oss.tencent.version>1.0.0-jdk25</pacebox.oss.tencent.version>
+        <pacebox.oss.version>1.0.1-jdk25</pacebox.oss.version>
+        <pacebox.oss.aliyun.version>1.0.1-jdk25</pacebox.oss.aliyun.version>
+        <pacebox.oss.bdyun.version>1.0.1-jdk25</pacebox.oss.bdyun.version>
+        <pacebox.oss.ftp.version>1.0.1-jdk25</pacebox.oss.ftp.version>
+        <pacebox.oss.tencent.version>1.0.1-jdk25</pacebox.oss.tencent.version>
         <!-- oss end -->
         <xstream.version>1.4.21</xstream.version>
         <p6spy.version>3.9.1</p6spy.version>
-        <pacebox.jackson.version>1.0.0-jdk25</pacebox.jackson.version>
-        <pacebox.gson.version>1.0.0-jdk25</pacebox.gson.version>
-        <pacebox.fastjson.version>1.0.0-jdk25</pacebox.fastjson.version>
-        <pacebox.json.version>1.0.0-jdk25</pacebox.json.version>
-        <springcloud.version>2025.0.0</springcloud.version>
-        <mapstruct.spring.version>1.1.3</mapstruct.spring.version>
+        <pacebox.jackson.version>1.0.1-jdk25</pacebox.jackson.version>
+        <pacebox.gson.version>1.0.1-jdk25</pacebox.gson.version>
+        <pacebox.fastjson.version>1.0.1-jdk25</pacebox.fastjson.version>
+        <pacebox.json.version>1.0.1-jdk25</pacebox.json.version>
+        <springcloud.version>2025.1.0-M4</springcloud.version>
     </properties>
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>3.5.5</version>
+        <version>4.0.0-RC1</version>
     </parent>
     <dependencyManagement>
         <dependencies>
-            <dependency>
-                <groupId>org.mapstruct.extensions.spring</groupId>
-                <artifactId>mapstruct-spring-annotations</artifactId>
-                <version>${mapstruct.spring.version}</version>
-            </dependency>
             <dependency>
                 <groupId>p6spy</groupId>
                 <artifactId>p6spy</artifactId>
@@ -76,8 +71,10 @@
             </dependency>
             <dependency>
                 <groupId>com.squareup.okhttp3</groupId>
-                <artifactId>okhttp</artifactId>
+                <artifactId>okhttp-bom</artifactId>
                 <version>${okhttp.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
             </dependency>
             <dependency>
                 <groupId>io.netty</groupId>
@@ -155,6 +152,11 @@
                 <groupId>com.github.xingfudeshi</groupId>
                 <artifactId>knife4j-openapi3-jakarta-spring-boot-starter</artifactId>
                 <version>${knife4j.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.github.b18150228njupt</groupId>
+                <artifactId>knife4j-openapi3-webflux-spring-boot-starter</artifactId>
+                <version>${knife4j.webflux.version}</version>
             </dependency>
             <!-- https://mvnrepository.com/artifact/com.thoughtworks.xstream/xstream -->
             <dependency>

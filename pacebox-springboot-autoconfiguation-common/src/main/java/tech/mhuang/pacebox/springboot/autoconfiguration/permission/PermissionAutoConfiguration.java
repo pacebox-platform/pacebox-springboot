@@ -3,9 +3,7 @@ package tech.mhuang.pacebox.springboot.autoconfiguration.permission;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.aop.aspectj.AspectJExpressionPointcutAdvisor;
-import org.springframework.boot.autoconfigure.AutoConfigureAfter;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
-import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
@@ -13,7 +11,6 @@ import org.springframework.context.annotation.Configuration;
 import tech.mhuang.pacebox.core.check.CheckAssert;
 import tech.mhuang.pacebox.core.exception.BusinessException;
 import tech.mhuang.pacebox.springboot.autoconfiguration.ConfigConsts;
-import tech.mhuang.pacebox.springboot.autoconfiguration.SpringBootExtAutoConfiguration;
 import tech.mhuang.pacebox.springboot.core.permission.PermissionInteceptor;
 import tech.mhuang.pacebox.springboot.core.permission.extra.IPermissionManager;
 import tech.mhuang.pacebox.springboot.core.spring.start.SpringContextHolder;
@@ -28,7 +25,6 @@ import tech.mhuang.pacebox.springboot.core.spring.start.SpringContextHolder;
 @ConditionalOnClass(IPermissionManager.class)
 @ConditionalOnProperty(prefix = ConfigConsts.PERMISSION, name = ConfigConsts.ENABLE, havingValue = ConfigConsts.TRUE)
 @EnableConfigurationProperties(PermissionProperties.class)
-@AutoConfigureAfter({SpringBootExtAutoConfiguration.class})
 public class PermissionAutoConfiguration {
 
     private static final Logger log = LoggerFactory.getLogger(PermissionAutoConfiguration.class);
@@ -39,7 +35,6 @@ public class PermissionAutoConfiguration {
     }
 
     @Bean
-    @ConditionalOnMissingBean
     public AspectJExpressionPointcutAdvisor permissionAdvisor(SpringContextHolder springContextHolder) {
         CheckAssert.check(springContextHolder, "SpringContextHolder不存在、请设置mhuang.holder.enable=true");
         IPermissionManager permissionManager = null;

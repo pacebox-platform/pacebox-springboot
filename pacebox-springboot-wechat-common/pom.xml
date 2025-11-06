@@ -6,13 +6,18 @@
     <parent>
         <groupId>tech.mhuang.pacebox</groupId>
         <artifactId>pacebox-springboot</artifactId>
-        <version>2025.0.0.2</version>
+        <version>2025.1.0.0-M4</version>
     </parent>
     <artifactId>pacebox-springboot-wechat-common</artifactId>
     <name>pacebox-springboot-wechat-common</name>
     <description>pacebox-springboot-wechat-common</description>
     <url>https://gitee.com/pacebox/pacebox-springboot.git</url>
     <dependencies>
+        <dependency>
+            <groupId>jakarta.servlet</groupId>
+            <artifactId>jakarta.servlet-api</artifactId>
+            <scope>provided</scope>
+        </dependency>
         <dependency>
             <groupId>com.thoughtworks.xstream</groupId>
             <artifactId>xstream</artifactId>

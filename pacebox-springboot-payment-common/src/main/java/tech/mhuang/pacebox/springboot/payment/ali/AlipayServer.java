@@ -14,7 +14,7 @@ import com.alipay.api.response.AlipayTradeRefundResponse;
 import tech.mhuang.pacebox.core.charset.CharsetType;
 import tech.mhuang.pacebox.core.exception.BusinessException;
 import tech.mhuang.pacebox.core.util.StringUtil;
-import tech.mhuang.pacebox.springboot.core.jackson.JsonUtil;
+import tech.mhuang.pacebox.springboot.core.json.JsonUtil;
 import tech.mhuang.pacebox.springboot.payment.dto.AliPayDTO;
 import tech.mhuang.pacebox.springboot.payment.dto.AliRefundDTO;
 import tech.mhuang.pacebox.springboot.payment.dto.AliTransDTO;

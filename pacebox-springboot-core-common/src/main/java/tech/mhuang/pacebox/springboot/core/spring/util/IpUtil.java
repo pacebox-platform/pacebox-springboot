@@ -1,6 +1,7 @@
 package tech.mhuang.pacebox.springboot.core.spring.util;
 
 import jakarta.servlet.http.HttpServletRequest;
+import org.springframework.http.server.reactive.ServerHttpRequest;
 
 import java.net.InetAddress;
 import java.net.UnknownHostException;
@@ -44,6 +45,35 @@ public class IpUtil {
             }
         }
         //对于通过多个代理的情况，第一个IP为客户端真实IP,多个IP按照','分割  
+        if (ipAddress != null && ipAddress.length() > 15) {
+            if (ipAddress.indexOf(",") > 0) {
+                ipAddress = ipAddress.substring(0, ipAddress.indexOf(","));
+            }
+        }
+        return ipAddress;
+    }
+
+    public static String getIp(ServerHttpRequest request) {
+        String ipAddress = request.getHeaders().getFirst("x-forwarded-for");
+        if (ipAddress == null || ipAddress.isEmpty() || UNKNOWN.equalsIgnoreCase(ipAddress)) {
+            ipAddress = request.getHeaders().getFirst("Proxy-Client-IP");
+        }
+        if (ipAddress == null || ipAddress.isEmpty() || UNKNOWN.equalsIgnoreCase(ipAddress)) {
+            ipAddress = request.getHeaders().getFirst("WL-Proxy-Client-IP");
+        }
+        if (ipAddress == null || ipAddress.isEmpty() || UNKNOWN.equalsIgnoreCase(ipAddress)) {
+            ipAddress = request.getRemoteAddress().getAddress().getHostAddress();
+            if (ipAddress.equals(LOCAL_IPV4) || ipAddress.equals(LOCAL_IPV6)) {
+                //根据网卡取本机配置的IP
+                try {
+                    ipAddress = InetAddress.getLocalHost().getHostAddress();
+                } catch (Exception e) {
+                    return LOCAL_IPV4;
+                }
+
+            }
+        }
+        //对于通过多个代理的情况，第一个IP为客户端真实IP,多个IP按照','分割
         if (ipAddress != null && ipAddress.length() > 15) {
             if (ipAddress.indexOf(",") > 0) {
                 ipAddress = ipAddress.substring(0, ipAddress.indexOf(","));

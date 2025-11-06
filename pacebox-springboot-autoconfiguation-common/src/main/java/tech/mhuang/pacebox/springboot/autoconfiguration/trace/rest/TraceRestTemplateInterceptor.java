@@ -8,7 +8,8 @@ import org.springframework.http.HttpRequest;
 import org.springframework.http.client.ClientHttpRequestExecution;
 import org.springframework.http.client.ClientHttpRequestInterceptor;
 import org.springframework.http.client.ClientHttpResponse;
-import tech.mhuang.pacebox.springboot.core.jackson.JsonUtil;
+import tech.mhuang.pacebox.core.util.StringUtil;
+import tech.mhuang.pacebox.springboot.core.json.JsonUtil;
 
 import java.io.IOException;
 import java.util.Collections;
@@ -55,10 +56,7 @@ public class TraceRestTemplateInterceptor implements ClientHttpRequestIntercepto
 
         Span span = tracer.nextSpan().name("restTemplate");
         span.tag("request.body", new String(body));
-        span.tag("request.param", httpRequest.getURI().getQuery() == null ?
-                ""
-                :
-                httpRequest.getURI().getQuery());
+        span.tag("request.param", StringUtil.blankToDefault(httpRequest.getURI().getQuery(), ""));
         span.tag("request.header", JsonUtil.toString(httpRequest.getHeaders()));
 
         for (TraceRestTemplateSpanDecorator spanDecorator : spanDecorators) {
@@ -69,7 +67,7 @@ public class TraceRestTemplateInterceptor implements ClientHttpRequestIntercepto
             }
         }
 
-        try (Tracer.SpanInScope ws = this.tracer.withSpan(span.start())) {
+        try (Tracer.SpanInScope _ = this.tracer.withSpan(span.start())) {
             httpResponse = execution.execute(httpRequest, body);
             for (TraceRestTemplateSpanDecorator spanDecorator : spanDecorators) {
                 try {

@@ -11,10 +11,18 @@ import org.springframework.http.client.SimpleClientHttpRequestFactory;
  */
 public class MicroRestTemplate extends AbstractRestTemplate {
 
+    /**
+     * 留空
+     */
     public MicroRestTemplate() {
-
+        super();
     }
 
+    /**
+     * 调用
+     *
+     * @param requestFactory 工厂
+     */
     public MicroRestTemplate(SimpleClientHttpRequestFactory requestFactory) {
         super(requestFactory);
     }

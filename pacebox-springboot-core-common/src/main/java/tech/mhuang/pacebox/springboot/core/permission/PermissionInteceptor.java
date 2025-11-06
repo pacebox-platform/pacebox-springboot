@@ -2,8 +2,6 @@ package tech.mhuang.pacebox.springboot.core.permission;
 
 import org.aopalliance.intercept.MethodInterceptor;
 import org.aopalliance.intercept.MethodInvocation;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
 import tech.mhuang.pacebox.core.exception.BusinessException;
 import tech.mhuang.pacebox.core.util.StringUtil;
 import tech.mhuang.pacebox.springboot.core.permission.annotation.Permission;
@@ -30,9 +28,8 @@ public class PermissionInteceptor implements MethodInterceptor {
         this.commonPermissionManager = commonPermissionManager;
     }
 
-    @Nullable
     @Override
-    public Object invoke(@NotNull MethodInvocation invocation) throws Throwable {
+    public Object invoke(MethodInvocation invocation) throws Throwable {
         Permission permission = SpringAnnotationUtil.getAnnotation(invocation, Permission.class);
         IPermissionManager permissionManager = null;
         if (permission.manager() != NoLoopPermissionManager.class) {

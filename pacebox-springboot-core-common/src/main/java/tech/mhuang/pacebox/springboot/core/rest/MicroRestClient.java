@@ -10,6 +10,11 @@ import org.springframework.web.client.RestClient;
  */
 public class MicroRestClient extends AbstractRestClient {
 
+    /**
+     * 构造
+     *
+     * @param restClient RestClient
+     */
     public MicroRestClient(RestClient restClient) {
         super(restClient);
     }

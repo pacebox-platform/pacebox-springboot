@@ -22,7 +22,7 @@ public class WechatJSTicketUtil {
 
     public static Map<String, String> sign(String jsapiTicket, String url) {
         Map<String, String> ret = CollectionUtil.capacity(HashMap.class, 6);
-        String nonceStr = createNonceStr(), timestamp = createTimestamp(), string1, signature = "";
+        String nonceStr = createNonceStr(), timestamp = createTimestamp(), string1, signature;
         //注意这里参数名必须全部小写，且必须有序
         string1 = "jsapi_ticket=" + jsapiTicket + "&noncestr=" + nonceStr + "&timestamp=" + timestamp + "&url=" + url;
         try {

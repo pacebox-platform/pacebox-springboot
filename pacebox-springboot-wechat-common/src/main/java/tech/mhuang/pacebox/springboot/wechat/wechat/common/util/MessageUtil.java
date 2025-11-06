@@ -12,7 +12,7 @@ import com.thoughtworks.xstream.io.xml.XppDriver;
 import tech.mhuang.pacebox.core.dict.BasicDict;
 import tech.mhuang.pacebox.core.util.CollectionUtil;
 import tech.mhuang.pacebox.core.util.StringUtil;
-import tech.mhuang.pacebox.springboot.core.jackson.JsonUtil;
+import tech.mhuang.pacebox.springboot.core.json.JsonUtil;
 import tech.mhuang.pacebox.springboot.wechat.wechat.common.consts.WechatConsts;
 import tech.mhuang.pacebox.springboot.wechat.wechat.common.model.message.OtherResMessage;
 
@@ -101,7 +101,6 @@ public class MessageUtil<T> {
                 boolean cdata = false;
 
                 @Override
-                @SuppressWarnings("rawtypes")
                 public void startNode(String name, Class clazz) {
                     if (clazz.equals(String.class)) {
                         cdata = true;
@@ -144,7 +143,6 @@ public class MessageUtil<T> {
      */
     public static class MapEntryConverter implements Converter {
         @Override
-        @SuppressWarnings("rawtypes")
         public boolean canConvert(Class clazz) {
             return AbstractMap.class.isAssignableFrom(clazz);
         }

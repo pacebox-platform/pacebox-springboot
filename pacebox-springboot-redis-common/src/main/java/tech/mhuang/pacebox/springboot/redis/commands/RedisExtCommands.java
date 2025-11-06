@@ -3,7 +3,7 @@ package tech.mhuang.pacebox.springboot.redis.commands;
 import org.springframework.data.redis.core.RedisTemplate;
 import tech.mhuang.pacebox.core.util.CollectionUtil;
 import tech.mhuang.pacebox.core.util.StringUtil;
-import tech.mhuang.pacebox.springboot.core.jackson.JsonUtil;
+import tech.mhuang.pacebox.springboot.core.json.JsonUtil;
 
 import java.util.Collection;
 import java.util.HashMap;

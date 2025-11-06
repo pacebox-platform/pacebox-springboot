@@ -23,7 +23,7 @@ import java.util.regex.Pattern;
 @ConditionalOnClass(Client.class)
 @AutoConfigureBefore(FeignAutoConfiguration.class)
 @EnableConfigurationProperties(value = TraceOpenFeignProperties.class)
-@ConditionalOnProperty(prefix = ConfigConsts.TRACE_OPENFEIGN, name = ConfigConsts.ENABLE, havingValue = ConfigConsts.TRUE, matchIfMissing = true)
+@ConditionalOnProperty(prefix = ConfigConsts.TRACE_OPENFEIGN, name = ConfigConsts.ENABLE, havingValue = ConfigConsts.TRUE)
 public class TraceOpenFeignConfiguration {
 
     public final Tracer tracer;

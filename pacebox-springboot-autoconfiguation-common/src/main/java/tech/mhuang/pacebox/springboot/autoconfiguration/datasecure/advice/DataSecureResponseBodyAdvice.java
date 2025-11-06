@@ -4,7 +4,6 @@ import org.springframework.core.MethodParameter;
 import org.springframework.http.MediaType;
 import org.springframework.http.server.ServerHttpRequest;
 import org.springframework.http.server.ServerHttpResponse;
-import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseBodyAdvice;
 import tech.mhuang.pacebox.core.exception.BusinessException;
 import tech.mhuang.pacebox.core.util.ObjectUtil;
@@ -14,7 +13,7 @@ import tech.mhuang.pacebox.springboot.autoconfiguration.datasecure.DataSecurePro
 import tech.mhuang.pacebox.springboot.autoconfiguration.datasecure.annation.DataSecureField;
 import tech.mhuang.pacebox.springboot.autoconfiguration.datasecure.annation.EncryptMapping;
 import tech.mhuang.pacebox.springboot.autoconfiguration.datasecure.consts.EncryptType;
-import tech.mhuang.pacebox.springboot.core.jackson.JsonUtil;
+import tech.mhuang.pacebox.springboot.core.json.JsonUtil;
 import tech.mhuang.pacebox.springboot.core.spring.util.DataUtil;
 import tech.mhuang.pacebox.springboot.core.util.SpringAnnotationUtil;
 import tech.mhuang.pacebox.springboot.protocol.Result;
@@ -28,7 +27,6 @@ import java.util.Objects;
  * @author mhuang
  * @since 1.0.0
  */
-@ControllerAdvice
 public class DataSecureResponseBodyAdvice implements ResponseBodyAdvice {
 
     private final DataSecureProperties secretProperties;

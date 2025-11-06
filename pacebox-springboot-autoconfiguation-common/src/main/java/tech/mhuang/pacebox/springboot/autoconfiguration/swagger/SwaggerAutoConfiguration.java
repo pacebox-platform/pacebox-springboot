@@ -24,7 +24,6 @@ import tech.mhuang.pacebox.springboot.autoconfiguration.ConfigConsts;
 @Configuration
 @ConditionalOnProperty(prefix = ConfigConsts.SWAGGER, name = ConfigConsts.ENABLE, havingValue = ConfigConsts.TRUE)
 @EnableConfigurationProperties(SwaggerProperties.class)
-@ConditionalOnWebApplication(type = ConditionalOnWebApplication.Type.SERVLET)
 public class SwaggerAutoConfiguration {
 
     private final SwaggerProperties properties;
@@ -33,6 +32,16 @@ public class SwaggerAutoConfiguration {
         this.properties = properties;
     }
 
+    @Bean
+    public TagJavaDocOpenApiCustomizer  swaggerCustomizer() {
+        return new TagJavaDocOpenApiCustomizer();
+    }
+
+    @Bean
+    @ConditionalOnWebApplication(type = ConditionalOnWebApplication.Type.REACTIVE)
+    public SwaggerWebFluxConfig swaggerWebFluxConfig() {
+        return new SwaggerWebFluxConfig();
+    }
 
     /**
      * create api info

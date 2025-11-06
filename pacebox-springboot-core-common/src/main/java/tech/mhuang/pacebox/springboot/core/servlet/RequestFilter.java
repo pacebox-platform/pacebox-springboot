@@ -16,6 +16,10 @@ import java.io.IOException;
  */
 public class RequestFilter extends OncePerRequestFilter {
 
+    public RequestFilter() {
+        super();
+    }
+
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain) throws ServletException, IOException {
         String contentType = request.getContentType();

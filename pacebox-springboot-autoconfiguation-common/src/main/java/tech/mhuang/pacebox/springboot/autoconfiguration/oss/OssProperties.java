@@ -17,7 +17,6 @@ import java.util.Map;
 public class OssProperties {
 
     private boolean enable;
-
     /**
      * 需要配置的bean
      */

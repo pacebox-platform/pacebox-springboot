@@ -5,7 +5,7 @@ import io.micrometer.tracing.Tracer;
 import okhttp3.Interceptor;
 import okhttp3.Request;
 import okhttp3.Response;
-import tech.mhuang.pacebox.springboot.core.jackson.JsonUtil;
+import tech.mhuang.pacebox.springboot.core.json.JsonUtil;
 
 import java.io.IOException;
 import java.util.regex.Pattern;

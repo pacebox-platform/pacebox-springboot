@@ -16,7 +16,7 @@ import tech.mhuang.pacebox.core.util.StringUtil;
 import tech.mhuang.pacebox.jwt.admin.JwtFramework;
 import tech.mhuang.pacebox.jwt.admin.bean.Jwt;
 import tech.mhuang.pacebox.springboot.core.constans.Global;
-import tech.mhuang.pacebox.springboot.core.jackson.JsonUtil;
+import tech.mhuang.pacebox.springboot.core.json.JsonUtil;
 import tech.mhuang.pacebox.springboot.core.local.GlobalHeaderThreadLocal;
 import tech.mhuang.pacebox.springboot.core.servlet.WebServletRequest;
 import tech.mhuang.pacebox.springboot.core.spring.start.SpringContextHolder;

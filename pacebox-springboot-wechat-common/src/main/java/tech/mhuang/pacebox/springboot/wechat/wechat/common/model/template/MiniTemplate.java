@@ -61,14 +61,33 @@ public class MiniTemplate implements Serializable {
     private final static String COLOR = "color";
     private final static String REMARK = "remark";
 
+    /**
+     * 添加keyword
+     *
+     * @param index index
+     * @param value value
+     */
     public void addKeyword(Integer index, String value) {
         addKeyword(index, value, DEFAULT_COLOR);
     }
 
+    /**
+     * 新增扩展字段
+     *
+     * @param name  扩展名
+     * @param value 扩展值
+     */
     public void addOther(String name, String value) {
         addOther(name, value, DEFAULT_COLOR);
     }
 
+    /**
+     * 新增扩展字段
+     *
+     * @param name  扩展名
+     * @param value 扩展值
+     * @param color 扩展颜色
+     */
     public void addOther(String name, String value, String color) {
         addDataMap(name, value, color);
     }

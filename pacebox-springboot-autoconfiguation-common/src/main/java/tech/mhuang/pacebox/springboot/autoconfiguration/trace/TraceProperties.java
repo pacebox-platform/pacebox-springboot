@@ -4,8 +4,6 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 import tech.mhuang.pacebox.springboot.autoconfiguration.ConfigConsts;
 
 import java.util.Set;
-import java.util.stream.Collectors;
-import java.util.stream.Stream;
 
 /**
  * 自动Trace配置
@@ -19,7 +17,7 @@ public class TraceProperties {
 
     private Set<String> ignoreRequestMethod;
 
-    private Set<String> defaultIgnoreRequestMethod = Stream.of("OPTIONS").collect(Collectors.toSet());
+    private Set<String> defaultIgnoreRequestMethod = Set.of("OPTIONS");
 
     public boolean isEnable() {
         return enable;

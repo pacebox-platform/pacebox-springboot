@@ -20,6 +20,7 @@ public class PageUtil {
      *
      * @param totalCount 当前总数
      * @param pageDTO    分页条件
+     * @param <Id>       值
      * @return true满足 false不满足
      */
     public static <Id> boolean checkPage(Integer totalCount, PageDTO<Id> pageDTO) {
@@ -33,6 +34,8 @@ public class PageUtil {
     /**
      * 获取分页条件
      *
+     * @param <T>  对象
+     * @param <Id> id
      * @return 分页
      */
     public static <T, Id> Page<T, Id> buildPage() {

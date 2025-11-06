@@ -15,7 +15,7 @@ import tech.mhuang.pacebox.springboot.autoconfiguration.ConfigConsts;
  */
 @Configuration
 @EnableConfigurationProperties(value = TraceSmsProperties.class)
-@ConditionalOnProperty(prefix = ConfigConsts.TRACE_SMS, name = ConfigConsts.ENABLE, havingValue = ConfigConsts.TRUE, matchIfMissing = true)
+@ConditionalOnProperty(prefix = ConfigConsts.TRACE_SMS, name = ConfigConsts.ENABLE, havingValue = ConfigConsts.TRUE)
 public class TraceSmsConfiguration {
 
     public final Tracer tracer;

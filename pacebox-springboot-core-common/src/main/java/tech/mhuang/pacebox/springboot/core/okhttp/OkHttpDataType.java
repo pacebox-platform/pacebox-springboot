@@ -84,4 +84,8 @@ public class OkHttpDataType {
      * 需要在表单中进行文件上传时，就需要使用该格式
      */
     public static final MediaType FORM_DATA_TYPE = MediaType.parse("multipart/form-data");
+
+    private OkHttpDataType() {
+
+    }
 }

@@ -6,6 +6,7 @@ import org.springframework.data.redis.core.RedisTemplate;
 /**
  * redis命令接口
  *
+ * @param <T> 对象
  * @author mhuang
  * @since 1.0.0
  */

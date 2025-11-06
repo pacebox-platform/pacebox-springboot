@@ -13,7 +13,17 @@ import tech.mhuang.pacebox.core.util.StringUtil;
 
 public class LengthCaseValidator implements ConstraintValidator<LengthCase, String> {
 
+    /**
+     * 长度
+     */
     private int length;
+
+    /**
+     * 留空
+     */
+    public LengthCaseValidator() {
+        super();
+    }
 
     @Override
     public void initialize(LengthCase constraintAnnotation) {

@@ -4,15 +4,9 @@ import io.micrometer.observation.ObservationRegistry;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.context.annotation.Import;
 import org.springframework.http.server.observation.ServerRequestObservationContext;
 import tech.mhuang.pacebox.core.util.CollectionUtil;
 import tech.mhuang.pacebox.springboot.autoconfiguration.ConfigConsts;
-import tech.mhuang.pacebox.springboot.autoconfiguration.trace.mybatis.TraceMybatisConfiguration;
-import tech.mhuang.pacebox.springboot.autoconfiguration.trace.okhttp.TraceOkHttpConfiguration;
-import tech.mhuang.pacebox.springboot.autoconfiguration.trace.redis.TraceRedisAutoConfiguration;
-import tech.mhuang.pacebox.springboot.autoconfiguration.trace.rest.TraceRestTemplateConfiguration;
-import tech.mhuang.pacebox.springboot.autoconfiguration.trace.sms.TraceSmsConfiguration;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -24,9 +18,6 @@ import java.util.Set;
  * @since 1.0.0
  */
 @Configuration
-@Import({TraceMybatisConfiguration.class, TraceRestTemplateConfiguration.class,
-        TraceSmsConfiguration.class, TraceOkHttpConfiguration.class,
-        TraceRedisAutoConfiguration.class})
 @EnableConfigurationProperties(value = TraceProperties.class)
 @ConditionalOnProperty(prefix = ConfigConsts.TRACE, name = ConfigConsts.ENABLE, havingValue = ConfigConsts.TRUE)
 public class TraceAutoConfiguration {

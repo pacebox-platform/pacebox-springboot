@@ -12,7 +12,7 @@ import org.springframework.stereotype.Component;
 import tech.mhuang.pacebox.core.exception.BusinessException;
 import tech.mhuang.pacebox.core.util.StringUtil;
 import tech.mhuang.pacebox.mq.consumer.bean.MqReceiveBean;
-import tech.mhuang.pacebox.springboot.core.jackson.JsonUtil;
+import tech.mhuang.pacebox.springboot.core.json.JsonUtil;
 import tech.mhuang.pacebox.springboot.core.util.SpringAnnotationUtil;
 import tech.mhuang.pacebox.springboot.redis.commands.RedisExtCommands;
 import tech.mhuang.pacebox.springboot.redis.lock.DistributedLockHandler;
@@ -42,6 +42,12 @@ public class RedisMqAspect {
     @Value("${redisMqDataBase:0}")
     private int redisMqDataBase;
 
+    /**
+     * 构造
+     *
+     * @param redisExtCommands       redisExtCommands
+     * @param distributedLockHandler distributedLockHandler
+     */
     public RedisMqAspect(RedisExtCommands redisExtCommands, DistributedLockHandler distributedLockHandler) {
         this.redisExtCommands = redisExtCommands;
         this.distributedLockHandler = distributedLockHandler;
@@ -51,6 +57,11 @@ public class RedisMqAspect {
     private void mqMsgProcess() {
     }
 
+    /**
+     * begin msg
+     *
+     * @param joinPoint jp
+     */
     @Before("mqMsgProcess()")
     public void doBefore(JoinPoint joinPoint) {
         logger.debug("---正在拦截---mq---");
