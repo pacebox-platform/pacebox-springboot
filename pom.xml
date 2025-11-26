@@ -5,7 +5,7 @@
 
     <groupId>tech.mhuang.pacebox</groupId>
     <artifactId>pacebox-springboot</artifactId>
-    <version>2025.1.0.0-M4</version>
+    <version>2025.1.0.0</version>
     <packaging>pom</packaging>
     <name>springboot component extension package</name>
     <url>https://gitee.com/pacebox/pacebox-springboot.git</url>
@@ -26,13 +26,12 @@
         <knife4j.webflux.version>4.8.0</knife4j.webflux.version>
         <!-- Fix for CVE-2021-33813 -->
         <jdom.version>2.0.6.1</jdom.version>
-        <elasticsearch.version>9.2.0</elasticsearch.version>
         <dom4j.version>2.2.0</dom4j.version>
         <mybatis.spring.boot.starter.version>3.0.5</mybatis.spring.boot.starter.version>
-        <alipay.sdk.java.version>4.40.498.ALL</alipay.sdk.java.version>
+        <alipay.sdk.java.version>4.40.552.ALL</alipay.sdk.java.version>
         <zxing.core.version>3.5.3</zxing.core.version>
         <netty.version>4.2.7.Final</netty.version>
-        <okhttp.version>5.3.0</okhttp.version>
+        <okhttp.version>5.3.2</okhttp.version>
         <!-- sms begin -->
         <pacebox.sms.version>1.0.1-jdk25</pacebox.sms.version>
         <pacebox.sms.aliyun.version>1.0.1-jdk25</pacebox.sms.aliyun.version>
@@ -55,12 +54,12 @@
         <pacebox.gson.version>1.0.1-jdk25</pacebox.gson.version>
         <pacebox.fastjson.version>1.0.1-jdk25</pacebox.fastjson.version>
         <pacebox.json.version>1.0.1-jdk25</pacebox.json.version>
-        <springcloud.version>2025.1.0-M4</springcloud.version>
+        <springcloud.version>2025.1.0</springcloud.version>
     </properties>
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>4.0.0-RC1</version>
+        <version>4.0.0</version>
     </parent>
     <dependencyManagement>
         <dependencies>
@@ -255,11 +254,6 @@
             </dependency>
 
             <!-- sms end import -->
-            <dependency>
-                <groupId>co.elastic.clients</groupId>
-                <artifactId>elasticsearch-java</artifactId>
-                <version>${elasticsearch.version}</version><!--不知道为什么冲突了-->
-            </dependency>
         </dependencies>
     </dependencyManagement>
 

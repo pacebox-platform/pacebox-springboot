@@ -1,6 +1,7 @@
 package tech.mhuang.pacebox.springboot.autoconfiguration;
 
 import io.undertow.Undertow;
+import org.springframework.beans.factory.config.BeanDefinition;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
@@ -11,6 +12,8 @@ import org.springframework.boot.undertow.servlet.UndertowServletWebServerFactory
 import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Lazy;
+import org.springframework.context.annotation.Role;
 import org.springframework.core.annotation.Order;
 import org.springframework.web.filter.OncePerRequestFilter;
 import tech.mhuang.pacebox.core.id.BaseIdeable;
@@ -21,7 +24,6 @@ import tech.mhuang.pacebox.springboot.autoconfiguration.web.UndertowServerFactor
 import tech.mhuang.pacebox.springboot.core.event.ApplicationClosedEventListener;
 import tech.mhuang.pacebox.springboot.core.json.JsonUtil;
 import tech.mhuang.pacebox.springboot.core.servlet.RequestFilter;
-import tech.mhuang.pacebox.springboot.core.servlet.RequestWebFluxFilter;
 import tech.mhuang.pacebox.springboot.core.spring.start.SpringContextHolder;
 
 /**
@@ -34,6 +36,7 @@ import tech.mhuang.pacebox.springboot.core.spring.start.SpringContextHolder;
 @EnableConfigurationProperties(value = SpringBootExtProperties.class)
 @ConditionalOnProperty(prefix = ConfigConsts.SPRINGBOOT, name = ConfigConsts.ENABLE, havingValue = ConfigConsts.TRUE)
 @ConditionalOnWebApplication(type = ConditionalOnWebApplication.Type.SERVLET)
+@Role(BeanDefinition.ROLE_INFRASTRUCTURE)
 public class SpringBootExtAutoConfiguration {
 
     @Bean
@@ -56,7 +59,9 @@ public class SpringBootExtAutoConfiguration {
      * @return SpringContextHolder
      */
     @Bean
+    @Lazy
     @ConditionalOnMissingBean(SpringContextHolder.class)
+    @Role(BeanDefinition.ROLE_INFRASTRUCTURE)
     public SpringContextHolder springContextHolder() {
         return new SpringContextHolder();
     }

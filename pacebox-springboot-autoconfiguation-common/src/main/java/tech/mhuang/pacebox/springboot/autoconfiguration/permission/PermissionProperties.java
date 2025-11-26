@@ -1,6 +1,8 @@
 package tech.mhuang.pacebox.springboot.autoconfiguration.permission;
 
+import org.springframework.beans.factory.config.BeanDefinition;
 import org.springframework.boot.context.properties.ConfigurationProperties;
+import org.springframework.context.annotation.Role;
 import tech.mhuang.pacebox.springboot.autoconfiguration.ConfigConsts;
 import tech.mhuang.pacebox.springboot.core.permission.extra.IPermissionManager;
 
@@ -11,6 +13,7 @@ import tech.mhuang.pacebox.springboot.core.permission.extra.IPermissionManager;
  * @since 2021.0.5.0
  */
 @ConfigurationProperties(prefix = ConfigConsts.PERMISSION)
+@Role(BeanDefinition.ROLE_INFRASTRUCTURE)
 public class PermissionProperties {
 
     private boolean enable;

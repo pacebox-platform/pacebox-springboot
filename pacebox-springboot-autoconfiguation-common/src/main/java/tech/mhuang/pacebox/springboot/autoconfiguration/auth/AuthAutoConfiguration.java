@@ -8,6 +8,7 @@ import org.springframework.boot.context.properties.EnableConfigurationProperties
 import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.core.Ordered;
 import tech.mhuang.pacebox.core.check.CheckAssert;
 import tech.mhuang.pacebox.springboot.auth.AuthFilter;
 import tech.mhuang.pacebox.springboot.auth.interceptor.InterInterceptor;
@@ -40,7 +41,7 @@ public class AuthAutoConfiguration {
         FilterRegistrationBean<AuthFilter> registrationBean = new FilterRegistrationBean<>();
         registrationBean.setFilter(authFilter);
         registrationBean.setUrlPatterns(this.properties.getFilterIncludeUrl());
-        registrationBean.setOrder(200);
+        registrationBean.setOrder(Ordered.LOWEST_PRECEDENCE);
         registrationBean.setName("AuthFilter");
         return registrationBean;
     }
