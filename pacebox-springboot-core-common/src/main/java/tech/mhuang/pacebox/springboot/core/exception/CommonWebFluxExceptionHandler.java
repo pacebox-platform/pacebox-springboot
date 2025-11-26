@@ -34,7 +34,7 @@ import tech.mhuang.pacebox.springboot.protocol.Result;
  */
 public class CommonWebFluxExceptionHandler extends AbstractErrorWebExceptionHandler implements Ordered {
 
-    private static Logger log = LoggerFactory.getLogger(CommonWebFluxExceptionHandler.class);
+    private static final Logger log = LoggerFactory.getLogger(CommonWebFluxExceptionHandler.class);
     @Value("${pacebox.springboot.exception.debug:false}")
     private Boolean debug;
 

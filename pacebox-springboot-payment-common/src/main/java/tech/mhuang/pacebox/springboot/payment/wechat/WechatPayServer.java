@@ -32,7 +32,7 @@ import java.util.TreeMap;
  */
 public class WechatPayServer {
 
-    private static Logger log = LoggerFactory.getLogger(WechatPayServer.class);
+    private static final Logger log = LoggerFactory.getLogger(WechatPayServer.class);
     private final static String APP_MODE = "APP";
     /**
      * 小程序、微信H5
